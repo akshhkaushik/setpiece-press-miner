@@ -11,3 +11,7 @@
 @media(max-width:800px){.club-hero{display:block;position:relative}.hero-copy{position:relative;z-index:1}.kit-art{position:absolute;right:20px;top:35px;opacity:.16;pointer-events:none}h1{font-size:clamp(32px,7vw,48px);overflow-wrap:anywhere}.masthead{gap:12px;flex-wrap:wrap}.hero-meta{font-size:12px}.toolbar{flex-wrap:wrap}}
 
 @media(min-width:801px){.kit-art{align-self:center;background:#EEF0F2;color:#343C45;padding:18px 0 12px}.club-hero{min-height:330px}}
+
+.spm-source{font-size:12px;line-height:1.9;color:#56606A;overflow-wrap:anywhere;margin:24px 0}
+.chart-grid{grid-template-columns:1fr}.chart-block figure{margin:0 auto;max-width:1000px;overflow-x:auto}.chart-block img{min-width:800px}
+@media(max-width:800px){.kit-art{display:none}}

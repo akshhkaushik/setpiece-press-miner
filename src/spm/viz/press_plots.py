@@ -560,13 +560,19 @@ def presentation_press(data, team: int, view: str) -> str:
         raise ValueError("Unknown pressing chart view")
     fig.patch.set_facecolor("white")
     fig.subplots_adjust(
-        left=0.3 if view == "comparison" else 0.16 if view == "triggers" else 0.04,
+        left=0.32
+        if view == "comparison"
+        else 0.22
+        if view == "height"
+        else 0.16
+        if view == "triggers"
+        else 0.04,
         right=0.88 if view == "comparison" else 0.96,
         top=0.88,
         bottom=0.16,
     )
     buffer = io.StringIO()
-    fig.savefig(buffer, format="svg", metadata={"Date": None})
+    fig.savefig(buffer, format="svg", bbox_inches="tight", pad_inches=0.15, metadata={"Date": None})
     plt.close(fig)
     from spm.viz.theme import club_svg
 

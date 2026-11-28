@@ -354,6 +354,8 @@ def refresh_shell() -> None:
     if hashlib.sha256(assets.read_bytes()).hexdigest() != expected:
         raise ValueError("Previous asset manifest changed")
     for filename, info in json.loads(assets.read_text()).items():
+        if filename in {"index.html", "site.css", "site.js"}:
+            continue
         if hashlib.sha256((out / filename).read_bytes()).hexdigest() != info["sha256"]:
             raise ValueError("Previously rendered analytical asset changed: " + filename)
     catalog = json.loads((out / "data/index.json").read_text())
