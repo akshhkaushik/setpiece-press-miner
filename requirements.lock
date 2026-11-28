@@ -3,6 +3,7 @@ coverage==7.17.5
 cycler @ file:///Users/akshkaushik/Documents/Codex/2026-11-28/files-pasted-by-the-user-0/setpiece-press-miner/data/raw/source_metadata/wheels/cycler-0.12.1-py3-none-any.whl#sha256=85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30
 fonttools @ file:///Users/akshkaushik/Documents/Codex/2026-11-28/files-pasted-by-the-user-0/setpiece-press-miner/data/raw/source_metadata/wheels/fonttools-4.59.0-cp313-cp313-macosx_10_13_universal2.whl#sha256=78813b49d749e1bb4db1c57f2d4d7e6db22c253cb0a86ad819f5dc197710d4b2
 iniconfig==2.3.1
+joblib @ file:///Users/akshkaushik/Documents/Codex/2026-11-28/files-pasted-by-the-user-0/setpiece-press-miner/data/raw/source_metadata/wheels/joblib-1.5.2-py3-none-any.whl#sha256=4e1f0bdbb987e6d843c70cf43714cb276623def372df3c22fe5266b2670bc241
 kiwisolver @ file:///Users/akshkaushik/Documents/Codex/2026-11-28/files-pasted-by-the-user-0/setpiece-press-miner/data/raw/source_metadata/wheels/kiwisolver-1.4.8-cp313-cp313-macosx_11_0_arm64.whl#sha256=68269e60ee4929893aad82666821aaacbd455284124817af45c11e50a4b42e3c
 matplotlib @ file:///Users/akshkaushik/Documents/Codex/2026-11-28/files-pasted-by-the-user-0/setpiece-press-miner/data/raw/source_metadata/wheels/matplotlib-3.10.1-cp313-cp313-macosx_11_0_arm64.whl#sha256=4f0647b17b667ae745c13721602b540f7aadb2a32c5b96e924cd4fea5dcb90f1
 numpy==2.3.5
@@ -17,5 +18,8 @@ pytest-cov==7.0.0
 python-dateutil==4.0.0
 pytz==2026.6
 ruff==0.14.6
+scikit-learn @ file:///Users/akshkaushik/Documents/Codex/2026-11-28/files-pasted-by-the-user-0/setpiece-press-miner/data/raw/source_metadata/wheels/scikit_learn-1.7.2-cp313-cp313-macosx_12_0_arm64.whl#sha256=abebbd61ad9e1deed54cca45caea8ad5f79e1b93173dece40bb8e0c658dbe6fe
+scipy @ file:///Users/akshkaushik/Documents/Codex/2026-11-28/files-pasted-by-the-user-0/setpiece-press-miner/data/raw/source_metadata/wheels/scipy-1.16.3-cp313-cp313-macosx_14_0_arm64.whl#sha256=5803c5fadd29de0cf27fa08ccbfe7a9e5d741bf63e4ab1085437266f12460ff9
 setuptools==80.9.0
+threadpoolctl @ file:///Users/akshkaushik/Documents/Codex/2026-11-28/files-pasted-by-the-user-0/setpiece-press-miner/data/raw/source_metadata/wheels/threadpoolctl-3.6.0-py3-none-any.whl#sha256=43a0b8fd5a2928500110039e43a5eed8480b918967083ea48dc3ab9f13c4a7fb
 tzdata==2026.6

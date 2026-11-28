@@ -17,6 +17,8 @@ lint:
 features:
 	$(PYTHON) scripts/stage2_extract.py
 	$(PYTHON) scripts/render_zones.py
-mine report dash all:
-	@echo "$@ is gated: Stage 2 only; obtain approval for subsequent stages."
+mine:
+	$(PYTHON) scripts/stage3_mine.py
+report dash all:
+	@echo "$@ is gated: Stages 3–4 analysis only; obtain approval for subsequent stages."
 	@exit 2
