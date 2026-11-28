@@ -33,3 +33,13 @@ assignment is inferred. Summary fields unlinked_event_files/unlinked_event_count
 and all_downloaded_event_files/all_downloaded_event_counts distinguish catalog
 coverage from the entire downloaded event corpus; all_downloaded_matches_with_360_file
 counts 360 file presence for the latter. These files are not team/league-baseline inputs.
+
+Stage 2: attacking direction is a source-coordinate convention; the reference
+frame must be specified when combining opponents. Draft zones are analyst
+choices awaiting review. Event contact/pressed-player identities are conservative
+proxies, not tracking observations. Missing links and short or inconsistent time
+windows stay unknown. A pressure–regain association is not causal press success;
+overlapping pressures may share a regain. Source event timing limits threshold
+interpretation. The known-match corner check audits JSON, not video. No curve
+is guessed from foot alone, and no current Barcelona tactics are claimed from
+historical 2015/16 data. No routine clustering or tactical confidence exists yet.

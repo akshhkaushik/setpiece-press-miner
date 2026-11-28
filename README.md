@@ -3,9 +3,10 @@
 A local football-analysis portfolio project for coaches and analysts: explainable
 set-piece routines, defensive weaknesses, pressing and post-regain outcomes.
 
-**Stage 1 only.** Coverage, a validated event loader and provenance are implemented.
-Tactical extraction, models, plots, PDF briefs and the dashboard require approval
-in subsequent stages. No tactical patterns or performance claims exist yet.
+**Stage 2.** Coverage, validated loading, provenance, pitch geometry and bounded
+restart/pressure extraction are implemented. The draft zone map awaits review.
+Routine mining, tactical performance rates, briefs and the dashboard require
+approval in subsequent stages. No tactical patterns are claimed.
 
 ## Run locally
 
@@ -15,6 +16,7 @@ Python 3.11+ is required; the initial run uses Python 3.13.5 on macOS ARM64.
 make setup
 make test lint
 make data
+make features  # Stage 2 extraction and draft zone diagram
 ```
 
 `make data` is offline: it imports an already downloaded pinned archive and builds
@@ -38,8 +40,9 @@ events as lossless `.json.gz`, and retains matches, lineups and source terms.
 The archive itself contains those files; there is no claim that they were absent
 from the network transfer. Raw and derived data stay gitignored.
 
-The requested Make targets exist. `features`, `mine`, `report`, `dash` and `all`
-exit explicitly with a stage-gate message; they do not pretend to work.
+The requested Make targets exist. `mine`, `report`, `dash` and `all`
+exit explicitly with a stage-gate message. `make features` runs scripts/stage2_extract.py and renders
+the draft geometry via scripts/render_zones.py. It needs only the local cache.
 Full clean-clone, byte-identical analysis reproducibility is a Stage 6 deliverable.
 
 ## Outputs and verification
@@ -83,3 +86,10 @@ has additional redistribution and commercial-use restrictions. This local code
 has no chosen open-source license until the owner confirms one. Do not assume
 the data and code have the same license. Screenshots, worked tactical examples
 and the Monday coaching workflow will be added only after approved analysis.
+
+Stage 2 uses La Liga 2015/16 (11/27), Barcelona (217) as the historical focus.
+Derived tables, sensitivity counts, missingness reasons and source event UUIDs
+are in data/derived/stage2/. Default restart window is 15 seconds (10/15/20
+sensitivity); default regain window is 5 seconds (3/5/8 sensitivity). Actor-relative
+coordinates do not flip at half-time. Contact and target-player fields remain
+explicit event proxies; missing evidence is not fabricated. See METHODS.
