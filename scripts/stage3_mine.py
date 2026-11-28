@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
+from sklearn.metrics import adjusted_rand_score  # noqa: E402
 from threadpoolctl import threadpool_limits  # noqa: E402
 
 from spm import config  # noqa: E402
@@ -87,7 +88,7 @@ def cluster_all(data: pd.DataFrame, run: AnalysisRun) -> tuple[pd.DataFrame, pd.
     data = data.copy()
     for column in ("kmeans_cluster", "hdbscan_cluster", "reference_cluster"):
         data[column] = -1
-    selections, candidates, sensitivity, examples = [], [], [], {}
+    selections, candidates, sensitivity, geometry_sensitivity, examples = [], [], [], [], {}
     for (team, kind), part in data.groupby(["team_id", "setpiece_type"], sort=True):
         team = int(team)
         fit = fit_routines(part)
@@ -104,6 +105,26 @@ def cluster_all(data: pd.DataFrame, run: AnalysisRun) -> tuple[pd.DataFrame, pd.
         selections.append({**common, **fit.selection})
         candidates.extend({**common, **candidate} for candidate in fit.candidates)
         sensitivity.extend({**common, **row} for row in fit.sensitivity)
+        for weight in config.GEOMETRY_WEIGHT_SENSITIVITY:
+            variant = (
+                fit
+                if weight == config.GEOMETRY_FEATURE_WEIGHT
+                else fit_routines(part, geometry_weight=weight, size_sensitivity=False)
+            )
+            comparable = len(set(fit.labels)) > 1 or len(set(variant.labels)) > 1
+            geometry_sensitivity.append(
+                {
+                    **common,
+                    "geometry_weight": weight,
+                    "selected_k": variant.selection["k"],
+                    "silhouette": variant.selection["silhouette"],
+                    "ari_vs_default_kmeans": adjusted_rand_score(fit.labels, variant.labels)
+                    if comparable
+                    else math.nan,
+                    "ari_between_methods": variant.selection["adjusted_rand_all"],
+                    "reason": "SAME_REAL_ROWS_NO_OUTCOME_TUNING",
+                }
+            )
         for cluster, event_id in fit.examples.items():
             examples[(team, kind, cluster)] = event_id
         LOGGER.info(
@@ -129,22 +150,27 @@ def cluster_all(data: pd.DataFrame, run: AnalysisRun) -> tuple[pd.DataFrame, pd.
         data.kmeans_cluster.ge(0),
         "EXPLORATORY_DELIVERY_FAMILY",
         np.where(
-            data.cluster_eligible, "RARE_OR_UNCLASSIFIED_BELOW_MINIMUM", "MISSING_CORE_FEATURES"
+            data.cluster_eligible,
+            "RARE_OR_UNCLASSIFIED_BELOW_MINIMUM",
+            data.cluster_eligibility_reason,
         ),
     )
     data["hdbscan_assignment_reason"] = np.where(
         data.hdbscan_cluster.ge(0),
         "EXPLORATORY_DENSITY_FAMILY",
-        np.where(data.cluster_eligible, "NOISE_OR_RARE_UNCLASSIFIED", "MISSING_CORE_FEATURES"),
+        np.where(
+            data.cluster_eligible, "NOISE_OR_RARE_UNCLASSIFIED", data.cluster_eligibility_reason
+        ),
     )
     data["reference_assignment_reason"] = np.where(
         data.reference_cluster.ge(0),
         "SHARED_LEAGUE_REFERENCE_FAMILY",
-        "UNCLASSIFIED_MISSING_CORE_FEATURES",
+        "UNCLASSIFIED_SOURCE_QUALITY_OR_MISSING_CORE",
     )
     run.write_table("model_selection", pd.DataFrame(selections))
     run.write_table("k_candidates", pd.DataFrame(candidates))
     run.write_table("cluster_size_sensitivity", pd.DataFrame(sensitivity))
+    run.write_table("geometry_weight_sensitivity", pd.DataFrame(geometry_sensitivity))
     example_rows = [
         {
             "team_id": team,
@@ -157,6 +183,23 @@ def cluster_all(data: pd.DataFrame, run: AnalysisRun) -> tuple[pd.DataFrame, pd.
         for (team, kind, cluster), event_id in examples.items()
     ]
     run.write_table("actual_examples", pd.DataFrame(example_rows))
+    origin_rows = []
+    for tolerance in config.RESTART_ORIGIN_SENSITIVITY:
+        for kind, part in data.groupby("setpiece_type", sort=True):
+            valid = part.setpiece_type.eq("Free Kick") | part.origin_distance_to_legal_area.le(
+                tolerance
+            )
+            origin_rows.append(
+                {
+                    "setpiece_type": kind,
+                    "tolerance_units": tolerance,
+                    "typed_source_restarts": len(part),
+                    "plausible_origin_rows": int(valid.sum()),
+                    "flagged_origin_rows": int((~valid).sum()),
+                    "provenance_id": run.scope("origin_sensitivity"),
+                }
+            )
+    run.write_table("origin_tolerance_sensitivity", pd.DataFrame(origin_rows))
     return data, pd.DataFrame(selections)
 
 
@@ -282,6 +325,8 @@ def baseline_comparisons(data: pd.DataFrame, run: AnalysisRun) -> pd.DataFrame:
                 result = boot.comparison(
                     part, numerator, denominator, part.team_id.eq(team).to_numpy()
                 )
+                if reference == "-1":
+                    result["confidence"] = "Low"
                 rows.append(
                     {
                         "team_id": team,
@@ -336,6 +381,10 @@ def main() -> None:
         "SHORT_DELIVERY_UNITS",
         "SHORT_DELIVERY_SENSITIVITY",
         "RANDOM_SEED",
+        "GEOMETRY_FEATURE_WEIGHT",
+        "GEOMETRY_WEIGHT_SENSITIVITY",
+        "RESTART_ORIGIN_TOLERANCE_UNITS",
+        "RESTART_ORIGIN_SENSITIVITY",
     )
     parameters = {key: getattr(config, key) for key in parameter_names}
     parameters["excluded_cluster_features"] = EXCLUDED_CLUSTER_FEATURES

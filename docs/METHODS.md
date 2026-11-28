@@ -286,7 +286,8 @@ The input count is verified from the source, not generated as training data.
 Cluster inputs: observed start/end coordinates (bottom corners mirrored to top),
 continuous endpoint-derived length in StatsBomb units, start/target grid zones,
 recorded pass-height category, recorded curve category and pass/direct-shot mode.
-Numerical inputs are standardised; categorical inputs are one-hot encoded.
+Numerical geometry uses fixed pitch-dimension scales with weight 2; categorical
+inputs are one-hot encoded. Weight sensitivity is 1/2/4.
 Structural non-pass height and unrecorded categories are explicitly distinguished
 in a separate model category, leaving raw height NaN and its reason intact.
 Missing numerical core features make a row unclassified. No numerical imputer
@@ -369,3 +370,14 @@ proxy. No conclusion asserts a preplanned full routine from event geometry alone
 Primary API references verified for pinned scikit-learn 1.7.2:
 https://scikit-learn.org/1.7/modules/generated/sklearn.cluster.KMeans.html
 https://scikit-learn.org/1.7/modules/generated/sklearn.cluster.HDBSCAN.html
+
+Stage 3 pre-final audit: group-standardising an almost-constant corner-origin
+coordinate amplified source precision/rare origin anomalies and let two atypical
+anchors dominate every league candidate split. Replace that scaling with x/120,
+y/80 and length/hypot(120,80), multiplied by declared geometry weight 2 (sensitivity
+1/2/4). This was a pre-outcome geometry correction, not selection for favourable
+results. Never snap or replace source coordinates. Recorded Corner/Throw-in/Goal
+Kick origins receive a distance-to-legal-origin-area check, tolerance 2 source
+units with 0.5/1/2 sensitivity. Atypical anchors remain in raw/feature/count tables
+but are excluded from routine fitting and eligible set-piece outcome comparisons.
+Free kicks have no fixed origin area. Every exclusion has a reason and actual ID.

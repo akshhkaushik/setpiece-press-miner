@@ -70,3 +70,10 @@ reference model for comparable mix, not unrelated local labels. Bootstrap
 observed matches, not fabricated football events. Keep total off-ball counts,
 true first-touch wins and marking style unknown. Code license remains unchosen;
 no publishing/uploading or Stage 5 implementation is authorized.
+
+2026-11-28: Pre-final geometry audit exposed atypical recorded restart origins
+and near-constant-coordinate standardisation artefacts. Retain all source rows,
+flag unsuitable anchors, and use declared fixed pitch scaling rather than
+standard deviations. Add origin-tolerance and geometry-weight sensitivity.
+Do not correct locations, force a favourable k or tune using outcome values.
+Fix rendered label overlaps and read mixed missing-boolean CSVs consistently.

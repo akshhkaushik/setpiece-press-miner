@@ -107,7 +107,9 @@ def routine_examples(run: AnalysisRun, data: pd.DataFrame, stats: pd.DataFrame) 
             f"matches · {share.confidence}",
             fontsize=13,
         )
-        ax.text(0, -5, "Attack → · corners mirrored to top", fontsize=9)
+        ax.text(
+            0.02, -0.07, "Attack → · corners mirrored to top", transform=ax.transAxes, fontsize=9
+        )
         metrics = focus.loc[
             focus.setpiece_type.eq(share.setpiece_type) & focus.cluster.eq(share.cluster)
         ].set_index("metric")
@@ -184,19 +186,24 @@ def defensive_targets(run: AnalysisRun, data: pd.DataFrame, defence: pd.DataFram
             label=label,
         )
     ax.legend(loc="lower left", fontsize=9, frameon=False)
-    ax.set_title(f"Opponents attack → · n={len(part)} corners / 38 matches", fontsize=13)
+    ax.set_title(
+        f"Opponents attack → · n={len(part)} corners / 38 matches"
+        f"\nMissing endpoints: {int(part.canonical_end_x.isna().sum())}",
+        fontsize=13,
+    )
     for y, (_, row) in enumerate(rates.iterrows()):
         _error_point(bar, row, y)
         bar.text(
-            max(0.01, float(rates.ci_high.max()) if rates.ci_high.notna().any() else 0.5) + 0.03,
+            1.03,
             y,
             f"n={int(row.n)} · {row.confidence}",
+            transform=bar.get_yaxis_transform(),
             va="center",
             fontsize=9,
         )
     bar.set_yticks(range(len(rates)), [zone.replace("_", " ") for zone in rates.target_zone])
     bar.invert_yaxis()
-    bar.set_xlim(left=0)
+    bar.set_xlim(-0.03, 1.03)
     bar.set_xlabel("Shot rate · 90% match-bootstrap interval")
     bar.set_title("By recorded destination zone", fontsize=13)
     bar.grid(axis="x", alpha=0.2)
@@ -240,9 +247,12 @@ def league_comparison(run: AnalysisRun, comparisons: pd.DataFrame) -> None:
         _error_point(left, row, y - 0.10)
         _error_point(left, row, y + 0.10, baseline=True)
         left.text(
-            float(max(row.estimate, row.baseline)),
-            y - 0.28,
+            0.98,
+            y,
             f"n={int(row.n)} vs {int(row.baseline_n)} · {row.confidence}",
+            transform=left.get_yaxis_transform(),
+            ha="right",
+            va="center",
             fontsize=9,
         )
     left.set_yticks(range(len(outcomes)), outcomes.setpiece_type)
@@ -253,7 +263,11 @@ def league_comparison(run: AnalysisRun, comparisons: pd.DataFrame) -> None:
         _error_point(right, row, y - 0.10)
         _error_point(right, row, y + 0.10, baseline=True)
     right.set_yticks(
-        range(len(mix)), [f"Reference family {value}" for value in mix.reference_cluster]
+        range(len(mix)),
+        [
+            "Missing/unclassified" if str(value) == "-1" else f"Reference family {value}"
+            for value in mix.reference_cluster
+        ],
     )
     right.invert_yaxis()
     right.set_xlabel("Corner delivery share")
@@ -288,7 +302,7 @@ def league_comparison(run: AnalysisRun, comparisons: pd.DataFrame) -> None:
 
 def render_stage3(run: AnalysisRun) -> None:
     """Render exactly three review figures from the saved real-data tables."""
-    data = pd.read_csv(run.output / "features_and_assignments.csv")
+    data = pd.read_csv(run.output / "features_and_assignments.csv", low_memory=False)
     stats = pd.read_csv(run.output / "routine_statistics.csv")
     routine_examples(run, data, stats)
     defensive_targets(run, data, pd.read_csv(run.output / "defensive_outcomes.csv"))

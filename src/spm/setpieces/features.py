@@ -9,8 +9,12 @@ from spm.config import (
     PENALTY_AREA_X,
     PENALTY_AREA_Y,
     PITCH_LENGTH,
+    PITCH_WIDTH,
+    RESTART_ORIGIN_TOLERANCE_UNITS,
     SHORT_DELIVERY_SENSITIVITY,
     SHORT_DELIVERY_UNITS,
+    SIX_YARD_X,
+    SIX_YARD_Y,
 )
 from spm.pitch.coords import canonical_corner
 from spm.pitch.zones import zone_name
@@ -99,11 +103,50 @@ def build_features(frame: pd.DataFrame) -> pd.DataFrame:
         column = f"short_at_{distance:g}_units"
         result[column] = result.delivery_length.le(distance).astype(object)
         result.loc[result.delivery_length.isna(), column] = np.nan
-    result["cluster_eligible"] = np.isfinite(result[list(NUMERIC_CLUSTER_FEATURES)]).all(axis=1)
+    core = np.isfinite(result[list(NUMERIC_CLUSTER_FEATURES)]).all(axis=1)
+    result["origin_distance_to_legal_area"] = np.nan
+    corner = result.setpiece_type.eq("Corner")
+    throwing = result.setpiece_type.eq("Throw-in")
+    goal_kick = result.setpiece_type.eq("Goal Kick")
+    result.loc[corner, "origin_distance_to_legal_area"] = np.hypot(
+        result.loc[corner, "canonical_start_x"] - PITCH_LENGTH,
+        result.loc[corner, "canonical_start_y"],
+    )
+    result.loc[throwing, "origin_distance_to_legal_area"] = np.minimum(
+        result.loc[throwing, "start_y"], PITCH_WIDTH - result.loc[throwing, "start_y"]
+    )
+    dx = np.maximum(0, result.loc[goal_kick, "start_x"] - (PITCH_LENGTH - SIX_YARD_X))
+    dy = np.maximum(
+        np.maximum(SIX_YARD_Y[0] - result.loc[goal_kick, "start_y"], 0),
+        result.loc[goal_kick, "start_y"] - SIX_YARD_Y[1],
+    )
+    result.loc[goal_kick, "origin_distance_to_legal_area"] = np.hypot(dx, dy)
+    result["origin_distance_reason"] = np.where(
+        result.setpiece_type.eq("Free Kick"),
+        "NO_FIXED_ORIGIN_AREA_FOR_FREE_KICKS",
+        "DISTANCE_FROM_RECORDED_ORIGIN_NO_CORRECTION",
+    )
+    result["origin_eligible"] = result.setpiece_type.eq(
+        "Free Kick"
+    ) | result.origin_distance_to_legal_area.le(RESTART_ORIGIN_TOLERANCE_UNITS)
+    result["origin_eligibility_reason"] = np.where(
+        result.origin_eligible,
+        "WITHIN_DECLARED_ORIGIN_TOLERANCE_OR_UNCONSTRAINED_FREE_KICK",
+        "ATYPICAL_RECORDED_RESTART_ORIGIN_RETAINED_NOT_CORRECTED",
+    )
+    result.loc[~result.origin_eligible, "outcome_eligible"] = False
+    result.loc[~result.origin_eligible, "outcome_eligibility_reason"] = (
+        "ATYPICAL_SOURCE_RESTART_ANCHOR"
+    )
+    result["cluster_eligible"] = core & result.origin_eligible
     result["cluster_eligibility_reason"] = np.where(
         result.cluster_eligible,
         "OBSERVED_CORE_DELIVERY_FEATURES",
-        "MISSING_CORE_COORDINATE_OR_LENGTH_NO_IMPUTATION",
+        np.where(
+            ~core,
+            "MISSING_CORE_COORDINATE_OR_LENGTH_NO_IMPUTATION",
+            "ATYPICAL_SOURCE_RESTART_ANCHOR",
+        ),
     )
     return result
 

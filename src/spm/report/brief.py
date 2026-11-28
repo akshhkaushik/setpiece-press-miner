@@ -38,7 +38,7 @@ def _provenance_note(run: AnalysisRun) -> list[str]:
 
 def write_stage3_review(run: AnalysisRun) -> None:
     """State supported set-piece observations and limits without inventing coaching prose."""
-    features = pd.read_csv(run.output / "features_and_assignments.csv")
+    features = pd.read_csv(run.output / "features_and_assignments.csv", low_memory=False)
     stats = pd.read_csv(run.output / "routine_statistics.csv")
     choices = pd.read_csv(run.output / "model_selection.csv")
     baseline = pd.read_csv(run.output / "league_comparisons.csv")

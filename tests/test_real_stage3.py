@@ -29,7 +29,11 @@ def real_features():
 def test_features_preserve_real_ids_missingness_and_outcome_separation(real_features):
     assert not real_features.restart_event_id.str.startswith("SYNTHETIC").any()
     assert real_features.attackers_in_box.isna().all()
-    assert real_features.loc[~real_features.cluster_eligible, "delivery_length"].isna().all()
+    assert (
+        real_features.loc[~real_features.cluster_eligible, "cluster_eligibility_reason"]
+        .isin(["MISSING_CORE_COORDINATE_OR_LENGTH_NO_IMPUTATION", "ATYPICAL_SOURCE_RESTART_ANCHOR"])
+        .all()
+    )
     no_shot = real_features.sequence_complete & real_features.shot_count.eq(0)
     assert real_features.loc[no_shot, "sequence_xg"].eq(0).all()
     assert (

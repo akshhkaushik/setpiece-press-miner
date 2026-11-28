@@ -7,17 +7,19 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 from sklearn.cluster import HDBSCAN, KMeans
-from sklearn.compose import ColumnTransformer
 from sklearn.metrics import adjusted_rand_score, silhouette_score
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.preprocessing import OneHotEncoder
 from threadpoolctl import threadpool_limits
 
 from spm.config import (
+    GEOMETRY_FEATURE_WEIGHT,
     KMEANS_K_MAX,
     KMEANS_MAX_ITER,
     KMEANS_N_INIT,
     MIN_ROUTINE_SIZE,
     MIN_SILHOUETTE,
+    PITCH_LENGTH,
+    PITCH_WIDTH,
     RANDOM_SEED,
     ROUTINE_SIZE_SENSITIVITY,
     SILHOUETTE_SAMPLE_MAX,
@@ -56,7 +58,13 @@ def _canonical_labels(labels: np.ndarray, frame: pd.DataFrame, minimum: int) -> 
     return np.array([mapping.get(int(label), -1) for label in labels], dtype=int)
 
 
-def fit_routines(frame: pd.DataFrame, *, density: bool = True) -> ClusterFit:
+def fit_routines(
+    frame: pd.DataFrame,
+    *,
+    density: bool = True,
+    geometry_weight: float = GEOMETRY_FEATURE_WEIGHT,
+    size_sensitivity: bool = True,
+) -> ClusterFit:
     """Fit all eligible deliveries; outcomes never enter the design matrix.
 
     Silhouette assessment may inspect a seeded subset of at most 500 observed
@@ -80,17 +88,23 @@ def fit_routines(frame: pd.DataFrame, *, density: bool = True) -> ClusterFit:
             [],
             {},
         )
-    transform = ColumnTransformer(
+    if not math.isfinite(geometry_weight) or geometry_weight <= 0:
+        raise ValueError("geometry_weight must be finite and positive")
+    scales = np.array(
         [
-            ("numeric", StandardScaler(), list(NUMERIC_CLUSTER_FEATURES)),
-            (
-                "categories",
-                OneHotEncoder(sparse_output=False, handle_unknown="error"),
-                list(CATEGORICAL_CLUSTER_FEATURES),
-            ),
+            PITCH_LENGTH,
+            PITCH_WIDTH,
+            PITCH_LENGTH,
+            PITCH_WIDTH,
+            math.hypot(PITCH_LENGTH, PITCH_WIDTH),
         ]
     )
-    matrix = transform.fit_transform(eligible)
+    numeric = eligible[list(NUMERIC_CLUSTER_FEATURES)].to_numpy(float) / scales * geometry_weight
+    encoder = OneHotEncoder(sparse_output=False, handle_unknown="error")
+    categories = encoder.fit_transform(eligible[list(CATEGORICAL_CLUSTER_FEATURES)])
+    matrix = np.column_stack([numeric, categories])
+    feature_names = [f"fixed_pitch_scale__{name}" for name in NUMERIC_CLUSTER_FEATURES]
+    feature_names += encoder.get_feature_names_out(list(CATEGORICAL_CLUSTER_FEATURES)).tolist()
     unique = len(np.unique(matrix, axis=0))
     candidates: list[dict] = []
     fitted: dict[int, KMeans] = {}
@@ -156,7 +170,7 @@ def fit_routines(frame: pd.DataFrame, *, density: bool = True) -> ClusterFit:
         )
         density_labels = _canonical_labels(density_raw, eligible, MIN_ROUTINE_SIZE)
         sensitivity = []
-        for minimum in ROUTINE_SIZE_SENSITIVITY:
+        for minimum in ROUTINE_SIZE_SENSITIVITY if size_sensitivity else ():
             km = _canonical_labels(raw_labels, eligible, minimum)
             hd = (
                 HDBSCAN(
@@ -205,7 +219,10 @@ def fit_routines(frame: pd.DataFrame, *, density: bool = True) -> ClusterFit:
         "silhouette_reason": "OBSERVED_SCORE" if math.isfinite(score) else "NO_SUPPORTED_SPLIT",
         "eligible_n": n,
         "total_n": len(frame),
-        "missing_core_n": len(frame) - n,
+        "missing_core_n": int(
+            (~np.isfinite(frame[list(NUMERIC_CLUSTER_FEATURES)]).all(axis=1)).sum()
+        ),
+        "atypical_origin_n": int((~frame.origin_eligible).sum()),
         "adjusted_rand_all": ari,
         "adjusted_rand_common": ari_common,
         "agreement_reason": "COMPARE_PARTITIONS_NOT_PROOF_OF_ROUTINES"
@@ -217,7 +234,9 @@ def fit_routines(frame: pd.DataFrame, *, density: bool = True) -> ClusterFit:
         "density_method_status": "FITTED_FOR_METHOD_COMPARISON"
         if density
         else "NOT_RUN_REFERENCE_CODEBOOK_ONLY",
-        "matrix_features": json.dumps(transform.get_feature_names_out().tolist()),
+        "matrix_features": json.dumps(feature_names),
+        "geometry_weight": geometry_weight,
+        "geometry_scaling": "FIXED_PITCH_DIMENSIONS_NOT_NEAR_CONSTANT_STANDARD_DEVIATION",
         "status": "HYPOTHESES_NOT_OBSERVED_OFF_BALL_ROUTINES",
     }
     return ClusterFit(full, full_density, matrix, selection, candidates, sensitivity, examples)
