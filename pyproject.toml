@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "setpiece-press-miner"
+version = "0.1.0"
+description = "Local, traceable football event research; Stage 1 foundations"
+requires-python = ">=3.11"
+dependencies = ["numpy==2.3.5", "pandas==2.3.3"]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.2", "pytest-cov==7.0.0", "ruff==0.14.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "--cov=spm.data --cov-report=term-missing --cov-report=xml --cov-fail-under=90"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
