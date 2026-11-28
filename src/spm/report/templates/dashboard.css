@@ -10,7 +10,7 @@ base64,FONT_BOLD_DATA) format('truetype');
 font-weight:700;
 font-display:swap}
 
-html,body,[class*="st-"],.stApp,input,button,select,textarea{font-family:SPM,"DejaVu Sans",sans-serif!important}
+html,body,.stApp,input,button,select,textarea{font-family:SPM,"DejaVu Sans",sans-serif!important}
 
 .stApp{background:#F3F6F9;
 color:#172E40;
