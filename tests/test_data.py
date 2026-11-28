@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import sqlite3
+from contextlib import closing
 
 import pandas as pd
 import pytest
@@ -22,7 +23,7 @@ def test_expected_columns_and_provenance(cache):
     assert frame.iloc[0].pass_type == "Corner"
     assert set(frame.match_id) == {1}
     assert frame.provenance_id.nunique() == 1
-    with sqlite3.connect(cache.database) as conn:
+    with closing(sqlite3.connect(cache.database)) as conn:
         row = conn.execute(
             "SELECT source, match_ids, data_commit, retrieved_at_utc, "
             "code_commit, library_versions FROM provenance"

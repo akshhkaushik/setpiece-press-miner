@@ -7,6 +7,7 @@ import platform
 import sqlite3
 import subprocess
 import uuid
+from contextlib import closing
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -83,7 +84,7 @@ def record_provenance(
             sort_keys=True,
         ),
     }
-    with sqlite3.connect(database) as connection:
+    with closing(sqlite3.connect(database)) as connection, connection:
         columns = ", ".join(f"{key} {'INTEGER' if key == 'code_dirty' else 'TEXT'}" for key in row)
         connection.execute(
             f"CREATE TABLE IF NOT EXISTS provenance ({columns}, PRIMARY KEY (provenance_id))"
