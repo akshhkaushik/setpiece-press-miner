@@ -124,9 +124,11 @@ def regains_and_predecessors(run: AnalysisRun, tables: dict[str, pd.DataFrame]) 
     )
     record = run.record(run.scope("regains_and_predecessors_plot", team_id=config.FOCUS_TEAM_ID))
     fig, bottom, top = analysis_figure(
-        record, "Barcelona · regain proxies and burst predecessors", plot_height=6
+        record, "Barcelona · regain proxies and burst predecessors", plot_height=7.2
     )
-    grid = fig.add_gridspec(1, 2, left=0.04, right=0.95, bottom=bottom, top=top, wspace=0.32)
+    grid = fig.add_gridspec(
+        1, 2, left=0.04, right=0.95, bottom=bottom + 1.1 / fig.get_figheight(), top=top, wspace=0.32
+    )
     ax = fig.add_subplot(grid[0, 0])
     draw_pitch(ax)
     no = high.loc[~high.shot_flag.eq(True)]
@@ -158,7 +160,7 @@ def regains_and_predecessors(run: AnalysisRun, tables: dict[str, pd.DataFrame]) 
         ha="center",
         fontsize=10,
     )
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), fontsize=9, frameon=False)
+    ax.legend(loc="upper left", fontsize=8, frameon=False)
     ax = fig.add_subplot(grid[0, 1])
     labels = ["back_pass", "bad_touch", "throw_in", "goal_kick", "other_pass", "unidentified"]
     for i, label in enumerate(labels):
@@ -233,7 +235,7 @@ def escape_and_zone_rates(run: AnalysisRun, tables: dict[str, pd.DataFrame]) -> 
         2,
         2,
         left=0.04,
-        right=0.96,
+        right=0.88,
         bottom=bottom,
         top=top,
         hspace=0.65,
@@ -265,6 +267,7 @@ def escape_and_zone_rates(run: AnalysisRun, tables: dict[str, pd.DataFrame]) -> 
             va="center",
             fontsize=9.5,
             zorder=5,
+            bbox={"facecolor": "#FAFBFC", "edgecolor": "none", "alpha": 0.9, "pad": 2},
         )
     ax.set_title(
         "Regain within 5s after a pressure · by zone\nKnown windows only; ? "

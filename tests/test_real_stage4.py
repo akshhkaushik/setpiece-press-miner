@@ -8,9 +8,11 @@ import os
 import numpy as np
 import pandas as pd
 import pytest
+from threadpoolctl import threadpool_limits
 
 from spm import config
 from spm.data.loader import EventIndex, EventLoader
+from spm.data.provenance import AnalysisRun, code_identity
 from spm.pressing.extract import extract_pressures
 from spm.pressing.features import (
     build_up_episodes,
@@ -20,7 +22,7 @@ from spm.pressing.features import (
     possession_intervals,
     under_pressure_actions,
 )
-from spm.pressing.metrics import aggregate_metric
+from spm.pressing.metrics import aggregate_metric, league_metrics, pattern_tables
 from spm.pressing.regain import counterpress_losses, possession_changes, post_regain_outcomes
 from spm.pressing.triggers import classify_preceding, extract_bursts
 
@@ -178,6 +180,76 @@ def test_aggregate_counts_zero_qualifying_events_without_filling_unknown_measure
     assert result.unknown_n.sum() == subset.regain_flag.isna().sum()
     assert result.numerator.sum() == subset.regain_flag.eq(True).sum()
     assert np.isfinite(result.denominator).all()
+
+
+@pytest.mark.integration
+def test_real_cached_metric_rebuild_and_minimum_guards():
+    if code_identity()["code_dirty"]:
+        pytest.skip("Clean code required for an honestly attributed validation run")
+    folder = config.DERIVED / "stage4"
+    if (
+        not (folder / "run.json").exists()
+        or json.loads((folder / "run.json").read_text())["status"] != "COMPLETE"
+    ):
+        pytest.skip("Completed real cache required; no synthetic replacements")
+    names = (
+        "pressures",
+        "under_pressure_actions",
+        "possession_changes",
+        "bursts",
+        "post_regain",
+        "counterpress_losses",
+        "build_up_episodes",
+        "exposure_summary",
+    )
+    paths = [folder / f"{name}.csv" for name in names]
+    run = AnalysisRun(
+        "real_validation_stage4", {"purpose": "recompute actual cached statistics"}, paths
+    )
+    tables = {
+        name: pd.read_csv(path, low_memory=False) for name, path in zip(names, paths, strict=True)
+    }
+    with threadpool_limits(limits=1):
+        actual, contributions = league_metrics(tables, run)
+        patterns = pattern_tables(tables, run)
+    saved = pd.read_csv(folder / "league_metrics.csv")
+    keys = ["team_id", "metric"]
+    a, b = actual.sort_values(keys), saved.sort_values(keys)
+    assert list(zip(a.team_id, a.metric, strict=True)) == list(
+        zip(b.team_id, b.metric, strict=True)
+    )
+    for column in (
+        "estimate",
+        "ci_low",
+        "ci_high",
+        "baseline",
+        "difference",
+        "difference_low",
+        "difference_high",
+    ):
+        assert np.allclose(a[column], b[column], equal_nan=True)
+    # Independent direct sums on actual source-observation columns.
+    team = config.FOCUS_TEAM_ID
+    p = tables["pressures"].loc[tables["pressures"].team_id.eq(team)]
+    focus = actual.loc[actual.team_id.eq(team)].set_index("metric")
+    assert math.isclose(focus.loc["press_height", "estimate"], p.x.mean())
+    assert math.isclose(
+        focus.loc["pressure_regain_5s", "estimate"],
+        p.regain_flag.eq(True).sum() / p.regain_flag.notna().sum(),
+    )
+    small = actual.loc[
+        actual.metric.str.startswith("burst_preceded_by_")
+        & actual.nonzero_n.lt(config.MIN_PRESS_PATTERN_EVENTS)
+    ]
+    assert small.confidence.eq("Low").all()
+    assert actual.loc[actual.metric.eq("intensity_outside_own_third"), "confidence"].eq("Low").all()
+    selected = actual.loc[actual.unusual_exploratory]
+    assert selected.bootstrap_q.le(0.1).all() and selected.confidence.eq("Medium").all()
+    assert selected.nominal_interval_excludes_zero.all()
+    assert contributions.groupby("metric").size().eq(760).all()
+    assert patterns["escape_routes"].loc[patterns["escape_routes"].meets_minimum, "n"].ge(20).all()
+    run.write_table("actual_recomputed_metrics", actual)
+    run.complete(checks={"real_cached_metric_point_estimates_and_intervals_reproduced": True})
 
 
 @pytest.mark.integration

@@ -106,3 +106,10 @@ confidence, in addition to event/match/interval guards. Record selected k=8 at
 the declared candidate search boundary; do not describe it as globally optimal
 or as eight established routines. Compare rare goal and trigger outcomes with
 per-metric confidence rather than borrowing the frequency label.
+
+2026-11-28 — Full real-input rebuild passed 167 tests at 98.17% core coverage;
+independent raw-file audit also passed. Before delivery, repair subplot-header
+and footer overlaps seen in rendered Stage 4 images. Tighten burst-category
+confidence to require twenty actual category occurrences in ten matches, rather
+than allowing a six-event category to inherit support from all bursts. Preserve
+rates/intervals and show category support. Repeat the affected real pipeline.

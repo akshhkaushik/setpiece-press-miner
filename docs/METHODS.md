@@ -529,3 +529,12 @@ rows). Each metric's units are exported. League metric differences use the
 other 19 teams and exploratory BH q<=0.10 over all team/pressing-metric
 comparisons, plus interval exclusion and the confidence/sample guards.
 Geometry and event-clock proxies cannot be made causally reliable by a small q.
+
+A burst PREDECESSOR category additionally needs >=20 actually observed category
+occurrences across >=10 matches before Medium, not merely twenty total bursts
+in its denominator. nonzero_n and nonzero_matches make that support visible.
+A six-event back-pass category therefore remains Low even if its overall burst
+sample is larger. This is a descriptive support guard, not a claim of a proved
+trigger. Sparse sensitivity-table fields belonging to other named families are
+explicitly structural NOT_APPLICABLE; descriptive route-support counts have no
+pattern interval and say so in ci_reason.

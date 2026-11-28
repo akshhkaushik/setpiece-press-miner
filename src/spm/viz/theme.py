@@ -42,7 +42,8 @@ def analysis_figure(
         f"research only",
     ]
     footer_height = 0.17 * len(footer) + 0.38
-    height = plot_height + footer_height + 0.8
+    header_height = 1.2
+    height = plot_height + footer_height + header_height
     plt.rcParams.update(
         {
             "font.family": FONT,
@@ -69,7 +70,7 @@ def analysis_figure(
         linespacing=1.4,
     )
     bottom = (footer_height + 0.25) / height
-    top = 1 - 0.8 / height
+    top = 1 - header_height / height
     return fig, bottom, top
 
 

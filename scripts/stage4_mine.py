@@ -286,7 +286,9 @@ def sensitivity_statistics(tables: dict[str, pd.DataFrame], run: AnalysisRun) ->
                     "provenance_id": pid,
                 }
             )
-    return pd.DataFrame(result)
+    frame = pd.DataFrame(result)
+    frame["row_schema_reason"] = "FIELDS_OUTSIDE_NAMED_FAMILY_ARE_STRUCTURALLY_NOT_APPLICABLE"
+    return frame
 
 
 def main() -> None:

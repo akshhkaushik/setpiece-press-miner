@@ -227,7 +227,9 @@ def counterpress_losses(
                 None,
             )
             end = index.period_ends[loss["period"]] - loss["regain_seconds"]
-            if regain and not regain["episode_eligible"]:
+            if regain and regain["regain_seconds"] < loss["regain_seconds"]:
+                flag, reason = math.nan, "BACKWARDS_LOSS_RETURN_CLOCK"
+            elif regain and not regain["episode_eligible"]:
                 flag, reason = math.nan, "RETURN_CONTEXT_NOT_AN_ELIGIBLE_LIVE_REGAIN"
             elif (
                 regain

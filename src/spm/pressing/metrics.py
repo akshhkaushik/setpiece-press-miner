@@ -21,12 +21,13 @@ def aggregate_metric(
     part["denominator"] = part.numerator.notna().astype(float)
     part["unknown_n"] = part.numerator.isna().astype(int)
     part["support_n"] = part.denominator.astype(int)
+    part["nonzero_n"] = (part.numerator.notna() & part.numerator.ne(0)).astype(int)
     sums = part.groupby(["match_id", "team_id"], sort=True)[
-        ["numerator", "denominator", "unknown_n", "support_n"]
+        ["numerator", "denominator", "unknown_n", "support_n", "nonzero_n"]
     ].sum()
     result = skeleton.merge(sums, on=["match_id", "team_id"], how="left", validate="one_to_one")
     # No qualifying events in an observed match is a count of zero, not an imputed outcome.
-    for column in ("numerator", "denominator", "unknown_n", "support_n"):
+    for column in ("numerator", "denominator", "unknown_n", "support_n", "nonzero_n"):
         result[column] = result[column].fillna(0)
     result["aggregation_reason"] = "SUM_RECORDED_ELIGIBLE_EVENTS_ZERO_IF_NO_QUALIFYING_ROWS"
     return result
@@ -237,6 +238,12 @@ def league_metrics(
                 )
                 else "Low"
             )
+            positive_n = int(supported.nonzero_n.sum())
+            if name.startswith("burst_preceded_by_") and (
+                positive_n < config.MIN_PRESS_PATTERN_EVENTS
+                or positive_matches < config.MEDIUM_SAMPLE_MATCHES
+            ):
+                values["confidence"] = "Low"
             result.append(
                 {
                     "team_id": team,
@@ -246,12 +253,19 @@ def league_metrics(
                     **values,
                     "unknown_n": int(supported.unknown_n.sum()),
                     "nonzero_matches": positive_matches,
+                    "nonzero_n": positive_n,
                     "comparison_family": "pressing_metrics",
                     "interpretation": "EXPLORATORY_EVENT_ASSOCIATION_NOT_CAUSATION",
                     "provenance_id": run.scope("league_metric_comparisons"),
                 }
             )
-    return control_false_discoveries(pd.DataFrame(result)), pd.DataFrame(match_rows)
+    contributions = pd.DataFrame(match_rows)
+    contributions["exposure_fields_reason"] = np.where(
+        contributions.metric.eq("intensity_outside_own_third"),
+        "EVENT_ESTIMATED_EXPOSURE_REPORTED",
+        "NOT_APPLICABLE_TO_NON_EXPOSURE_METRIC",
+    )
+    return control_false_discoveries(pd.DataFrame(result)), contributions
 
 
 def pattern_tables(tables: dict[str, pd.DataFrame], run: AnalysisRun) -> dict[str, pd.DataFrame]:
@@ -374,12 +388,16 @@ def pattern_tables(tables: dict[str, pd.DataFrame], run: AnalysisRun) -> dict[st
                     "supported_route_count": int(
                         (part.n.ge(minimum) & part.n_matches.ge(config.MEDIUM_SAMPLE_MATCHES)).sum()
                     ),
+                    "ci_reason": "NOT_APPLICABLE_DESCRIPTIVE_ROUTE_SUPPORT_COUNT",
+                    "confidence": "Low",
                     "provenance_id": run.scope("observed_patterns", team_id=int(team)),
                 }
             )
+    sensitivity = pd.DataFrame(sensitivities)
+    sensitivity["row_schema_reason"] = "FIELDS_OUTSIDE_NAMED_FAMILY_ARE_STRUCTURALLY_NOT_APPLICABLE"
     return {
         "escape_routes": route_frame,
         "pressure_zone_regain_rates": pd.DataFrame(zones),
         "first_recorded_pressers": pd.DataFrame(players),
-        "metric_sensitivity": pd.DataFrame(sensitivities),
+        "metric_sensitivity": sensitivity,
     }
