@@ -788,3 +788,60 @@ PNG/SVG sidecars record that exact provenance scope, alt_text, artifact_sha256,
 the conditional 90% match-bootstrap interval rule and synthetic_observations=false.
 report.md text is generated from saved numerical tables; it introduces no
 free-form numerical or tactical claims. All source IDs remain available for audit.
+
+## Stage 5 presentation artifacts
+
+`data/derived/stage5/brief_claims.csv` has one templated claim per actual club,
+review section and rank. Columns:
+
+| Column | Definition |
+|---|---|
+| team_id | Actual analysed club ID from the verified catalog. |
+| match_id | Actual selected match for a one-match build; NaN for a season scope, explained by match_scope_reason. |
+| match_scope_reason | ACTUAL_TEAM_SEASON or ONE_ACTUAL_MATCH; no invented match membership. |
+| section | how_to_attack or their_attack: observational video-review prompts, not proved tactical instructions. |
+| rank | Display ordering within the section, not a football event identifier. |
+| statement | Fixed numerical template populated from the actual evidence object; includes n, confidence and interval/unavailable status. |
+| n | Actual supporting source observations for that cohort; zero only describes absence of an additional eligible cohort. |
+| confidence | Original/guarded Medium or Low; always Low for one-match summaries. |
+| event_ids | JSON list of actual source UUIDs supporting the statement; empty only when no eligible cohort exists. |
+| source_provenance_id | Original statistical/input scope in provenance.sqlite; NaN only for no eligible cohort, with source_reason. |
+| source_reason | RECORDED_SOURCE_COHORT or NO_ELIGIBLE_COHORT. |
+| provenance_id | New rendered brief scope with actual match IDs and generating code, not a synthetic event. |
+
+`data/derived/stage5/presentation.json`: run_id; render_identity (commit, dirty
+state, code-tree SHA256 including CSS/HTML); source_runs (the exact complete
+Stage 3/4 run IDs); analytical_code_commit; team_records (full per-club plot
+provenance); comparison_record (full 380-match scope for baseline plots); briefs
+(list described below); synthetic_analytical_rows=0.
+
+Each briefs entry has team_id, match_id (null for the season), scope_reason,
+match_ids (complete actual membership), stem, provenance_id and files_sha256
+(the exact PDF/PNG/HTML/evidence-file hashes). The run manifest also stores that
+list as brief_outputs, plus the source CSV/run-file hashes, current parameters,
+checks, output CSV hash and presentation.json hash. A COMPLETE status requires
+all requested PDFs to be one-page A4 with every scope match ID printed.
+
+`outputs/stage5/brief_<team>_<season-or-match>.evidence.json` includes:
+brief (team/name, scope, actual match list/label, actual source restart/pressure
+counts, unknown pressure windows, routine/defensive/route cohorts, four metric
+cards, six templated claims and original analytical commit); provenance (full
+new rendered scope); source_runs; synthetic_analytical_rows=0; interval_scope
+ACTUAL_FOCAL_MATCH_BLOCKS_ONLY. Null numerical bounds retain ci_reason; no null
+is replaced by zero. Routine card n/total/matches, share/shot/goal/xg summaries,
+source UUID list, original provenance, method, geometry sensitivity and hypothesis
+status retain the definitions above. A one-match card explicitly says it reuses
+the season family label. Defensive card kind/zone/support/n/matches, shot/goal/xg,
+confidence and actual UUIDs are observed destination associations. Metric cards
+record label/unit/percent formatting, point/bounds/reason, actual numerator/
+denominator/n/matches, unknown_n, confidence and original input provenance.
+
+PDFs and their PNG renders contain the same actual evidence, original StatsBomb
+logo and full focal match provenance. Self-contained HTML uses the same cohort
+objects, embeds local fonts/logo/SVGs, and offers an accessible figure source
+footer. No fictional fixtures, players or actions are encoded in the UI.
+
+On-demand builds use `data/derived/stage5_requested` and
+`outputs/stage5_requested` with the same schema and actual selected scope, without
+overwriting the 20-club season presentation manifest. The local server uses only
+verified complete snapshots and never generates substitute football data.

@@ -307,3 +307,136 @@ def render_stage3(run: AnalysisRun) -> None:
     routine_examples(run, data, stats)
     defensive_targets(run, data, pd.read_csv(run.output / "defensive_outcomes.csv"))
     league_comparison(run, pd.read_csv(run.output / "league_comparisons.csv"))
+
+
+def presentation_routine(data, card: dict, *, compact: bool = True) -> str:
+    """Native SVG of actual family deliveries, observed target bins and frequency bar."""
+    import io
+    import json
+
+    import matplotlib.pyplot as plt
+
+    from spm.report.brief import display_band
+
+    share = card["share"]
+    fig, ax = plt.subplots(figsize=(5, 3.7))
+    fig.patch.set_facecolor("white")
+    part = data.tables["features"].loc[
+        data.tables["features"].restart_event_id.isin(card["event_ids"])
+    ]
+    valid = part.loc[part.canonical_end_x.notna() & part.canonical_end_y.notna()]
+    if len(valid):
+        hist, xs, ys = np.histogram2d(
+            valid.canonical_end_x, valid.canonical_end_y, bins=(12, 8), range=((0, 120), (0, 80))
+        )
+        ax.pcolormesh(xs, ys, hist.T, cmap="Blues", alpha=0.55, shading="flat", zorder=0)
+    draw_pitch(ax)
+    opacity = max(0.08, min(0.65, float(card["share"]["estimate"])))
+    for row in valid.itertuples():
+        ax.annotate(
+            "",
+            xy=(row.canonical_end_x, row.canonical_end_y),
+            xytext=(row.canonical_start_x, row.canonical_start_y),
+            arrowprops={"arrowstyle": "->", "color": INK, "alpha": opacity, "lw": 1},
+        )
+    ax.text(
+        0.02,
+        -0.08,
+        "Attack →" + (" · corners mirrored to top" if card["kind"] == "Corner" else ""),
+        transform=ax.transAxes,
+        fontsize=10,
+    )
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.99, bottom=0.1)
+    buffer = io.StringIO()
+    fig.savefig(
+        buffer,
+        format="svg",
+        metadata={
+            "Date": None,
+            "Description": f"Actual deliveries: {json.dumps(card['event_ids'])}. Share "
+            f"{display_band(share, True)}. No synthetic trajectories.",
+        },
+    )
+    plt.close(fig)
+    return buffer.getvalue()
+
+
+def presentation_defence(data, team: int, *, kind="Corner") -> str:
+    """Observed conceded endpoints, with a fixed zone's known shot rate as colour."""
+    import io
+
+    import matplotlib.pyplot as plt
+
+    frame = data.tables["features"]
+    frame = frame.loc[frame.defending_team_id.eq(team) & frame.setpiece_type.eq(kind)]
+    rates = data.tables["defence"]
+    rates = rates.loc[
+        rates.team_id.eq(team) & rates.setpiece_type.eq(kind) & rates.metric.eq("shot_rate_against")
+    ].set_index("target_zone")
+    fig, ax = plt.subplots(figsize=(8, 4.2))
+    draw_pitch(ax)
+    valid = frame.loc[frame.canonical_end_x.notna() & frame.canonical_end_y.notna()]
+    for row in valid.itertuples():
+        rate = (
+            rates.loc[row.target_zone, "estimate"] if row.target_zone in rates.index else math.nan
+        )
+        colour = plt.cm.Blues(float(rate)) if math.isfinite(rate) else "#A8A8A8"
+        ax.scatter(
+            row.canonical_end_x,
+            row.canonical_end_y,
+            c=[colour],
+            s=25,
+            edgecolor=INK,
+            linewidth=0.5,
+            zorder=5,
+            marker="^" if pd.notna(row.shot_flag) and bool(row.shot_flag) else "o",
+        )
+    ax.text(
+        0.5,
+        -0.08,
+        f"Opponent attacks → · {len(valid)} recorded destinations; "
+        f"{len(frame) - len(valid)} missing",
+        transform=ax.transAxes,
+        ha="center",
+        fontsize=10,
+    )
+    ax.set_title(
+        "Conceded " + kind.lower() + " destinations", loc="left", fontsize=14, fontweight="bold"
+    )
+    fig.subplots_adjust(left=0.02, right=0.98, top=0.88, bottom=0.13)
+    buffer = io.StringIO()
+    fig.savefig(buffer, format="svg", metadata={"Date": None})
+    plt.close(fig)
+    return buffer.getvalue()
+
+
+def routine_pitch_png(data, card: dict) -> bytes:
+    """A print-size pitch thumbnail using actual observed delivery endpoints only."""
+    import io
+
+    import matplotlib.pyplot as plt
+
+    part = data.tables["features"].loc[
+        data.tables["features"].restart_event_id.isin(card["event_ids"])
+    ]
+    fig, ax = plt.subplots(figsize=(3.6, 2.4))
+    draw_pitch(ax)
+    valid = part.loc[part.canonical_end_x.notna() & part.canonical_end_y.notna()]
+    if len(valid):
+        counts, xs, ys = np.histogram2d(
+            valid.canonical_end_x, valid.canonical_end_y, bins=(12, 8), range=((0, 120), (0, 80))
+        )
+        ax.pcolormesh(xs, ys, counts.T, cmap="Blues", alpha=0.45, shading="flat", zorder=0)
+    opacity = max(0.08, min(0.65, float(card["share"]["estimate"])))
+    for row in valid.itertuples():
+        ax.annotate(
+            "",
+            xy=(row.canonical_end_x, row.canonical_end_y),
+            xytext=(row.canonical_start_x, row.canonical_start_y),
+            arrowprops={"arrowstyle": "->", "color": INK, "alpha": opacity, "lw": 0.75},
+        )
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.99, bottom=0.01)
+    buffer = io.BytesIO()
+    fig.savefig(buffer, format="png", dpi=180, facecolor="white")
+    plt.close(fig)
+    return buffer.getvalue()

@@ -20,6 +20,10 @@ features:
 mine:
 	$(PYTHON) scripts/stage3_mine.py
 	$(PYTHON) scripts/stage4_mine.py
-report dash all:
-	@echo "$@ is gated: Stages 3–4 analysis only; obtain approval for subsequent stages."
+report:
+	$(PYTHON) scripts/stage5_present.py
+dash:
+	$(PYTHON) -m streamlit run src/spm/dash/app.py --server.address 127.0.0.1 --browser.gatherUsageStats false
+all:
+	@echo "Full reproducibility and stability validation remains Stage 6 work."
 	@exit 2

@@ -13,7 +13,7 @@
   The requested timing research review is scheduled for Stage 6.
 * Clusters will be hypotheses. No causal claims or unsupported marking-style claims.
 * Stages 2–4 extraction, exploratory clustering and conditional rates are implemented.
-  The Stage 5 dashboard and A4 brief, and Stage 6 stability/video audits, remain pending.
+  The Stage 5 dashboard and A4 brief are implemented; Stage 6 stability/video audits remain pending.
 * All job sources except AFC Fylde were readable during Stage 1; that link is gone.
 * Data use is subject to the source agreement; source credit alone is insufficient
   to resolve redistribution and commercial-use restrictions.
@@ -66,3 +66,13 @@ triggers. Sparse pressure flags do not support a fabricated unpressured control.
 Rare positives need five actual contributing matches before Medium confidence.
 A selected k at the search boundary is not a global optimum. Stage 6 stability
 and video review are still needed before stronger tactical conclusions.
+
+Stage 5: Design does not strengthen evidence. Medium/Low labels and missing
+measurements persist. The A4 six coaching prompts are templated review candidates,
+not six established tactical facts. One-match briefs cannot support bootstrap
+inference and reuse labelled season families rather than a newly fitted model.
+Focal-club versus paired-season interval bounds can differ slightly because
+they use different declared real-match resampling scopes. Competition selectors
+cannot invent analysis for unprocessed competitions. Local-only sharing,
+attribution/logo, source redistribution/commercial restrictions and the unconfirmed
+code licence remain in force. No full Stage 6 reproducibility/stability claim.

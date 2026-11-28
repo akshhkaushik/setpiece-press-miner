@@ -30,6 +30,8 @@ def code_identity(root: Path = ROOT) -> dict[str, Any]:
     paths = sorted(
         [
             *root.glob("src/**/*.py"),
+            *root.glob("src/**/*.css"),
+            *root.glob("src/**/*.html"),
             *root.glob("scripts/*.py"),
             root / "pyproject.toml",
             root / "requirements.lock",

@@ -5,9 +5,9 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "setpiece-press-miner"
 version = "0.1.0"
-description = "Local, traceable football event research; Stages 3–4 real-event analysis"
+description = "Local, traceable football event research; Stage 5 local visual analysis"
 requires-python = ">=3.11"
-dependencies = ["numpy==2.3.5", "pandas==2.3.3", "matplotlib==3.10.1", "scikit-learn==1.7.2"]
+dependencies = ["numpy==2.3.5", "pandas==2.3.3", "matplotlib==3.10.1", "scikit-learn==1.7.2", "streamlit==1.67.0", "reportlab==4.4.9", "pypdf==6.21.4"]
 
 [project.optional-dependencies]
 dev = ["pytest==8.4.2", "pytest-cov==7.0.0", "ruff==0.14.6"]
@@ -28,3 +28,6 @@ line-length = 100
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
+
+[tool.setuptools.package-data]
+spm = ["report/templates/*.css", "report/templates/*.html"]

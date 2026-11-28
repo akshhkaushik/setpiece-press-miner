@@ -545,3 +545,92 @@ minimum KMeans adjusted Rand agreement with default over declared weights
 family is Low, even if the two default methods happen to agree. Actual minimum
 ARI and the stability reason are exported in every routine summary, and the
 review reports them. This does not replace Stage 6 split-half/video validation.
+
+## Stage 5 — local visual layer and A4 evidence briefs
+
+Approved by the user on 2026-11-29. Use the integrated Codex Sites design guidance
+for the local dashboard and the PDF skill's render/inspect workflow for the A4
+brief. No Site registration, Canva upload, publication or remote model service.
+The selected dashboard framework is Streamlit 1.67.0, matching the earlier
+recommendation. It retains the Python project and a real-data workflow rather
+than adding a second application stack. Native tabs preserve accessible controls;
+state-aware tabs execute only the active view. Native Streamlit AppTest and actual
+browser inspection check the controls and responsive layouts.
+
+Primary interface references checked against the installed pinned implementation:
+https://docs.streamlit.io/develop/api-reference/layout/st.tabs
+https://docs.streamlit.io/develop/api-reference/caching-and-state/st.query_params
+https://docs.streamlit.io/develop/api-reference/widgets/st.selectbox
+https://github.com/streamlit/docs/blob/main/content/develop/api-reference/configuration/config-toml.md
+
+The design uses the existing colour-blind-safe palette and DejaVu Sans family.
+Both font weights and the original StatsBomb logo are embedded locally; no
+remote fonts, photos or invented football illustrations. Repeated cards share
+spacing, typography and visible confidence labels. Body text in the dashboard
+is 16px; regular labels and chart captions are 14px, secondary provenance 12px.
+Reduced-motion preferences are respected. Small-screen cards stack, and dense
+scientific comparison charts can be panned within their own frame. Meaning is
+carried by text and marker shapes as well as colour. Every HTML figure has alt
+text and a source footer whose expandable details print the full actual match
+list, data/code commits, retrieval UTC and provenance key. A4 PDFs embed the
+same font, render to PNG with Poppler, and print every actual focal match ID.
+
+Source loading verifies every used Stage 3/4 CSV against its complete run manifest,
+and verifies the raw catalog checksum. A mismatch fails loudly; no demo/synthetic
+fallback. Presentation does not refit clusters or alter source outcomes. The
+original analytical code commit and new render code commit are recorded separately.
+CSS and HTML source files also enter the analytical source-tree fingerprint so
+that style edits require a new clean reviewable presentation build.
+
+Build 20 actual club-season briefs and one actual known-match brief. Any cataloged
+club/match combination can generate a brief on demand. A season brief uses actual
+family assignments and the original local-family/defensive/route statistics.
+The four brief metrics (mean pressure x, attacking-third share, known-window
+5-second regain rate and event-estimated intensity) are recomputed as ratios
+of the recorded team/match contributions, resampling only the focal club's actual
+38 matches. This keeps its printed input scope truthful and compact. The dashboard's
+league comparison charts retain the paired 380-match bootstrap from Stage 4, so
+bounds can differ slightly from the club-only brief without any point-estimate
+change. A4 does not print other-club baseline results under a 38-match footer.
+
+For a one-match brief, filter the actual feature/contribution rows to that match.
+Retain the season family labels explicitly as season labels, without claiming a
+new supported one-match cluster. Recompute the observed numerators/denominators;
+all confidence is Low and interval bounds remain NaN with the existing too-few-
+matches reason, serialized as JSON null with the reason retained. No season
+interval is borrowed and no extra matches are generated.
+
+Top three family cards rank Corner before other restart types, then actual
+frequency. The dashboard exposes every retained family for the selected type and
+method, plus the rare/unclassified count and underlying UUIDs. All arrows are
+actual canonical delivery start/end pairs. Arrow opacity follows the family's
+observed share; fixed target bins count observed endpoints with no smoothing.
+No model centroid is plotted as an observed action. Conceded endpoints are coloured
+by the actual target-zone shot rate; marker shape also identifies recorded shots.
+
+The two defensive targets are review candidates, not proven weaknesses. Prefer
+cohorts meeting the declared event/match sample support, then Corner destinations
+and higher observed shot rate; retain each original confidence label. The three
+'how to attack' prompts use two such destination cohorts and the most frequent
+eligible observed progressive-completion route. The three 'how they will attack'
+prompts use the three actual family cohorts. Every claim is a fixed template
+filled from the same numerical evidence object used by charts, with n, interval
+or unavailable reason, confidence and actual event IDs. If no further eligible
+cohort exists, print insufficient evidence (n=0 descriptive absence), never a
+fabricated recommendation. Neither group asserts causation, verified marking
+faults, line breaks or current-team tactics.
+
+The match drill-down lists actual restart/pressure UUIDs and complete sequence
+UUID lists. Its raw JSON selector can inspect every actual event in that match,
+including opponent passes and shots, rather than only the primary anchor types.
+CSV downloads preserve NaN and reason columns. Data Quality shows actual coverage,
+missing measurements, origin exclusions, unknown windows and all backwards clock
+pairs, with source/code audit details. Competition/season controls enable only
+the analysed 11/27 scope; other competitions are not represented with fake data.
+
+Run the server on 127.0.0.1 only. Disable browser.gatherUsageStats in both tracked
+configuration and the make command. Use no external asset requests, API keys or
+cloud persistence. A stale/incomplete presentation or changed analytical/source
+fingerprint must block use and direct the analyst to rebuild. Stage 6 full-clone,
+byte-identical reproducibility, split-half stability and video auditing remain
+separate, pending work; no High-confidence labels are introduced by design.

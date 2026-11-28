@@ -371,3 +371,201 @@ def render_stage4(run: AnalysisRun) -> None:
     pressure_locations(run, tables)
     regains_and_predecessors(run, tables)
     escape_and_zone_rates(run, tables)
+
+
+def presentation_press(data, team: int, view: str) -> str:
+    """Compact scientific charts over real source points and audited rate summaries."""
+    import io
+
+    frame = data.tables["pressures"].loc[data.tables["pressures"].team_id.eq(team)]
+    metrics = (
+        data.tables["press_metrics"]
+        .loc[data.tables["press_metrics"].team_id.eq(team)]
+        .set_index("metric")
+    )
+    fig, ax = plt.subplots(figsize=(8, 4.4))
+    if view == "locations":
+        valid = frame.loc[frame.x.notna() & frame.y.notna()]
+        hist, xs, ys = np.histogram2d(
+            valid.x,
+            valid.y,
+            bins=(config.PRESS_GRID_X_BINS, config.PRESS_GRID_Y_BINS),
+            range=((0, 120), (0, 80)),
+        )
+        mesh = ax.pcolormesh(xs, ys, hist.T, cmap="Blues", shading="flat")
+        draw_pitch(ax)
+        fig.colorbar(mesh, ax=ax, fraction=0.025, pad=0.02, label="Actual pressure count / bin")
+        ax.set_title("Where recorded pressures occur", loc="left", fontsize=14, fontweight="bold")
+        ax.text(
+            0.5,
+            -0.09,
+            f"Attack → · n={len(valid):,}; unknown "
+            f"location={len(frame) - len(valid)} · no smoothing",
+            ha="center",
+            transform=ax.transAxes,
+            fontsize=10,
+        )
+    elif view == "height":
+        row = metrics.loc["press_height"]
+        _error_point(ax, row, 1)
+        _error_point(ax, row, 0, baseline=True)
+        ax.set_yticks([0, 1], ["Other 19 teams", "Selected club"])
+        ax.set_ylim(-0.6, 1.6)
+        ax.set_xlim(0, 120)
+        ax.set_xlabel("Mean normalised x · actor attacks left to right")
+        ax.set_title("Press height vs league", loc="left", fontsize=14, fontweight="bold")
+        ax.text(
+            0.02,
+            0.04,
+            f"n={int(row.n):,} · 90% paired match intervals · {row.confidence}",
+            transform=ax.transAxes,
+            fontsize=10,
+        )
+        ax.grid(axis="x", alpha=0.15)
+    elif view == "regains":
+        post = data.tables["post_regain"]
+        part = post.loc[post.team_id.eq(team) & post.default_window & post.high_regain.eq(True)]
+        draw_pitch(ax)
+        for flag, marker, colour, label in [
+            (False, "o", ZONE_COLOURS[4], "No recorded shot"),
+            (True, "*", ZONE_COLOURS[5], "Recorded shot in bounded 10s chain"),
+        ]:
+            selected = part.loc[part.shot_flag.eq(flag)]
+            ax.scatter(
+                selected.x,
+                selected.y,
+                s=55 if flag else 20,
+                c=colour,
+                marker=marker,
+                label=label,
+                alpha=0.8,
+            )
+        ax.set_title("Distinct high-regain proxies", loc="left", fontsize=14, fontweight="bold")
+        ax.legend(loc="upper left", fontsize=9, frameon=False)
+        ax.text(
+            0.5,
+            -0.08,
+            f"Attack → · n={len(part)} actual regains; x ≥80 · association only",
+            ha="center",
+            transform=ax.transAxes,
+            fontsize=10,
+        )
+    elif view == "triggers":
+        labels = ["back_pass", "bad_touch", "throw_in", "goal_kick", "other_pass", "unidentified"]
+        bursts = data.tables["bursts"].loc[data.tables["bursts"].team_id.eq(team)]
+        for i, label in enumerate(labels):
+            row = metrics.loc[f"burst_preceded_by_{label}"]
+            ax.barh(i, row.estimate, color=ZONE_COLOURS[4], alpha=0.65)
+            if math.isfinite(row.ci_low):
+                ax.plot([row.ci_low, row.ci_high], [i, i], color=INK, lw=2)
+            ax.text(
+                0.98,
+                i,
+                f"n={bursts.trigger_label.eq(label).sum()} · {row.confidence}",
+                transform=ax.get_yaxis_transform(),
+                ha="right",
+                va="center",
+                fontsize=10,
+            )
+        ax.set_yticks(range(len(labels)), [s.replace("_", " ") for s in labels])
+        ax.invert_yaxis()
+        ax.set_xlim(0, 1)
+        ax.set_xlabel("Share of recorded bursts · 90% match intervals")
+        ax.set_title(
+            "Recorded burst predecessors, not proven triggers",
+            loc="left",
+            fontsize=13,
+            fontweight="bold",
+        )
+    elif view == "zones":
+        draw_pitch(ax)
+        rows = data.tables["zones"].loc[data.tables["zones"].team_id.eq(team)]
+        for row in rows.itertuples():
+            if row.zone == "unknown":
+                continue
+            third, channel = row.zone.split("_")
+            x = ("defensive", "middle", "attacking").index(third) * 40
+            y = ("top", "centre", "bottom").index(channel) * 80 / 3
+            ax.add_patch(
+                Rectangle(
+                    (x, y),
+                    40,
+                    80 / 3,
+                    facecolor=plt.cm.Blues(min(1, row.estimate / 0.3)),
+                    alpha=0.7,
+                    zorder=0,
+                )
+            )
+            ci = (
+                f"{100 * row.ci_low:.0f}-{100 * row.ci_high:.0f}%"
+                if math.isfinite(row.ci_low)
+                else "CI unavailable"
+            )
+            ax.text(
+                x + 20,
+                y + 80 / 6,
+                f"{100 * row.estimate:.0f}% [{ci}]\nn={row.n}; "
+                f"unknown={row.unknown_n}\n{row.confidence}",
+                ha="center",
+                va="center",
+                fontsize=9,
+                bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.9, "pad": 2},
+                zorder=5,
+            )
+        ax.set_title(
+            "Regain within 5s by pressure zone", loc="left", fontsize=14, fontweight="bold"
+        )
+        ax.text(
+            0.5,
+            -0.08,
+            "Attack → · known windows only; overlapping pressures may share a regain",
+            ha="center",
+            transform=ax.transAxes,
+            fontsize=10,
+        )
+    elif view == "comparison":
+        names = [
+            "pressure_share_attacking_third",
+            "pressure_regain_5s",
+            "build_up_pass_completion",
+            "build_up_long_ball",
+            "high_regain_shot_10s",
+        ]
+        labels = [
+            "Attacking-third pressure share",
+            "5s pressure-regain association",
+            "Opponent build-up completion",
+            "Opponent long-ball rate",
+            "High-regain 10s shot rate",
+        ]
+        for i, name in enumerate(names):
+            row = metrics.loc[name]
+            ax.plot([row.estimate, row.baseline], [i, i], color="#BAC8D4", lw=2)
+            _error_point(ax, row, i - 0.08)
+            _error_point(ax, row, i + 0.08, baseline=True)
+            ax.text(
+                1.01,
+                i,
+                f"n={int(row.n)}\n{row.confidence}",
+                transform=ax.get_yaxis_transform(),
+                va="center",
+                fontsize=9,
+            )
+        ax.set_yticks(range(len(names)), labels)
+        ax.invert_yaxis()
+        ax.set_xlim(0, 1)
+        ax.set_xlabel("Rate · circle selected club / triangle other 19 teams · 90% intervals")
+        ax.set_title("Team vs competition baseline", loc="left", fontsize=14, fontweight="bold")
+    else:
+        raise ValueError("Unknown pressing chart view")
+    fig.patch.set_facecolor("white")
+    fig.subplots_adjust(
+        left=0.3 if view == "comparison" else 0.16 if view == "triggers" else 0.04,
+        right=0.88 if view == "comparison" else 0.96,
+        top=0.88,
+        bottom=0.16,
+    )
+    buffer = io.StringIO()
+    fig.savefig(buffer, format="svg", metadata={"Date": None})
+    plt.close(fig)
+    return buffer.getvalue()

@@ -121,3 +121,34 @@ sensitivity too, forcing unstable local families Low. Corner minimum ARI 0.867
 supports a conditional delivery-family hypothesis; no complete routine or High
 confidence is claimed. Retain all candidate results and show actual sensitivity
 numbers in the review. This guard changes confidence, not source data or outcomes.
+
+2026-11-29 — User approved Stage 5 and requested integrated Codex design skills.
+Use Sites design guidance in its local-only branch and the PDF render/inspect
+skill. Keep the existing Python layout and the recommended Streamlit framework.
+No hosting registration, cloud design tool, upload or publication is authorized.
+
+2026-11-29 — Choose an opposition-desk visual system: navy header/sidebar, white
+scientific cards, existing blue/amber/green accessible palette, one locally
+embedded DejaVu Sans family, actual pitch diagrams and explicit confidence.
+No synthetic stadium imagery, invented player positions or decorative fake metrics.
+
+2026-11-29 — Pin Streamlit 1.67.0, ReportLab 4.4.9 and pypdf 6.21.4. The latter
+two match the bundled PDF runtime; preserve upstream NumPy/pandas/scikit-learn
+and Pillow versions. Announce exact metadata/wheel URLs before download; record
+66.3MB wheel plan and verify SHA256 before offline local-wheel installation.
+
+2026-11-29 — Keep the one-page A4 scope to the actual focal club matches. Recompute
+four pressing intervals from those real match blocks; retain paired-season
+380-match comparison intervals only in the dashboard. Print all focal match IDs,
+source/data retrieval, analytical commit and render commit in every PDF footer.
+One-match briefs are Low, with unavailable intervals, and reuse labelled season
+families without claiming a match-specific routine model.
+
+2026-11-29 — Build real briefs for all 20 clubs and the known actual Barcelona
+match. Other actual match briefs generate on demand. Map the requested six
+coaching bullets to source-derived video-review prompts, retaining n, bounds,
+confidence and UUID evidence; unsupported tactics or marking claims are forbidden.
+
+2026-11-29 — Loopback-only Streamlit server, usage telemetry disabled and fonts/
+source logo embedded locally. Preserve checksums, code fingerprinting (including
+CSS/HTML), source-run identity and a fail-loud path for stale or missing data.

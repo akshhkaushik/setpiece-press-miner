@@ -3,12 +3,14 @@
 A local football-analysis portfolio project for coaches and analysts: explainable
 set-piece routines, defensive weaknesses, pressing and post-regain outcomes.
 
-**Stages 3–4.** Real-event delivery-family hypotheses and recorded pressing
-patterns are implemented for all 380 LaLiga 2015/16 matches, with Barcelona as
-the historical example. No synthetic football observations, interpolated player
-positions or imputed outcomes enter the analysis. Methods, explicit exclusions,
-90% match-bootstrap intervals and event UUIDs accompany the outputs. Stage 5
-A4 briefs/dashboard and Stage 6 stability/video validation remain pending.
+**Stage 5.** A local opposition-analysis desk and one-page A4 evidence briefs
+now use the real 380-match La Liga 2015/16 analytical snapshot. Select any of the
+20 clubs, compare delivery-family hypotheses and pressing metrics, inspect
+match/event UUIDs and source JSON, and review coverage/missingness. PDF/PNG briefs
+are generated for every club; actual match briefs can be requested on demand.
+All claims use numerical templates, sample sizes, intervals/reasons and
+confidence. Stage 6 stability/video validation and Stage 7 portfolio polish
+remain pending. No synthetic football observations enter the analysis.
 
 ## Run locally
 
@@ -20,6 +22,8 @@ make test lint
 make data
 make features  # Stage 2 extraction and draft zone diagram
 make mine      # Stages 3–4; requires clean committed code and real cache
+make report    # Stage 5: 20 club A4 PDFs/PNGs + an actual one-match example
+make dash      # local Streamlit desk at http://127.0.0.1:8501
 ```
 
 `make data` is offline: it imports an already downloaded pinned archive and builds
@@ -48,7 +52,10 @@ It verifies source UUIDs and upstream outcomes, records clean generating commits
 and fails if analytical source changes during a run. Tables and review notes are
 under data/derived/stage3/ and stage4/; three PNG/SVG examples per stage are under
 outputs/stage3/ and stage4/. The SQLite provenance table resolves every scope.
-`report`, `dash` and `all` remain gated for later stages. Full clean-clone,
+`make report` builds the Stage 5 presentation manifest and actual-scope briefs.
+`make dash` binds only to 127.0.0.1 and disables usage telemetry. It needs complete,
+unchanged Stage 3–5 snapshots; no sample fallback. `all` remains gated for Stage 6.
+Full clean-clone,
 byte-identical analysis reproducibility is a Stage 6 deliverable.
 
 ## Outputs and verification
@@ -108,3 +115,25 @@ progressive completions, not proved tactical escapes. Burst predecessors are
 associations, not causes. No 360 exists for this season; true contact wins,
 marking styles and total players at delivery remain unknown. Bootstrap weights
 reuse actual matches and do not create synthetic football observations.
+
+## Stage 5 visual desk
+
+Use the Overview, Set pieces, Pressing, Match drill-down and Data quality tabs.
+The competition/season controls enable only the analysed 11/27 scope. Every
+retained family can be inspected under either method, with real arrows, count
+tiles, frequency/outcome intervals and original event IDs. Comparison charts
+retain the paired-season bootstrap; the A4 summary uses focal-club match blocks.
+All fonts and attribution assets stay local. One-match CIs remain unavailable,
+with Low confidence, and season family labels are explicitly labelled as such.
+
+```
+.venv/bin/python scripts/stage5_present.py --team 217 --match-id 3825660
+```
+
+The example IDs above belong to the actual known-match audit. Other requests
+must use IDs from the verified catalog. On-demand files go to
+outputs/stage5_requested/ without overwriting the season dashboard snapshot.
+Full source/input/code hashes and actual match lists resolve through SQLite;
+PDF footers print them and chart source footers expose them in HTML. Review
+candidates are observational, not proof of causation or marking faults. Do not
+publish derived data/analysis without the separate rights review described above.

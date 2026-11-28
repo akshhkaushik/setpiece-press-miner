@@ -403,3 +403,856 @@ def write_stage4_review(run: AnalysisRun) -> None:
     ]
     lines += _provenance_note(run)
     (run.output / "report.md").write_text("\n".join(lines) + "\n")
+
+
+# Stage 5: presentation summaries use the pinned real analytical tables only.
+class PresentationData:
+    """Read a verified analytical snapshot without refitting or inventing observations."""
+
+    TABLES = {
+        "features": (3, "features_and_assignments"),
+        "routines": (3, "routine_statistics"),
+        "defence": (3, "defensive_outcomes"),
+        "setpiece_baseline": (3, "league_comparisons"),
+        "models": (3, "model_selection"),
+        "press_metrics": (4, "league_metrics"),
+        "contributions": (4, "metric_match_contributions"),
+        "pressures": (4, "pressures"),
+        "post_regain": (4, "post_regain"),
+        "routes": (4, "escape_routes"),
+        "zones": (4, "pressure_zone_regain_rates"),
+        "bursts": (4, "bursts"),
+        "clock_anomalies": (4, "clock_anomalies"),
+    }
+
+    def __init__(self, derived=None, *, verify=True):
+        """Verify file hashes before exposing the same snapshot to charts and report claims."""
+        import hashlib
+        import json
+
+        from spm import config
+
+        self.derived = derived or config.DERIVED
+        self.runs = {
+            stage: json.loads((self.derived / f"stage{stage}/run.json").read_text())
+            for stage in (3, 4)
+        }
+        if any(run["status"] != "COMPLETE" for run in self.runs.values()):
+            raise ValueError("Complete real Stage 3 and 4 outputs are required; no fallback data")
+        if self.runs[3]["match_ids"] != self.runs[4]["match_ids"]:
+            raise ValueError("Analytical snapshots disagree on actual match membership")
+        self.tables = {}
+        for name, (stage, stem) in self.TABLES.items():
+            path = self.derived / f"stage{stage}/{stem}.csv"
+            if (
+                verify
+                and hashlib.sha256(path.read_bytes()).hexdigest()
+                != self.runs[stage]["artifacts"][stem]["sha256"]
+            ):
+                raise ValueError(f"Analytical snapshot checksum mismatch: {path.name}")
+            columns = None
+            if name == "post_regain":
+                columns = [
+                    "match_id",
+                    "team_id",
+                    "regain_event_id",
+                    "x",
+                    "y",
+                    "default_window",
+                    "high_regain",
+                    "shot_flag",
+                    "sequence_xg",
+                    "provenance_id",
+                ]
+            self.tables[name] = pd.read_csv(path, low_memory=False, usecols=columns)
+        manifest = json.loads((config.RAW / "manifest.json").read_text())
+        info = manifest["files"][f"data/matches/{config.COMPETITION_ID}/{config.SEASON_ID}.json"]
+        payload = (config.RAW / info["cache_path"]).read_bytes()
+        if hashlib.sha256(payload).hexdigest() != info["sha256"]:
+            raise ValueError("Actual match catalog checksum mismatch")
+        self.matches = {row["match_id"]: row for row in json.loads(payload)}
+        self.match_ids = sorted(self.matches)
+        self.team_names = {}
+        self.team_matches = {}
+        self.opponents = {}
+        for mid, match in sorted(self.matches.items()):
+            sides = [match["home_team"], match["away_team"]]
+            ids = [sides[0]["home_team_id"], sides[1]["away_team_id"]]
+            names = [sides[0]["home_team_name"], sides[1]["away_team_name"]]
+            for i, team in enumerate(ids):
+                self.team_names[team] = names[i]
+                self.team_matches.setdefault(team, []).append(mid)
+                self.opponents[(mid, team)] = ids[1 - i]
+        feature = self.tables["features"]
+        feature["defending_team_id"] = [
+            self.opponents[(int(mid), int(team))]
+            for mid, team in zip(feature.match_id, feature.team_id, strict=True)
+        ]
+
+    def scope_matches(self, team: int, match_id: int | None = None) -> list[int]:
+        """Return actual team membership; reject a match belonging to other clubs."""
+        if team not in self.team_names:
+            raise ValueError("Unknown club for the analysed competition")
+        if match_id is not None and match_id not in self.team_matches[team]:
+            raise ValueError("Selected match does not belong to this club")
+        return [match_id] if match_id is not None else self.team_matches[team]
+
+    def routine_cards(
+        self, team: int, match_id: int | None = None, *, method="kmeans", kind=None
+    ) -> list[dict]:
+        """Actual delivery-family cards; a match reuses season labels with Low confidence."""
+        import numpy as np
+
+        from spm import config
+        from spm.setpieces.outcomes import MatchBootstrap
+
+        if method not in ("kmeans", "hdbscan"):
+            raise ValueError("Unsupported routine method")
+        mids = self.scope_matches(team, match_id)
+        features = self.tables["features"]
+        features = features.loc[features.team_id.eq(team) & features.match_id.isin(mids)]
+        if kind is not None:
+            features = features.loc[features.setpiece_type.eq(kind)]
+        stats = self.tables["routines"]
+        stats = stats.loc[stats.team_id.eq(team) & stats.method.eq(method)]
+        cards = []
+        column = f"{method}_cluster"
+        for (restart, cluster), part in features.loc[features[column].ge(0)].groupby(
+            ["setpiece_type", column], sort=True
+        ):
+            original = stats.loc[
+                stats.setpiece_type.eq(restart) & stats.cluster.eq(cluster)
+            ].set_index("metric")
+            if original.empty:
+                raise ValueError("Assignment has no original audited routine summary")
+            type_rows = features.loc[features.setpiece_type.eq(restart)]
+            metrics = {}
+            if match_id is None:
+                metrics = {metric: row.to_dict() for metric, row in original.iterrows()}
+            else:
+                boot = MatchBootstrap(mids)
+                metrics["frequency_share"] = boot.ratio(
+                    type_rows,
+                    type_rows[column].eq(cluster).to_numpy(float),
+                    np.ones(len(type_rows)),
+                    n=len(part),
+                    evidence_matches=part.match_id.nunique(),
+                ).columns()
+                for metric, value_column in [
+                    ("shot_rate", "shot_flag"),
+                    ("goal_rate", "goal_flag"),
+                    ("xg_per_restart", "sequence_xg"),
+                ]:
+                    valid = part.loc[part.outcome_eligible & part[value_column].notna()]
+                    metrics[metric] = boot.ratio(
+                        valid, valid[value_column].to_numpy(float), np.ones(len(valid))
+                    ).columns()
+                for value in metrics.values():
+                    value["confidence"] = "Low"
+            frequency = metrics["frequency_share"]
+            targets = part.target_zone.value_counts()
+            cards.append(
+                {
+                    "kind": restart,
+                    "cluster": int(cluster),
+                    "label": f"{restart} {'K' if method == 'kmeans' else 'H'}{int(cluster):02d}",
+                    "n": len(part),
+                    "total": len(type_rows),
+                    "matches": part.match_id.nunique(),
+                    "share": frequency,
+                    "shot": metrics["shot_rate"],
+                    "goal": metrics["goal_rate"],
+                    "xg": metrics["xg_per_restart"],
+                    "confidence": frequency["confidence"],
+                    "geometry_min_ari": original.iloc[0].geometry_min_ari,
+                    "target_zone": str(targets.index[0]) if len(targets) else "unknown",
+                    "event_ids": part.restart_event_id.tolist(),
+                    "source_provenance_id": str(original.iloc[0].provenance_id),
+                    "hypothesis": "Season delivery-family hypothesis"
+                    if match_id is None
+                    else "Season family label; one-match observation only",
+                    "method": method,
+                }
+            )
+        priority = {kind: i for i, kind in enumerate(config.RESTART_TYPES)}
+        return sorted(cards, key=lambda row: (priority[row["kind"]], -row["n"], row["cluster"]))
+
+    def defensive_cards(self, team: int, match_id: int | None = None) -> list[dict]:
+        """Rank observed destinations; never infer marking faults or physical touch wins."""
+        import numpy as np
+
+        from spm import config
+        from spm.setpieces.outcomes import MatchBootstrap
+
+        mids = self.scope_matches(team, match_id)
+        frame = self.tables["features"]
+        frame = frame.loc[frame.defending_team_id.eq(team) & frame.match_id.isin(mids)]
+        cards = []
+        for (kind, zone), part in frame.groupby(["setpiece_type", "target_zone"], sort=True):
+            if match_id is None:
+                s = self.tables["defence"]
+                selected = s.loc[
+                    s.team_id.eq(team) & s.setpiece_type.eq(kind) & s.target_zone.eq(zone)
+                ]
+                result = {row.metric: row._asdict() for row in selected.itertuples(index=False)}
+            else:
+                boot = MatchBootstrap(mids)
+                result = {}
+                for metric, column in [
+                    ("shot_rate_against", "shot_flag"),
+                    ("goal_rate_against", "goal_flag"),
+                    ("xg_per_restart_against", "sequence_xg"),
+                ]:
+                    valid = part.loc[part.outcome_eligible & part[column].notna()]
+                    result[metric] = boot.ratio(
+                        valid, valid[column].to_numpy(float), np.ones(len(valid))
+                    ).columns()
+                    result[metric]["confidence"] = "Low"
+            shot = result["shot_rate_against"]
+            cards.append(
+                {
+                    "kind": kind,
+                    "zone": zone,
+                    "n": int(shot["n"]),
+                    "matches": int(shot["n_matches"]),
+                    "shot": shot,
+                    "goal": result["goal_rate_against"],
+                    "xg": result["xg_per_restart_against"],
+                    "confidence": shot["confidence"],
+                    "event_ids": part.restart_event_id.tolist(),
+                    "source_provenance_id": str(part.provenance_id.iloc[0]),
+                    "supported": shot["n"] >= config.MIN_PRESS_PATTERN_EVENTS
+                    and shot["n_matches"] >= config.MEDIUM_SAMPLE_MATCHES,
+                }
+            )
+        priority = {kind: i for i, kind in enumerate(config.RESTART_TYPES)}
+        return sorted(
+            cards,
+            key=lambda row: (
+                not row["supported"],
+                priority[row["kind"]],
+                -row["shot"]["estimate"] if math.isfinite(row["shot"]["estimate"]) else 1,
+            ),
+        )
+
+    def press_cards(self, team: int, match_id: int | None = None) -> list[dict]:
+        """Use actual focal match blocks for report CIs; comparisons retain the season bootstrap."""
+        from spm.setpieces.outcomes import MatchBootstrap
+
+        mids = self.scope_matches(team, match_id)
+        boot = MatchBootstrap(mids)
+        source = self.tables["press_metrics"]
+        source = source.loc[source.team_id.eq(team)].set_index("metric")
+        frame = self.tables["contributions"]
+        frame = frame.loc[frame.team_id.eq(team) & frame.match_id.isin(mids)]
+        names = [
+            ("press_height", "Mean pressure height", "x / 120", False),
+            (
+                "pressure_share_attacking_third",
+                "Attacking-third share",
+                "of located pressures",
+                True,
+            ),
+            ("pressure_regain_5s", "Regain within 5 seconds", "of known pressure windows", True),
+            (
+                "intensity_outside_own_third",
+                "Pressure intensity",
+                "/ estimated opponent live minute",
+                False,
+            ),
+        ]
+        cards = []
+        for metric, label, unit, percent in names:
+            part = frame.loc[frame.metric.eq(metric)]
+            stats = boot.ratio(
+                part,
+                part.numerator.to_numpy(float),
+                part.denominator.to_numpy(float),
+                n=int(part.support_n.sum()),
+            ).columns()
+            if match_id is not None or source.loc[metric, "confidence"] == "Low":
+                stats["confidence"] = "Low"
+            cards.append(
+                {
+                    "metric": metric,
+                    "label": label,
+                    "unit": unit,
+                    "percent": percent,
+                    **stats,
+                    "unknown_n": int(part.unknown_n.sum()),
+                    "source_provenance_id": str(source.loc[metric, "provenance_id"]),
+                }
+            )
+        return cards
+
+    def route_card(self, team: int, match_id: int | None = None) -> dict | None:
+        """Return the most observed eligible progressive-completion proxy, with actual UUIDs."""
+        import numpy as np
+
+        from spm.setpieces.outcomes import MatchBootstrap
+
+        if match_id is None:
+            part = self.tables["routes"]
+            part = part.loc[part.team_id.eq(team) & part.meets_minimum].sort_values(
+                ["numerator", "n"], ascending=False
+            )
+            if part.empty:
+                return None
+            row = part.iloc[0].to_dict()
+            return {**row, "source_provenance_id": row["provenance_id"]}
+        self.scope_matches(team, match_id)
+        cols = [
+            "match_id",
+            "analysis_team_id",
+            "event_type",
+            "in_build_up_zone",
+            "ownership_context_valid",
+            "start_zone",
+            "height",
+            "pass_mode",
+            "escape_proxy",
+            "event_id",
+            "provenance_id",
+        ]
+        data = pd.read_csv(
+            self.derived / "stage4/under_pressure_actions.csv", usecols=cols, low_memory=False
+        )
+        data = data.loc[
+            data.match_id.eq(match_id)
+            & data.analysis_team_id.eq(team)
+            & data.event_type.eq("Pass")
+            & data.in_build_up_zone.eq(True)
+            & data.ownership_context_valid
+        ]
+        candidates = []
+        boot = MatchBootstrap([match_id])
+        for (zone, height, mode), part in data.groupby(
+            ["start_zone", "height", "pass_mode"], dropna=False, sort=True
+        ):
+            valid = part.loc[part.escape_proxy.notna()]
+            result = boot.ratio(
+                valid, valid.escape_proxy.to_numpy(float), np.ones(len(valid))
+            ).columns()
+            result["confidence"] = "Low"
+            candidates.append(
+                {
+                    **result,
+                    "start_zone": zone,
+                    "height": height,
+                    "pass_mode": mode,
+                    "event_ids": part.event_id.tolist(),
+                    "source_provenance_id": str(part.provenance_id.iloc[0]),
+                }
+            )
+        return max(candidates, key=lambda row: (row["numerator"], row["n"])) if candidates else None
+
+    def brief(self, team: int, match_id: int | None = None) -> dict:
+        """Build all report copy from guarded, source-backed numerical summaries."""
+        mids = self.scope_matches(team, match_id)
+        routines = self.routine_cards(team, match_id)[:3]
+        defence = self.defensive_cards(team, match_id)[:2]
+        metrics = self.press_cards(team, match_id)
+        route = self.route_card(team, match_id)
+        attack = []
+        them = []
+        for row in defence:
+            attack.append(
+                {
+                    "statement": (
+                        f"Review {row['kind'].lower()}s to "
+                        f"{row['zone'].replace('_', ' ')}: shot rate "
+                        f"{display_band(row['shot'], True)}, n={row['n']}; "
+                        f"{row['confidence']}. Destination association; confirm on "
+                        f"video."
+                    ),
+                    "n": row["n"],
+                    "confidence": row["confidence"],
+                    "event_ids": row["event_ids"],
+                    "source_provenance_id": row["source_provenance_id"],
+                }
+            )
+        if route is not None:
+            attack.append(
+                {
+                    "statement": (
+                        f"Observed {str(route['height']).lower()} from "
+                        f"{str(route['start_zone']).replace('defensive_', 'own-third ')}: "
+                        f"{display_band(route, True)} progressive completions, "
+                        f"n={int(route['n'])}; {route['confidence']}. A proxy, not a "
+                        f"verified line break."
+                    ),
+                    "n": int(route["n"]),
+                    "confidence": route["confidence"],
+                    "event_ids": route["event_ids"],
+                    "source_provenance_id": route["source_provenance_id"],
+                }
+            )
+        for row in routines:
+            them.append(
+                {
+                    "statement": (
+                        f"Prepare to review {row['label']}: share "
+                        f"{display_band(row['share'], True)}, n={row['n']}; shot rate "
+                        f"{display_band(row['shot'], True)}. {row['confidence']} "
+                        f"family hypothesis."
+                    ),
+                    "n": row["n"],
+                    "confidence": row["confidence"],
+                    "event_ids": row["event_ids"],
+                    "source_provenance_id": row["source_provenance_id"],
+                }
+            )
+        for group in (attack, them):
+            while len(group) < 3:
+                group.append(
+                    {
+                        "statement": (
+                            "Insufficient observed evidence for another review "
+                            "candidate; n=0; CI unavailable; Low."
+                        ),
+                        "n": 0,
+                        "confidence": "Low",
+                        "event_ids": [],
+                        "source_provenance_id": None,
+                        "reason": "NO_ADDITIONAL_ELIGIBLE_OBSERVED_COHORT",
+                    }
+                )
+        feature = self.tables["features"]
+        p = self.tables["pressures"]
+        selected = feature.team_id.eq(team) & feature.match_id.isin(mids)
+        press = p.team_id.eq(team) & p.match_id.isin(mids)
+        return {
+            "team_id": team,
+            "team": self.team_names[team],
+            "match_id": match_id,
+            "match_ids": mids,
+            "scope": "Season" if match_id is None else "One match - Low confidence",
+            "match_label": self.match_label(match_id)
+            if match_id is not None
+            else f"{len(mids)} matches / La Liga 2015/16",
+            "routines": routines,
+            "defence": defence,
+            "metrics": metrics,
+            "route": route,
+            "attack_claims": attack[:3],
+            "their_attack_claims": them[:3],
+            "restart_count": int(selected.sum()),
+            "pressure_count": int(press.sum()),
+            "unknown_pressure_windows": int(p.loc[press, "regain_flag"].isna().sum()),
+            "confidence": "Low" if match_id is not None else "Medium / Low - conditional evidence",
+            "analytical_code_commit": self.runs[4]["code_commit"],
+        }
+
+    def match_label(self, match_id: int) -> str:
+        """Label a real catalog fixture, without invented dates, teams or scores."""
+        row = self.matches[match_id]
+        return (
+            f"{row['match_date']} - {row['home_team']['home_team_name']} "
+            f"vs {row['away_team']['away_team_name']}"
+        )
+
+
+def display_band(row: dict, percent: bool = False) -> str:
+    """Readable evidence string, with missing intervals explicitly unavailable."""
+    value = float(row["estimate"])
+    low = float(row["ci_low"])
+    high = float(row["ci_high"])
+    if not math.isfinite(value):
+        return "unavailable (missing evidence)"
+    scale = 100 if percent else 1
+    precision = 1 if percent or abs(value) >= 1 else 3
+    text = f"{value * scale:.{precision}f}" + ("%" if percent else "")
+    return text + (
+        f" [{low * scale:.{precision}f}, {high * scale:.{precision}f}]"
+        if math.isfinite(low)
+        else " [CI unavailable]"
+    )
+
+
+def write_opposition_pdf(data: PresentationData, brief: dict, record: dict, output) -> None:
+    """Render one A4 page with source-generated claims and a full factual-scope footer."""
+    import io
+    from pathlib import Path
+    from xml.sax.saxutils import escape
+
+    import matplotlib
+    from reportlab.lib.colors import HexColor
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import ParagraphStyle
+    from reportlab.lib.utils import ImageReader
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+    from reportlab.pdfgen import canvas
+    from reportlab.platypus import Paragraph
+
+    from spm import config
+    from spm.viz.setpiece_plots import routine_pitch_png
+    from spm.viz.theme import ACCENT, BORDER, INK, MUTED
+
+    fonts = Path(matplotlib.get_data_path()) / "fonts/ttf"
+    for name, file in [("SPM", "DejaVuSans.ttf"), ("SPM-Bold", "DejaVuSans-Bold.ttf")]:
+        if name not in pdfmetrics.getRegisteredFontNames():
+            pdfmetrics.registerFont(TTFont(name, str(fonts / file)))
+    path = Path(output)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    c = canvas.Canvas(str(path), pagesize=A4, invariant=1)
+    c.setTitle(f"{brief['team']} - real-data opposition brief")
+    c.setAuthor("setpiece-press-miner - local research")
+    width, height = A4
+    margin = 30
+    content = width - 2 * margin
+    c.setFillColor(HexColor("#FFFFFF"))
+    c.rect(0, 0, width, height, fill=1, stroke=0)
+
+    def text(x, y, value, size=9, bold=False, colour=INK):
+        c.setFillColor(HexColor(colour))
+        c.setFont("SPM-Bold" if bold else "SPM", size)
+        c.drawString(x, y, str(value).replace("—", "-").replace("–", "-"))
+
+    def para(x, top, value, w, size=8.6, leading=11, colour=INK, bold=False):
+        style = ParagraphStyle(
+            "body",
+            fontName="SPM-Bold" if bold else "SPM",
+            fontSize=size,
+            leading=leading,
+            textColor=HexColor(colour),
+        )
+        p = Paragraph(escape(str(value).replace("—", "-").replace("–", "-")), style)
+        _, h = p.wrap(w, 1000)
+        p.drawOn(c, x, top - h)
+        return top - h
+
+    def box(x, y, w, h):
+        c.setFillColor(HexColor("#FFFFFF"))
+        c.setStrokeColor(HexColor(BORDER))
+        c.roundRect(x, y, w, h, 7, stroke=1, fill=1)
+
+    text(margin, 810, "SET-PIECE / PRESS MINER", 8.5, True, ACCENT)
+    title_size = 22 if len(brief["team"]) < 25 else 17
+    text(margin, 780, brief["team"], title_size, True)
+    text(margin, 761, "Opposition evidence brief - La Liga 2015/16", 10, False, MUTED)
+    para(margin, 748, brief["match_label"], content - 165, 8.3, 10, MUTED)
+    logo = config.RAW / "source_metadata/StatsBomb-logo.png"
+    if not logo.exists():
+        raise FileNotFoundError("Required original StatsBomb attribution logo is missing")
+    c.drawImage(
+        ImageReader(str(logo)),
+        width - margin - 140,
+        775,
+        width=140,
+        height=34,
+        preserveAspectRatio=True,
+        anchor="c",
+        mask="auto",
+    )
+    text(width - margin - 140, 758, "Historical data - local review", 7.7, False, MUTED)
+    text(margin, 714, "DELIVERY FAMILIES  /  hypotheses, not full routines", 9.7, True)
+    gap = 10
+    card_width = (content - 2 * gap) / 3
+    for i in range(3):
+        x = margin + i * (card_width + gap)
+        box(x, 527, card_width, 172)
+        if i >= len(brief["routines"]):
+            para(
+                x + 9,
+                683,
+                "No additional observed family. n=0; CI unavailable; Low.",
+                card_width - 18,
+            )
+            continue
+        row = brief["routines"][i]
+        text(x + 9, 684, row["label"], 9.5, True)
+        image = ImageReader(io.BytesIO(routine_pitch_png(data, row)))
+        c.drawImage(
+            image,
+            x + 6,
+            586,
+            width=card_width - 12,
+            height=89,
+            preserveAspectRatio=True,
+            anchor="c",
+            mask="auto",
+        )
+        c.setFillColor(HexColor("#E6EDF3"))
+        c.rect(x + 9, 580, card_width - 18, 3, stroke=0, fill=1)
+        c.setFillColor(HexColor(ACCENT))
+        c.rect(x + 9, 580, (card_width - 18) * row["share"]["estimate"], 3, stroke=0, fill=1)
+        bottom = para(
+            x + 9,
+            571,
+            (
+                f"Share {display_band(row['share'], True)}; "
+                f"n={row['n']}/{row['total']}. Shot "
+                f"{display_band(row['shot'], True)}. {row['confidence']}."
+            ),
+            card_width - 18,
+            8.1,
+            10.2,
+        )
+        if bottom < 532:
+            raise RuntimeError("Routine card overflow; revise the actual rendered PDF layout")
+    text(
+        margin,
+        511,
+        "Attack →; corners mirrored to top. Tiles are observed destination counts.",
+        7.7,
+        False,
+        MUTED,
+    )
+    text(
+        margin,
+        490,
+        "DEFENSIVE TARGETS  /  review candidates, not proven vulnerabilities",
+        9.4,
+        True,
+    )
+    half = (content - gap) / 2
+    for i in range(2):
+        x = margin + i * (half + gap)
+        box(x, 415, half, 63)
+        if i >= len(brief["defence"]):
+            para(x + 9, 465, "Insufficient recorded defensive destinations. n=0; Low.", half - 18)
+            continue
+        row = brief["defence"][i]
+        text(x + 9, 463, f"{row['kind']} - {row['zone'].replace('_', ' ')}", 9.1, True)
+        para(
+            x + 9,
+            453,
+            (
+                f"Shot rate {display_band(row['shot'], True)}; n={row['n']}, "
+                f"{row['matches']} matches. {row['confidence']}. No marking "
+                f"fault inferred."
+            ),
+            half - 18,
+            8.1,
+            10.3,
+        )
+    text(margin, 397, "PRESS SUMMARY  /  90% observed-match bootstrap intervals", 9.7, True)
+    small_gap = 7
+    tile = (content - 3 * small_gap) / 4
+    for i, row in enumerate(brief["metrics"]):
+        x = margin + i * (tile + small_gap)
+        box(x, 303, tile, 82)
+        labels = [
+            "Mean pressure x",
+            "Attacking-third share",
+            "Regain within 5s",
+            "Intensity estimate",
+        ]
+        text(x + 8, 369, labels[i], 8.1, True)
+        value = row["estimate"] * 100 if row["percent"] else row["estimate"]
+        text(
+            x + 8,
+            348,
+            (f"{value:.1f}" + ("%" if row["percent"] else ""))
+            if math.isfinite(value)
+            else "Unavailable",
+            19,
+            True,
+            ACCENT,
+        )
+        scale = 100 if row["percent"] else 1
+        bounds = (
+            f"90% [{row['ci_low'] * scale:.1f}, {row['ci_high'] * scale:.1f}]"
+            if math.isfinite(row["ci_low"])
+            else "90% CI unavailable"
+        )
+        text(x + 8, 333, bounds, 7.8, False, MUTED)
+        text(x + 8, 321, f"n={row['n']:,} - {row['confidence']}", 7.8)
+        if i == 3:
+            text(x + 8, 310, "/ opponent live min (est.)", 7.4, False, MUTED)
+        elif i == 2:
+            text(x + 8, 310, f"Unknown windows: {row['unknown_n']}", 7.4, False, MUTED)
+    text(margin, 283, "HOW TO ATTACK THEM", 9.5, True)
+    text(margin + half + gap, 283, "HOW THEY WILL ATTACK US", 9.5, True)
+    text(margin, 270, "Evidence-led video-review prompts only", 7.5, False, MUTED)
+    text(margin + half + gap, 270, "Observed delivery families; verify on video", 7.5, False, MUTED)
+    for col, claims in enumerate((brief["attack_claims"], brief["their_attack_claims"])):
+        x = margin + col * (half + gap)
+        y = 258
+        for claim in claims:
+            text(x, y - 8, "•", 8.8, True, ACCENT)
+            y = para(x + 10, y, claim["statement"], half - 12, 8.2, 10.5) - 5
+        if y < 123:
+            raise RuntimeError("Evidence bullets overflow the one-page brief")
+    para(
+        margin,
+        119,
+        (
+            "Conditional evidence only. No tracking/360, physical "
+            "touch-win or marking-style claims. Intensity estimates "
+            "time. Single-match intervals are unavailable and confidence "
+            "is Low."
+        ),
+        content,
+        7.4,
+        9,
+        MUTED,
+    )
+    c.setStrokeColor(HexColor(BORDER))
+    c.line(margin, 96, width - margin, 96)
+    footer = [
+        (
+            f"StatsBomb Open Data | "
+            f"competition_id={record['competition_id']} | "
+            f"season_id={record['season_id']} | "
+            f"n_matches={len(brief['match_ids'])}"
+        ),
+        f"Data {record['data_commit']} | retrieved UTC {record['retrieved_at_utc']}",
+        f"Analytical code {brief['analytical_code_commit']}",
+        f"Render code {record['code_commit']} | dirty={bool(record['code_dirty'])}",
+        f"Provenance {record['provenance_id']}",
+        "match_ids: " + ", ".join(str(mid) for mid in brief["match_ids"]),
+    ]
+    y = 91
+    for line in footer:
+        y = para(margin, y, line, content, 7.2, 8.5, MUTED)
+    if y < 15:
+        raise RuntimeError("Full real-match provenance footer overflow")
+    c.showPage()
+    c.save()
+
+
+def metric_tiles_html(brief: dict) -> str:
+    """Responsive numerical tiles; units, support and confidence are visible together."""
+    import html
+
+    tiles = []
+    for row in brief["metrics"]:
+        value = row["estimate"] * (100 if row["percent"] else 1)
+        shown = (
+            f"{value:.1f}" + ("%" if row["percent"] else "")
+            if math.isfinite(value)
+            else "Unavailable"
+        )
+        cls = "spm-low" if row["confidence"] == "Low" else "spm-medium"
+        tiles.append(
+            f'<article class="spm-kpi"><div class="label">{html.escape(row["label"])}</div>'
+            f'<div class="value">{shown}</div><span class="spm-badge '
+            f'{cls}">{row["confidence"]}</span>'
+            f'<div class="detail">90% {html.escape(display_band(row, row["percent"]))}<br>'
+            f"n={row['n']:,}; {row['n_matches']} matches; "
+            f"unknown={row['unknown_n']}<br>"
+            f"{html.escape(row['unit'])}</div></article>"
+        )
+    return '<div class="spm-kpis">' + "".join(tiles) + "</div>"
+
+
+def routine_card_html(data: PresentationData, card: dict, record: dict) -> str:
+    """One actual delivery-family figure, with frequency and outcome intervals, never a mockup."""
+    import html
+
+    from spm.viz.setpiece_plots import presentation_routine
+    from spm.viz.theme import chart_html
+
+    cls = "spm-low" if card["confidence"] == "Low" else "spm-medium"
+    caption = (
+        f"{card['label']}: n={card['n']}/{card['total']}; {card['matches']} matches; "
+        f"share {display_band(card['share'], True)}; {card['confidence']}. "
+        "Arrows are real deliveries; opacity follows family "
+        "frequency. Tiles are within-family observed counts."
+    )
+    chart = chart_html(presentation_routine(data, card), record, caption)
+    return (
+        f'<article class="spm-card"><h3>{html.escape(card["label"])} '
+        f'<span class="spm-badge {cls}">{card["confidence"]}</span></h3>{chart}'
+        f'<div class="big">{card["share"]["estimate"] * 100:.1f}% share</div>'
+        f'<div class="spm-meter"><span '
+        f'style="width:{card["share"]["estimate"] * 100:.4f}%"></span>'
+        f"</div>"
+        f"<p>Shot rate <strong>"
+        f"{display_band(card['shot'], True)}</strong> · "
+        f"n={card['shot']['n']}<br>"
+        f"Source xG/restart {display_band(card['xg'])} · {card['xg']['confidence']}<br>"
+        f"Goal rate {display_band(card['goal'], True)} · {card['goal']['confidence']}</p>"
+        f'<div class="subtle">{html.escape(card["hypothesis"])}. '
+        f"Total attackers and physical touch wins unavailable.</div>"
+        f"</article>"
+    )
+
+
+def overview_html(data: PresentationData, brief: dict, record: dict) -> str:
+    """Coach-facing overview sharing the exact evidence model used by the A4 PDF."""
+    import base64
+    import html
+
+    from spm import config
+
+    logo = base64.b64encode(
+        (config.RAW / "source_metadata/StatsBomb-logo.png").read_bytes()
+    ).decode()
+    hero = (
+        f'<header class="spm-hero"><div><div class="spm-eyebrow">'
+        f"Opposition desk / historical evidence</div>"
+        f"<h1>{html.escape(brief['team'])}</h1><p>{html.escape(brief['match_label'])}</p>"
+        f"<p>{brief['restart_count']:,} recorded restarts · "
+        f"{brief['pressure_count']:,} pressures · real StatsBomb "
+        f"events</p></div>"
+        f'<img class="spm-source-logo" src="data:image/png;'
+        f'base64,{logo}" alt="StatsBomb data source logo"></header>'
+    )
+    families = "".join(routine_card_html(data, card, record) for card in brief["routines"])
+    defensive = ""
+    for row in brief["defence"]:
+        defensive += (
+            f'<article class="spm-card"><h3>{html.escape(row["kind"])} / '
+            f"{html.escape(row['zone'].replace('_', ' '))}</h3>"
+            f'<div class="big">{row["shot"]["estimate"] * 100:.1f}% shot rate</div>'
+            f"<p>90% {display_band(row['shot'], True)} · n={row['n']} "
+            f"across {row['matches']} matches<br>"
+            f"<strong>{row['confidence']}</strong> · observed destination association</p>"
+            '<div class="subtle">Review candidate. Marking style and '
+            "physical first-contact wins are not determinable.</div>"
+            "</article>"
+        )
+    groups = []
+    for label, key in [
+        ("How to attack them", "attack_claims"),
+        ("How they will attack us", "their_attack_claims"),
+    ]:
+        items = "".join(f"<li>{html.escape(item['statement'])}</li>" for item in brief[key])
+        groups.append(
+            f'<article class="spm-card"><h3>{label}</h3><div '
+            f'class="subtle">Evidence-led video-review prompts</div><ul '
+            f'class="spm-actions">{items}</ul></article>'
+        )
+    footer = (
+        f'<footer class="spm-source">StatsBomb Open Data · '
+        f"competition_id={record['competition_id']} · "
+        f"season_id={record['season_id']}<br>"
+        f"Analytical code: {brief['analytical_code_commit']}<br>"
+        f"Render code: {record['code_commit']}<br>"
+        f"Data commit: {record['data_commit']} · retrieved UTC {record['retrieved_at_utc']}<br>"
+        f"Provenance: {record['provenance_id']} · match_ids: "
+        f"{html.escape(str(brief['match_ids']))}</footer>"
+    )
+    return (
+        hero + metric_tiles_html(brief) + "<h2>Three delivery families to review</h2>"
+        '<p class="spm-note">All intervals are 90% observed-match '
+        "bootstrap. Families are hypotheses. No inferred off-ball "
+        "movement.</p>"
+        f'<div class="spm-grid">{families}</div><h2>Defensive '
+        f'destinations to inspect</h2><div class="spm-two">'
+        f"{defensive}</div>"
+        f"<h2>Turn the observations into a video checklist</h2><div "
+        f'class="spm-two">{"".join(groups)}</div>'
+        '<p class="spm-scope">No tracking or 360 for this season. '
+        "Intensity estimates opponent live time. Sparse absent flags "
+        "remain unknown. "
+        "Nothing here proves a tactical cause or current team behaviour.</p>" + footer
+    )
+
+
+def json_safe(value):
+    """Serialize actual summaries without nonstandard JSON NaN or fabricated replacements."""
+    import numpy as np
+
+    if isinstance(value, dict):
+        return {str(k): json_safe(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [json_safe(v) for v in value]
+    if isinstance(value, np.generic):
+        return json_safe(value.item())
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
+    return value

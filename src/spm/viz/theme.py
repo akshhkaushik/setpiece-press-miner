@@ -107,3 +107,48 @@ def save_analysis_figure(
         )
         + "\n"
     )
+
+
+# Stage 5 uses the same accessible palette and locally embedded DejaVu font.
+ACCENT = ZONE_COLOURS[4]
+MUTED = "#526579"
+BORDER = "#DCE4EC"
+SURFACE = "#FFFFFF"
+DASHBOARD_CSS_PATH = "report/templates/dashboard.css"
+
+
+def dashboard_styles() -> str:
+    """Return self-contained CSS with the same locally embedded regular/bold font."""
+    import base64
+    from pathlib import Path
+
+    import matplotlib
+
+    font_dir = Path(matplotlib.get_data_path()) / "fonts/ttf"
+    css = (Path(__file__).resolve().parents[1] / DASHBOARD_CSS_PATH).read_text()
+    return css.replace(
+        "FONT_DATA", base64.b64encode((font_dir / "DejaVuSans.ttf").read_bytes()).decode()
+    ).replace(
+        "FONT_BOLD_DATA", base64.b64encode((font_dir / "DejaVuSans-Bold.ttf").read_bytes()).decode()
+    )
+
+
+def chart_html(svg: str, record: dict, caption: str) -> str:
+    """Wrap a native scientific SVG with accessible alt text and full printed lineage."""
+    import base64
+    import html
+
+    payload = base64.b64encode(svg.encode()).decode()
+    match_ids = record["match_ids"]
+    details = (
+        f"Source: {record['source']} | competition_id={record['competition_id']} | "
+        f"season_id={record['season_id']} | match_ids={match_ids} | "
+        f"data_commit={record['data_commit']} | retrieved_UTC={record['retrieved_at_utc']} | "
+        f"render_code_commit={record['code_commit']} | provenance_id={record['provenance_id']}"
+    )
+    return (
+        f'<figure class="spm-chart"><img src="data:image/svg+xml;base64,{payload}" '
+        f'alt="{html.escape(caption, quote=True)}"><figcaption>{html.escape(caption)}'
+        f"<details><summary>StatsBomb source and complete match provenance</summary>"
+        f"{html.escape(details)}</details></figcaption></figure>"
+    )
