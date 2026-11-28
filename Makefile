@@ -14,6 +14,9 @@ test:
 lint:
 	$(RUFF) check .
 	$(RUFF) format --check .
-features mine report dash all:
-	@echo "$@ is gated: Stage 1 only; obtain approval for subsequent stages."
+features:
+	$(PYTHON) scripts/stage2_extract.py
+	$(PYTHON) scripts/render_zones.py
+mine report dash all:
+	@echo "$@ is gated: Stage 2 only; obtain approval for subsequent stages."
 	@exit 2

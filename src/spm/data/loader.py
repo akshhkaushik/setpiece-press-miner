@@ -85,7 +85,7 @@ def flatten_events(events: list[dict]) -> pd.DataFrame:
 class EventLoader:
     """Read a pinned local cache, detect tampering, and capture provenance."""
 
-    def __init__(self, raw: Path, database: Path, identity: dict | None = None):
+    def __init__(self, raw: Path, database: Path, identity: dict | None = None) -> None:
         self.raw = raw
         self.database = database
         self.identity = identity
@@ -182,3 +182,21 @@ class EventLoader:
         temporary.write_text(json.dumps(manifest, sort_keys=True, indent=2) + "\n")
         temporary.replace(self.raw / "manifest.json")
         return target
+
+
+def event_seconds(event: dict) -> float:
+    """Read the period-relative clock; never join periods using minute offsets."""
+    hour, minute, second = event["timestamp"].split(":")
+    return int(hour) * 3600 + int(minute) * 60 + float(second)
+
+
+class EventIndex:
+    """Index validated source order, links and period-relative event clocks."""
+
+    def __init__(self, events: list[dict]) -> None:
+        self.events = events
+        self.by_id = {event["id"]: event for event in events}
+        self.times = [event_seconds(event) for event in events]
+        self.period_ends: dict[int, float] = {}
+        for event, clock in zip(events, self.times, strict=True):
+            self.period_ends[event["period"]] = clock
