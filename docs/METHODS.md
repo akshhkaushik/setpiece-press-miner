@@ -73,3 +73,12 @@ metrics. Flattened values are NaN with reason INVALID_NEGATIVE_DURATION.
 `negative_duration_events` counts these events. `annotation_anomalies.csv` lists
 competition_id, season_id, match_id, event_id, field, raw_value, reason and
 provenance_id. No interpolation or sign correction is applied.
+
+The pinned source also contains event files absent from every downloaded match
+catalog. `unlinked_event_coverage.csv` validates/counts each separately: match_id,
+competition_id/season_id = NaN, missing_scope_reason = MATCH_NOT_IN_CATALOG,
+the standard event-count columns, has_360_file and provenance_id. No competition
+assignment is inferred. Summary fields unlinked_event_files/unlinked_event_counts
+and all_downloaded_event_files/all_downloaded_event_counts distinguish catalog
+coverage from the entire downloaded event corpus; all_downloaded_matches_with_360_file
+counts 360 file presence for the latter. These files are not team/league-baseline inputs.

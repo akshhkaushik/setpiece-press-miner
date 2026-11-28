@@ -265,6 +265,53 @@ def main() -> None:
         ("field_coverage", quality_rows),
     ):
         write_csv(DERIVED / f"{name}.csv", rows)
+    inventory_match_ids = {
+        int(Path(name).stem) for name in files if name.startswith("data/events/")
+    }
+    unlinked_rows: list[dict] = []
+    unlinked_counts = Counter({key: 0 for key in COUNT_COLUMNS})
+    for mid in sorted(inventory_match_ids - unique_matches):
+        events, info = loader.read_events(mid)
+        counts = event_counts(events)
+        unlinked_counts.update(counts)
+        pid = record_provenance(
+            database,
+            artifact="unlinked_event_coverage",
+            competition_id=None,
+            season_id=None,
+            match_ids=[mid],
+            retrieved_at_utc=info["retrieved_at_utc"],
+            source_url=f"{RAW_BASE}/data/events/{mid}.json",
+            input_sha256=info["sha256"],
+            identity=identity,
+        )
+        unlinked_rows.append(
+            {
+                "competition_id": "NaN",
+                "season_id": "NaN",
+                "match_id": mid,
+                "missing_scope_reason": "MATCH_NOT_IN_CATALOG",
+                **dict(counts),
+                "has_360_file": mid in frames,
+                "provenance_id": pid,
+            }
+        )
+        for event in events:
+            if "duration" in event and event["duration"] < 0:
+                anomaly_rows.append(
+                    {
+                        "competition_id": "NaN",
+                        "season_id": "NaN",
+                        "match_id": mid,
+                        "event_id": event["id"],
+                        "field": "duration",
+                        "raw_value": event["duration"],
+                        "reason": "INVALID_NEGATIVE_DURATION",
+                        "provenance_id": pid,
+                    }
+                )
+    if unlinked_rows:
+        write_csv(DERIVED / "unlinked_event_coverage.csv", unlinked_rows)
     if anomaly_rows:
         write_csv(DERIVED / "annotation_anomalies.csv", anomaly_rows)
     summary = {
@@ -273,6 +320,11 @@ def main() -> None:
         "unique_matches": len(unique_matches),
         "unique_matches_with_360_file": len(unique_matches & frames),
         "unique_event_counts": dict(all_counts),
+        "unlinked_event_files": len(unlinked_rows),
+        "unlinked_event_counts": dict(unlinked_counts),
+        "all_downloaded_event_files": len(inventory_match_ids),
+        "all_downloaded_event_counts": dict(all_counts + unlinked_counts),
+        "all_downloaded_matches_with_360_file": len(inventory_match_ids & frames),
         "data_commit": DATA_COMMIT,
         "retrieved_at_utc": manifest["retrieved_at_utc"],
         **identity,
@@ -293,6 +345,10 @@ def main() -> None:
         f"{len(unique_matches)} unique matches; {len(unique_matches & frames)} have a 360 file.",
         "360 counts mean file presence in the downloaded pinned Git tree; frame contents "
         "were not extracted or validated. Event data for every listed match was validated.",
+        f"Additionally, {len(unlinked_rows)} event files lack match-catalog entries. "
+        "They are validated and counted separately in unlinked_event_coverage.csv with "
+        "NaN competition/season and MATCH_NOT_IN_CATALOG, never guessed into a league. "
+        f"Total event files validated: {len(inventory_match_ids)}.",
         "",
         "Free kicks = explicitly typed free-kick passes + direct free-kick shots. "
         "Counts do not count every event in a From Free Kick possession as a restart.",

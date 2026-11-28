@@ -24,3 +24,8 @@ export event IDs and raw values for audit, and retain valid event-type counts.
 Reject malformed/nonfinite durations. Cache the checksum manifest in memory,
 reloading when its modification time changes, to avoid repetitive parsing.
 Capture every installed package version in provenance.
+
+2026-11-28: Inventory reconciliation found event files with no match-catalog
+entry. Validate them and report separate coverage with explicit missing scope;
+never infer league membership from IDs or team names. Exclude them from league
+and team selection until reliable match metadata resolves the missing linkage.
