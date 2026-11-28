@@ -687,6 +687,8 @@ class PresentationData:
 
     def route_card(self, team: int, match_id: int | None = None) -> dict | None:
         """Return the most observed eligible progressive-completion proxy, with actual UUIDs."""
+        import json
+
         import numpy as np
 
         from spm.setpieces.outcomes import MatchBootstrap
@@ -699,6 +701,7 @@ class PresentationData:
             if part.empty:
                 return None
             row = part.iloc[0].to_dict()
+            row["event_ids"] = json.loads(row["event_ids"])
             return {**row, "source_provenance_id": row["provenance_id"]}
         self.scope_matches(team, match_id)
         cols = [

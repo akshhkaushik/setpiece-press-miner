@@ -60,6 +60,11 @@ def test_focal_claims_match_actual_rows_and_preserve_unknowns(real_presentation)
         data.tables["pressures"].team_id.eq(config.FOCUS_TEAM_ID)
     ]
     assert brief["unknown_pressure_windows"] == pressures.regain_flag.isna().sum() == 693
+    assert all(
+        isinstance(claim["event_ids"], list)
+        for claim in brief["attack_claims"] + brief["their_attack_claims"]
+    )
+    assert len(brief["attack_claims"][2]["event_ids"]) == brief["attack_claims"][2]["n"]
     actual_ids = set(features.restart_event_id)
     for claim in brief["their_attack_claims"]:
         assert set(claim["event_ids"]) <= actual_ids
