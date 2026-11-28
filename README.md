@@ -3,10 +3,12 @@
 A local football-analysis portfolio project for coaches and analysts: explainable
 set-piece routines, defensive weaknesses, pressing and post-regain outcomes.
 
-**Stage 2.** Coverage, validated loading, provenance, pitch geometry and bounded
-restart/pressure extraction are implemented. The draft zone map awaits review.
-Routine mining, tactical performance rates, briefs and the dashboard require
-approval in subsequent stages. No tactical patterns are claimed.
+**Stages 3–4.** Real-event delivery-family hypotheses and recorded pressing
+patterns are implemented for all 380 LaLiga 2015/16 matches, with Barcelona as
+the historical example. No synthetic football observations, interpolated player
+positions or imputed outcomes enter the analysis. Methods, explicit exclusions,
+90% match-bootstrap intervals and event UUIDs accompany the outputs. Stage 5
+A4 briefs/dashboard and Stage 6 stability/video validation remain pending.
 
 ## Run locally
 
@@ -17,6 +19,7 @@ make setup
 make test lint
 make data
 make features  # Stage 2 extraction and draft zone diagram
+make mine      # Stages 3–4; requires clean committed code and real cache
 ```
 
 `make data` is offline: it imports an already downloaded pinned archive and builds
@@ -40,10 +43,13 @@ events as lossless `.json.gz`, and retains matches, lineups and source terms.
 The archive itself contains those files; there is no claim that they were absent
 from the network transfer. Raw and derived data stay gitignored.
 
-The requested Make targets exist. `mine`, `report`, `dash` and `all`
-exit explicitly with a stage-gate message. `make features` runs scripts/stage2_extract.py and renders
-the draft geometry via scripts/render_zones.py. It needs only the local cache.
-Full clean-clone, byte-identical analysis reproducibility is a Stage 6 deliverable.
+`make mine` rebuilds Stage 3 and then Stage 4 from the existing real cache.
+It verifies source UUIDs and upstream outcomes, records clean generating commits
+and fails if analytical source changes during a run. Tables and review notes are
+under data/derived/stage3/ and stage4/; three PNG/SVG examples per stage are under
+outputs/stage3/ and stage4/. The SQLite provenance table resolves every scope.
+`report`, `dash` and `all` remain gated for later stages. Full clean-clone,
+byte-identical analysis reproducibility is a Stage 6 deliverable.
 
 ## Outputs and verification
 
@@ -54,7 +60,9 @@ Full clean-clone, byte-identical analysis reproducibility is a Stage 6 deliverab
   missing match-catalog linkage and invalid recorded durations.
 * `data/derived/provenance.sqlite`: table `provenance`, referenced by every coverage row.
 * `data/raw/manifest.json`: per-input SHA-256, Git blob, retrieval time and cache path.
-* `make test`: labelled synthetic unit fixtures only; terminal and XML test coverage.
+* `make test`: original labelled synthetic software fixtures plus new real-cache integration checks.
+  `SPM_REBUILD_REAL_ANALYSIS=1 make test` also runs the full real 380-match mining pipeline.
+  Real-cache tests skip explicitly if unavailable; they never generate fallback football data.
 * `make lint`: ruff lint and formatting checks, suitable for a local CI-style run.
 
 To load an audited match:
@@ -84,8 +92,8 @@ does not establish usable visibility for an individual event.
 Published analysis requires StatsBomb source credit and logo. The data license
 has additional redistribution and commercial-use restrictions. This local code
 has no chosen open-source license until the owner confirms one. Do not assume
-the data and code have the same license. Screenshots, worked tactical examples
-and the Monday coaching workflow will be added only after approved analysis.
+the data and code have the same license. Stage 3–4 review graphics and worked observations are local generated outputs;
+the later portfolio coaching workflow remains pending.
 
 Stage 2 uses La Liga 2015/16 (11/27), Barcelona (217) as the historical focus.
 Derived tables, sensitivity counts, missingness reasons and source event UUIDs
@@ -93,3 +101,10 @@ are in data/derived/stage2/. Default restart window is 15 seconds (10/15/20
 sensitivity); default regain window is 5 seconds (3/5/8 sensitivity). Actor-relative
 coordinates do not flip at half-time. Contact and target-player fields remain
 explicit event proxies; missing evidence is not fabricated. See METHODS.
+
+Pressing intensity is pressures outside the own third per event-estimated
+opponent live minute, always Low confidence. Routes are observed pressure-flagged
+progressive completions, not proved tactical escapes. Burst predecessors are
+associations, not causes. No 360 exists for this season; true contact wins,
+marking styles and total players at delivery remain unknown. Bootstrap weights
+reuse actual matches and do not create synthetic football observations.

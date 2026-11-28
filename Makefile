@@ -19,6 +19,7 @@ features:
 	$(PYTHON) scripts/render_zones.py
 mine:
 	$(PYTHON) scripts/stage3_mine.py
+	$(PYTHON) scripts/stage4_mine.py
 report dash all:
 	@echo "$@ is gated: Stages 3–4 analysis only; obtain approval for subsequent stages."
 	@exit 2

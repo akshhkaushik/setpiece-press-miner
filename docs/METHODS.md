@@ -381,3 +381,151 @@ Kick origins receive a distance-to-legal-origin-area check, tolerance 2 source
 units with 0.5/1/2 sensitivity. Atypical anchors remain in raw/feature/count tables
 but are excluded from routine fitting and eligible set-piece outcome comparisons.
 Free kicks have no fixed origin area. Every exclusion has a reason and actual ID.
+
+## Stage 4 — recorded pressing, possession proxies and bounded outcomes
+
+Use every selected raw Pressure event. Before analysis, re-extract all 380
+matches and compare every Pressure UUID and each 3/5/8-second flag with Stage 2.
+No pressure annotations are created from nearby actions. Each on-ball action
+in the separate under_pressure_actions table must actually have
+under_pressure=true. Absent under_pressure/counterpress stays unknown; there is
+no imputed unpressured comparison group. All 20 clubs receive summaries and an
+other-19-team pooled baseline. Descriptive census counts are not inferred tactics.
+
+### Estimated defensive minutes
+
+Exact opponent-possession minutes cannot be obtained without a continuous live
+clock. The explicitly Low-confidence substitute uses adjacent, positive,
+same-period event-clock intervals owned by the source possession_team. An
+observed restart or controlled in-play action establishes live play; known
+stoppages end it. Coded pauses contribute structural zero live exposure. A
+stopping flight contributes only its valid recorded duration, bounded by the
+next event clock. A missing/invalid stopping-flight duration is unresolved.
+Intervals exceeding 30 seconds without a source duration spanning them are
+unresolved, not capped or interpolated. Sensitivity is 15/30/60 seconds.
+
+Backwards timestamp pairs are exported verbatim in clock_anomalies.csv and
+excluded. Maintain the previously accounted clock high-water mark to avoid
+counting overlapping time after the reversal; any newly uncovered tail is
+unresolved. Do not extrapolate a bad late-match timestamp backwards across an
+otherwise valid half, sort away the error, or repair the timestamp. The raw
+source is unchanged. There is no claim that interval boundaries are true
+sub-second changes of control. Unknown live-clock seconds are reported per
+match and are not allocated to either team. Known pauses are excluded, so
+assigned plus unresolved time need not equal elapsed match time.
+
+Intensity = count of located Pressure events with actor-frame x>=40 / (sum of
+assigned opponent-owned live seconds / 60). Its denominator is opponent exposure,
+not match duration. Report unresolved clock time separately. The bootstrap
+covers variation between matches, not annotation error or missing-time bias;
+therefore this intensity estimate is always Low confidence. Unknown exposure
+could bias both teams differently. It is not a verified tracking-based PPDA or
+continuous possession-time measurement.
+
+### Height, pressure windows and counterpressing
+
+Mean pressure height = sum recorded x / number of located pressures. Third
+shares use [0,40), [40,80), [80,120]. A mean x is a summary, not a defensive-line
+location. Press-window regain rate = known positive flags / known flags, with
+unknowns separately counted; the Stage 2 3/5/8-second, restart/clock/censoring
+rules remain unchanged. High-regain-after-pressure rate uses the same known
+windows and requires regain actor-frame x>=80. A positive flag with unknown
+regain location is unknown for that metric. Several pressures may share one
+regain; match-block bootstrap retains within-match dependence.
+
+Distinct regain proxies are a separate unit: first controlled action by the
+source owner after an opposing source-possession owner, within a live,
+unambiguous context. Deduplicate by real match/period/possession and actual
+regain UUID. Restarts, missing prior live context, noncontiguous possessions and
+poor timeline context remain excluded with reasons. A restart first action is
+recorded as ineligible rather than promoting a later carry in that possession
+to an open-play regain. This is not a directly observed tackle-win timestamp.
+
+Counterpress annotation counts use actual true flags only. Group annotated
+pressures by pressing team, period and opponent source possession. Link only
+to an eligible controlled opposing ownership change whose prior owner is the
+pressing team. Confirm at least one annotation within five seconds after that
+loss proxy. Count a controlled live return within five seconds of the LOSS,
+not five seconds of an arbitrary pressure. Unknown linkage, ineligible return
+context, timing mismatch and period censoring remain NaN. Return episodes are
+distinct; an annotation count and an episode regain rate have different units.
+
+### Opponent build-up, observed routes and completion semantics
+
+Build-up population: actual flagged on-ball actions starting at x<=40 in that
+actor's own attack frame, with actor equal to source possession owner. Per-pass
+completion and long-ball rates use the Pass subset. The named source pass
+outcome remains raw/NaN. One explicit schema convention is decoded in a SEPARATE
+derived completion flag: StatsBomb Open Data Specification v1.1, page 28 states
+that a missing pass outcome means a completed pass. The completion reason says
+SCHEMA_DEFINED; this is a source-contract interpretation, not statistical
+imputation. Incomplete/Out/Injury Clearance/Pass Offside are recorded failures;
+unknown/unrecognised named outcomes remain NaN. Sparse flags have no analogous
+silent false conversion. A flagged pass can concern pressure on its receiver.
+
+Long ball = Euclidean distance between observed pass endpoints >=30 StatsBomb
+units (25/30/35 sensitivity). Preserve raw pass.length separately; do not borrow
+or fill a missing endpoint. Progressive-completion proxy = known completion
+AND observed end_x-start_x>=10 (5/10/15 sensitivity). Group routes by actor
+own-third start channel, recorded height and recorded pass type; an absent type
+gets an explicit derived ordinary_untyped_pass category while raw type stays
+NaN. These are recorded progressive completions, not verified escapes through
+a coordinated press or tactical line breaks. Rank routes by successful
+observed COUNT, not by an extreme small-sample rate. Minimum 20 known passes and
+10 contributing matches; display smaller groups in tables as Low and do not
+promote them. Sample sensitivity 10/20/30, holding match support fixed.
+
+Build-up loss-before-shot uses source-possession episodes containing at least
+one qualifying flagged own-third action. If that source possession reaches a
+recorded own shot it is not a pre-shot loss. Otherwise, observe the next source
+owner in the same period. Different owner means a loss-before-shot proxy,
+including dead-ball changes; same owner is false. Noncontiguous possession,
+backwards internal clock or unobserved next owner stays unknown. This is not
+an individual pass turnover and does not establish that pressure caused loss.
+
+### Bursts and preceding actions
+
+Within team/period/source possession and original event order, form
+nonoverlapping greedy groups of >=3 actual pressures with consecutive gaps
+<=2s and total span <=5s. Negative gaps break a group. Vary one definition at
+a time: minimum 2/3/4, gap 1/2/3s, span 3/5/8s. The first recorded presser is
+exported with actual UUID and player name if present; it is not a claim of
+leadership, tactical initiation or intent.
+
+Look back from the first recorded burst pressure for the nearest recorded
+opposing Pass or Miscontrol in the SAME source possession, period and within
+five seconds. A miscontrol is bad_touch. Recorded throw-ins/goal kicks take
+priority over direction. Otherwise a backwards pass displacing x by >=5 units
+is back_pass; other recorded passes are other_pass. Missing geometry, ambiguous
+ownership, backwards clock or no qualifying action is unidentified, retained
+in all-burst denominators. Lookback sensitivity 3/5/8s and backward displacement
+0/5/10. These are predecessor associations, not proved tactical triggers.
+
+### Post-regain output and inference
+
+High regain = eligible distinct controlled-possession proxy with recorded x>=80
+(sensitivity 75/80/85). Starting at its actual anchor, collect same-period,
+same-source-possession events for up to 10 seconds or until stoppage/possession
+end. Sensitivity 5/10/15. Include an actual anchor shot if present. Record every
+sequence/shot UUID. Backwards internal clock makes an incomplete outcome unknown.
+Sum all recorded source shot xG; a complete observed no-shot chain contributes
+explicit structural zero. A missing source shot xG stays NaN. Repeated
+sensitivity windows are not new independent regain observations.
+
+All pattern rates/means use 1,000 actual-match bootstrap weights, seed 42, 90%
+intervals and the Stage 3 invalid/degenerate interval rules. Medium also requires
+20 known observations, ten matches, a nondegenerate interval and nonzero
+numerator contributions in at least FIVE matches; this prevents one goal or
+one rare trigger acquiring Medium confidence from a large negative denominator.
+This applies to Stage 3 summaries too. No High confidence is assigned before
+Stage 6. An interval for an observed zero cannot bound unseen rare events.
+
+Team/match contributions sum actual eligible numerator and denominator values
+before paired season-match bootstrap; the skeleton consists only of the 760
+real team/match pairs. No qualifying events in an observed match is a structural
+COUNT zero, while unknown event outcomes add to unknown_n rather than failed
+trials. n is reset to actual supporting events/episodes (not the 38 aggregated
+rows). Each metric's units are exported. League metric differences use the
+other 19 teams and exploratory BH q<=0.10 over all team/pressing-metric
+comparisons, plus interval exclusion and the confidence/sample guards.
+Geometry and event-clock proxies cannot be made causally reliable by a small q.

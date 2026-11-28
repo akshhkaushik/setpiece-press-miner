@@ -215,6 +215,10 @@ def fit_routines(
     selection = {
         "k": k,
         "selection_reason": reason,
+        "k_at_search_cap": k == KMEANS_K_MAX,
+        "k_search_cap_reason": "CANDIDATE_COUNT_NOT_GLOBAL_OPTIMUM"
+        if k == KMEANS_K_MAX
+        else "WITHIN_SEARCH_RANGE",
         "silhouette": score,
         "silhouette_reason": "OBSERVED_SCORE" if math.isfinite(score) else "NO_SUPPORTED_SPLIT",
         "eligible_n": n,

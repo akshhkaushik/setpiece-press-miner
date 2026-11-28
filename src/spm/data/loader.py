@@ -196,6 +196,7 @@ class EventIndex:
     def __init__(self, events: list[dict]) -> None:
         self.events = events
         self.by_id = {event["id"]: event for event in events}
+        self.positions = {event["id"]: i for i, event in enumerate(events)}
         self.times = [event_seconds(event) for event in events]
         self.period_ends: dict[int, float] = {}
         for event, clock in zip(events, self.times, strict=True):

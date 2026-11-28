@@ -117,12 +117,15 @@ class MatchBootstrap:
             low, high = np.nanquantile(draws, [alpha, 1 - alpha]).tolist()
             if low == high:
                 reason = "DEGENERATE_OBSERVED_BOOTSTRAP_CANNOT_BOUND_UNSEEN_EVENTS"
+        nonzero = (np.asarray(numerator) != 0) & eligible
+        nonzero_matches = int(frame.loc[nonzero, "match_id"].nunique())
         confidence = (
             "Medium"
             if sample_n >= MEDIUM_SAMPLE_EVENTS
             and matches >= MEDIUM_SAMPLE_MATCHES
             and math.isfinite(low)
             and low < high
+            and nonzero_matches >= MIN_PATTERN_MATCHES
             else "Low"
         )
         return RatioResult(

@@ -25,7 +25,7 @@ def _interval(row: pd.Series, *, percent: bool = False) -> str:
         return estimate + ("%" if percent else "") + " [CI unavailable; Low]"
     low = f"{float(row.ci_low) * multiplier:.1f}" if percent else f"{float(row.ci_low):.3f}"
     high = f"{float(row.ci_high) * multiplier:.1f}" if percent else f"{float(row.ci_high):.3f}"
-    return f"{estimate}{'%' if percent else ''} [{low}, {high}]"
+    return f"{estimate}{'%' if percent else ''} [{low}, {high}] · {row.confidence}"
 
 
 def _error_point(ax, row: pd.Series, y: float, *, baseline: bool = False) -> None:
@@ -157,7 +157,7 @@ def defensive_targets(run: AnalysisRun, data: pd.DataFrame, defence: pd.DataFram
     fig, bottom, top = analysis_figure(
         record, "Conceded corners · observed targets, not marking style", plot_height=6.8
     )
-    grid = fig.add_gridspec(1, 2, left=0.04, right=0.97, bottom=bottom + 0.08, top=top, wspace=0.28)
+    grid = fig.add_gridspec(1, 2, left=0.04, right=0.88, bottom=bottom + 0.08, top=top, wspace=0.55)
     ax, bar = fig.add_subplot(grid[0, 0]), fig.add_subplot(grid[0, 1])
     draw_pitch(ax)
     for mask, marker, colour, label in (

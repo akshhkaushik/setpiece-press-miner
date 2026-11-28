@@ -77,3 +77,32 @@ flag unsuitable anchors, and use declared fixed pitch scaling rather than
 standard deviations. Add origin-tolerance and geometry-weight sensitivity.
 Do not correct locations, force a favourable k or tune using outcome values.
 Fix rendered label overlaps and read mixed missing-boolean CSVs consistently.
+
+2026-11-28 — User explicitly requested completion of real-data Stages 3 and 4
+without the intervening stop. Keep the confirmed historical scope and local
+only boundary. No new download, paid source, synthetic analysis or imputation.
+Stage 5 dashboard/A4 brief and Stage 6 stability/video checks remain separate.
+
+2026-11-28 — Treat intensity as an event-clock estimate and always Low, because
+tracking-derived opponent-possession minutes are unavailable. Exclude known
+pauses; report unresolved long gaps and timestamp reversals. Sensitivity changes
+the gap allowance, never allocates unobserved time or silently fixes timestamps.
+A late receipt timestamp near zero in actual match 3825660 is quarantined
+locally; an earlier valid half is not invalidated by extrapolating that bad clock.
+
+2026-11-28 — Decode absent pass outcomes only under the explicit official v1.1
+page-28 completion convention; keep raw absence and an explanatory separate
+completion reason. Under-pressure/counterpress absences remain unknown. Use
+source-possession loss-before-shot and progressive-completion route proxies,
+not causal pressured-pass turnovers or verified tactical escapes.
+
+2026-11-28 — Separate individual pressures, distinct controlled regain proxies,
+loss-linked counterpress episodes and pressure bursts. A restart first action
+cannot be promoted to a live regain via its subsequent carry. Preceding actions
+and first recorded pressers are associations, not intent or proven triggers.
+
+2026-11-28 — Require nonzero contributions in five actual matches for Medium
+confidence, in addition to event/match/interval guards. Record selected k=8 at
+the declared candidate search boundary; do not describe it as globally optimal
+or as eight established routines. Compare rare goal and trigger outcomes with
+per-metric confidence rather than borrowing the frequency label.

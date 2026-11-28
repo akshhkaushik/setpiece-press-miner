@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "setpiece-press-miner"
 version = "0.1.0"
-description = "Local, traceable football event research; Stage 3 real-event analysis"
+description = "Local, traceable football event research; Stages 3–4 real-event analysis"
 requires-python = ">=3.11"
 dependencies = ["numpy==2.3.5", "pandas==2.3.3", "matplotlib==3.10.1", "scikit-learn==1.7.2"]
 
@@ -18,7 +18,7 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
-addopts = "--cov=spm.data --cov=spm.pitch --cov=spm.setpieces --cov=spm.pressing.extract --cov-report=term-missing --cov-report=xml --cov-fail-under=90"
+addopts = "--cov=spm.data --cov=spm.pitch --cov=spm.setpieces --cov=spm.pressing --cov-report=term-missing --cov-report=xml --cov-fail-under=90"
 
 markers = ["integration: checks using the local pinned real-data cache, skipped if absent"]
 

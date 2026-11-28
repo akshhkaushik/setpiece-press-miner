@@ -12,7 +12,8 @@
 * Human-coded event timing is noisy. No sub-second tactical claims will be made.
   The requested timing research review is scheduled for Stage 6.
 * Clusters will be hypotheses. No causal claims or unsupported marking-style claims.
-* No tactical extraction, clustering, bootstrap rates, report or dashboard exists yet.
+* Stages 2–4 extraction, exploratory clustering and conditional rates are implemented.
+  The Stage 5 dashboard and A4 brief, and Stage 6 stability/video audits, remain pending.
 * All job sources except AFC Fylde were readable during Stage 1; that link is gone.
 * Data use is subject to the source agreement; source credit alone is insufficient
   to resolve redistribution and commercial-use restrictions.
@@ -42,7 +43,7 @@ windows stay unknown. A pressure–regain association is not causal press succes
 overlapping pressures may share a regain. Source event timing limits threshold
 interpretation. The known-match corner check audits JSON, not video. No curve
 is guessed from foot alone, and no current Barcelona tactics are claimed from
-historical 2015/16 data. No routine clustering or tactical confidence exists yet.
+historical 2015/16 data. Routine families remain exploratory hypotheses, with conditional confidence only.
 
 Stages 3–4: modelled delivery families are exploratory hypotheses and cannot
 identify coordinated off-ball routines. Conditional match-bootstrap intervals
@@ -54,3 +55,14 @@ non-shot delivery time, true physical first-touch winners and marking style
 remain unknown; visible shot-time teammates are not substituted for totals.
 No synthetic football observations are used in analytical outputs. Historical
 labelled unit-test fixtures remain separate from all source/derived analysis.
+
+Stage 4: opponent-possession time is event-estimated, excludes unresolved gaps
+and is always Low confidence. Unknown clock time is reported without assigning
+it to a team. Uncertainty intervals cannot correct missing-time or annotation
+bias. Pressure success, source-possession changes, progressive completions and
+pre-burst actions are association/proxy definitions. They do not establish true
+ball-winning times, coordinated press escapes, causal turnovers or tactical
+triggers. Sparse pressure flags do not support a fabricated unpressured control.
+Rare positives need five actual contributing matches before Medium confidence.
+A selected k at the search boundary is not a global optimum. Stage 6 stability
+and video review are still needed before stronger tactical conclusions.

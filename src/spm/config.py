@@ -1,4 +1,4 @@
-"""Central configuration; future analysis thresholds remain unimplemented."""
+"""Central declared geometry, extraction and exploratory analysis parameters."""
 
 from dataclasses import dataclass
 from pathlib import Path
@@ -159,3 +159,6 @@ class MatchContext:
             "match_id": self.match_id,
             "provenance_id": self.provenance_id,
         }
+
+
+BURST_SPAN_SENSITIVITY = (3.0, 5.0, 8.0)

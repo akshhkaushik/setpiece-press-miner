@@ -53,7 +53,8 @@ def write_stage3_review(run: AnalysisRun) -> None:
         "deliveries, not proof of an off-ball routine.",
         "",
         f"All {len(features):,} recorded restarts from {len(run.match_ids)} matches were retained. "
-        f"{int((~features.cluster_eligible).sum())} have insufficient core features and remain "
+        f"{int((~features.cluster_eligible).sum())} have missing core features or atypical "
+        "source origins and remain "
         f"unclassified. "
         "No numerical feature imputation, generated events or "
         "synthetic analytical observations were used.",
@@ -77,7 +78,8 @@ def write_stage3_review(run: AnalysisRun) -> None:
         "Every eligible event participates in fitting; silhouette "
         "scoring uses up to 500 seeded real rows. "
         "Density noise and groups below five remain unclassified. "
-        "Minimum-size sensitivity is 3/5/10. "
+        "Minimum-size sensitivity is 3/5/10. A selected k=8 reaches the declared "
+        "search cap; it is not a global optimum or a count of true routines. "
         "Outcomes, first-contact response, source xG and missing "
         "total-player counts are excluded from the clustering matrix.",
         "",
@@ -185,3 +187,196 @@ def write_stage3_review(run: AnalysisRun) -> None:
     ]
     lines += _provenance_note(run)
     (run.output / "report.md").write_text("\n".join(lines))
+
+
+def write_stage4_review(run: AnalysisRun) -> None:
+    """Write conclusions from saved real tables; no fabricated coaching claims."""
+    import pandas as pd
+
+    from spm.config import FOCUS_TEAM_ID
+
+    def read(name):
+        return pd.read_csv(run.output / f"{name}.csv", low_memory=False)
+
+    metrics = read("league_metrics")
+    focus = metrics.loc[metrics.team_id.eq(FOCUS_TEAM_ID)]
+    pressures = read("pressures")
+    p = pressures.loc[pressures.team_id.eq(FOCUS_TEAM_ID)]
+    losses = read("counterpress_losses")
+    losses = losses.loc[losses.team_id.eq(FOCUS_TEAM_ID)]
+    routes = read("escape_routes")
+    routes = routes.loc[routes.team_id.eq(FOCUS_TEAM_ID) & routes.meets_minimum].sort_values(
+        "numerator", ascending=False
+    )
+    sensitivity = read("definition_sensitivity")
+    sensitivity = sensitivity.loc[sensitivity.team_id.eq(FOCUS_TEAM_ID)]
+    lines = [
+        "# Stage 4 · observed pressing patterns: Barcelona, LaLiga 2015/16",
+        "",
+        "Local research only. All football observations are from the pinned real StatsBomb source. "
+        "There are zero synthetic analytical rows. Match-bootstrap weighting "
+        "reuses actual matches; "
+        "it does not generate football records or fill missing events.",
+        "",
+        f"League: {len(pressures):,} recorded pressures across {len(run.match_ids)} matches. "
+        f"Barcelona: {len(p):,} pressures across {p.match_id.nunique()} matches. "
+        f"The five-second regain outcome is unknown for {p.regain_flag.isna().sum()} Barcelona "
+        "pressures; "
+        "these remain outside the outcome denominator, rather than counted as failures.",
+        "",
+        "## Team and league comparisons",
+        "",
+        "Intervals are 90% match-block bootstrap, conditional on the event definitions. "
+        "Baselines pool the other 19 teams, with within-match dependence retained. "
+        "Minimum support is 20 known observations, 10 contributing matches and nonzero "
+        "numerator contributions in at least five matches for Medium confidence. "
+        "Degenerate intervals, rare positives and event-clock intensity stay Low. No High labels "
+        "are assigned before the later stability and video audit.",
+        "",
+        "| Metric | Estimate [90% interval] | n / matches | Unknown | "
+        "Other-team baseline | Difference [90% interval] | Confidence | "
+        "Exploratory unusual |",
+        "|---|---|---:|---:|---:|---|---|---|",
+    ]
+    for row in focus.itertuples():
+        series = pd.Series(row._asdict())
+        lines.append(
+            f"| {row.metric} ({row.unit}) | {_band(series)} | {row.n}/{row.n_matches} | "
+            f"{row.unknown_n} | {_number(row.baseline)} | {_number(row.difference)} "
+            f"[{_number(row.difference_low)}, {_number(row.difference_high)}] | "
+            f"{row.confidence} | {row.unusual_exploratory} |"
+        )
+    lines += [
+        "",
+        "## Interpretation and implications",
+        "",
+        "The following are historical observed differences worth checking in match video. "
+        "A flag requires a difference interval excluding zero, the sample/confidence guard and "
+        "BH q ≤ 0.10 across all exported team/pressing-metric comparisons. These exploratory "
+        "flags do not prove a tactical cause, individual intent, or current team behaviour.",
+    ]
+    flagged = focus.loc[focus.unusual_exploratory]
+    if flagged.empty:
+        lines += [
+            "",
+            "No Barcelona pressing metric passed every declared exploratory guard. "
+            "Use the measured distributions as video-review candidates, without "
+            "a categorical tactical conclusion.",
+        ]
+    for row in flagged.itertuples():
+        lines += [
+            "",
+            f"- {row.metric}: n={row.n}, {row.n_matches} matches; difference "
+            f"{_number(row.difference)} "
+            f"[{_number(row.difference_low)}, {_number(row.difference_high)}], "
+            f"q={row.bootstrap_q:.3f}, {row.confidence}.",
+        ]
+    lines += [
+        "",
+        "## Observed progressive-completion routes",
+        "",
+        "These are opponent passes explicitly flagged under pressure, "
+        "starting in the opponent own third, "
+        "completed and advancing at least 10 source units. They are not demonstrated line breaks "
+        "or proof that a coordinated press was beaten. Routes below are "
+        "ranked by successful observed "
+        "count, avoiding a ranking of tiny samples by percentage. Source "
+        "event IDs are in escape_routes.csv.",
+        "",
+        "| Start zone / height / pass mode | Successful / known passes | "
+        "Matches | Rate [90% interval] | Confidence |",
+        "|---|---:|---:|---|---|",
+    ]
+    for _, row in routes.head(10).iterrows():
+        lines.append(
+            f"| {row.start_zone} / {row.height} / {row.pass_mode} | {int(row.numerator)}/{row.n} | "
+            f"{row.n_matches} | {_band(row, percent=True)} | {row.confidence} |"
+        )
+    if not routes.empty:
+        row = routes.iloc[0]
+        lines += [
+            "",
+            f"Video-review implication: inspect the {int(row.numerator)} recorded "
+            "progressive completions "
+            f"in the most frequent qualifying route ({row.start_zone}, "
+            f"{row.height}, {row.pass_mode}; "
+            f"n={row.n} passes, {row.n_matches} matches, "
+            f"{_band(row, percent=True)}, {row.confidence}). "
+            "The event data alone cannot tell us which off-ball movements opened that route.",
+        ]
+    lines += [
+        "",
+        "## Counterpress linkage and timing",
+        "",
+        f"Barcelona has {int(p.counterpress.eq(True).sum())} actual counterpress annotations. "
+        f"Grouping these by opponent possession produces {len(losses)} annotated episodes; "
+        f"{int(losses.linked_loss.sum())} link to a live controlled-opponent-possession "
+        "loss proxy. "
+        f"{int(losses.regain_within_5s.notna().sum())} have known five-second outcomes. "
+        "The five-second clock here starts at the loss proxy, whereas the "
+        "per-pressure metric starts "
+        "at each pressure. Multiple pressures can share one regain; they are "
+        "not counted as independent recoveries.",
+        "",
+        "## Definition sensitivity",
+        "",
+        "All declared variants use the same observed matches. Burst minimum "
+        "2/3/4, inter-pressure gap "
+        "1/2/3s and burst span 3/5/8s vary one at a time. Preceding-action lookback is 3/5/8s; "
+        "back-pass displacement is 0/5/10 units. Long-ball threshold is "
+        "25/30/35; progressive completion "
+        "is 5/10/15 units. Route support is 10/20/30 events, always with ten matches. "
+        "Post-regain windows 5/10/15s cross height cutoffs 75/80/85. These "
+        "are sensitivity versions, "
+        "not additional independent football observations.",
+        "",
+        "| Exposure gap allowance | Estimated intensity [90% interval] | "
+        "Unresolved clock seconds (all focal matches) | Confidence |",
+        "|---|---|---:|---|",
+    ]
+    for _, row in sensitivity.loc[sensitivity.family.eq("exposure_gap")].iterrows():
+        lines.append(f"| {row.parameter:g}s | {_band(row)} | {row.unknown_seconds:.1f} | Low |")
+    lines += [
+        "",
+        "## Restrictions and unknowns",
+        "",
+        "- Exact defensive possession minutes are unavailable. The "
+        "event-clock proxy excludes coded "
+        "pauses, long unobserved live gaps and clock reversals. Unresolved clock time is reported "
+        "without allocating it to either team. Its bootstrap interval covers "
+        "match variation, not timing bias.",
+        "- Under-pressure and counterpress fields are sparse annotations. "
+        "Absent flags remain unknown; "
+        "there is no fabricated unpressured control group. A flagged pass "
+        "can represent receiver pressure.",
+        "- Pass outcome absence has an explicit exception in the official "
+        "schema: specification v1.1, "
+        "page 28 defines it as completion. Raw absent outcome remains NaN; the separate completion "
+        "variable states SCHEMA_DEFINED. Unrecognised named outcomes remain unknown.",
+        "- Build-up loss rate is a source-possession episode ending before a "
+        "shot and includes dead-ball "
+        "ownership changes. It does not establish that an individual "
+        "pressured pass caused a turnover.",
+        "- Burst predecessors and first recorded pressers are recorded "
+        "associations. The data cannot "
+        "identify tactical triggers, pressing leadership or coordinated off-ball movement.",
+        "- Regains mean the first eligible controlled action in a new "
+        "source-owned live possession. "
+        "They are event-based possession proxies, not verified physical ball-winning times.",
+        "- No 360 exists for the selected historical season. No tracking-based line heights, "
+        "marking assignments, true first-contact wins or total attackers at delivery are inferred.",
+        "- Nothing is required from you to finish these local analyses. "
+        "Video checks and a code-license "
+        "choice remain optional later inputs. Publication/commercial use "
+        "needs separate rights review; "
+        "the source terms restrict redistribution and derived-analysis "
+        "exploitation. Nothing is uploaded.",
+        "",
+        "Three review graphics show actual pressure counts, distinct regain "
+        "locations, burst predecessors, "
+        "zone outcome rates and observed progressive completion routes. Full "
+        "match/source/code provenance "
+        "appears in their footers and SQLite records.",
+    ]
+    lines += _provenance_note(run)
+    (run.output / "report.md").write_text("\n".join(lines) + "\n")
