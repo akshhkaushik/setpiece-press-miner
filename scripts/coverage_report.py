@@ -33,6 +33,7 @@ COUNT_COLUMNS = (
     "throw_ins",
     "goal_kicks",
     "pressures",
+    "negative_duration_events",
 )
 
 
@@ -41,6 +42,8 @@ def event_counts(events: list[dict]) -> Counter:
     counts = Counter({key: 0 for key in COUNT_COLUMNS})
     for event in events:
         counts["events"] += 1
+        if "duration" in event and event["duration"] < 0:
+            counts["negative_duration_events"] += 1
         kind = event["type"]["name"]
         if kind == "Pressure":
             counts["pressures"] += 1
@@ -102,6 +105,7 @@ def main() -> None:
     database = DERIVED / "provenance.sqlite"
     loader = EventLoader(RAW, database, identity)
     report_rows, team_rows, match_rows, quality_rows = [], [], [], []
+    anomaly_rows: list[dict] = []
     unique_matches: set[int] = set()
     all_counts = Counter()
     for competition in sorted(
@@ -137,7 +141,10 @@ def main() -> None:
             mid = match["match_id"]
             if (match["competition"]["competition_id"], match["season"]["season_id"]) != (cid, sid):
                 raise SchemaError(f"Match {mid}: inconsistent competition/season")
-            events, _ = loader.read_events(mid)
+            try:
+                events, _ = loader.read_events(mid)
+            except SchemaError as exc:
+                raise SchemaError(f"Match {mid}: {exc}") from exc
             counts = event_counts(events)
             totals.update(counts)
             if mid not in unique_matches:
@@ -164,6 +171,19 @@ def main() -> None:
             for event in events:
                 grouped[event["team"]["id"]].append(event)
                 quality["all_events"] += 1
+                if "duration" in event and event["duration"] < 0:
+                    anomaly_rows.append(
+                        {
+                            "competition_id": cid,
+                            "season_id": sid,
+                            "match_id": mid,
+                            "event_id": event["id"],
+                            "field": "duration",
+                            "raw_value": event["duration"],
+                            "reason": "INVALID_NEGATIVE_DURATION",
+                            "provenance_id": pid,
+                        }
+                    )
                 for field in (
                     "location",
                     "player",
@@ -245,6 +265,8 @@ def main() -> None:
         ("field_coverage", quality_rows),
     ):
         write_csv(DERIVED / f"{name}.csv", rows)
+    if anomaly_rows:
+        write_csv(DERIVED / "annotation_anomalies.csv", anomaly_rows)
     summary = {
         "competition_seasons": len(report_rows),
         "competitions": len({row["competition_id"] for row in report_rows}),
@@ -288,6 +310,9 @@ def main() -> None:
             f"{row['pressures']} | {row['provenance_id']} |"
         )
     lines += [
+        "",
+        "Negative durations are invalid measurements: raw values are retained, loaders return "
+        "NaN + INVALID_NEGATIVE_DURATION, and annotation_anomalies.csv lists event IDs.",
         "",
         "## Candidate datasets by team volume",
         "",

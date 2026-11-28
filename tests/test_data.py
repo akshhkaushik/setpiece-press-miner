@@ -82,7 +82,7 @@ def test_reject_wrong_root(bad):
         ("shot", []),
         ("under_pressure", "yes"),
         ("counterpress", 1),
-        ("duration", -1),
+        ("duration", "invalid"),
         ("duration", float("inf")),
         ("location", [1]),
         ("location", [1, "bad"]),
@@ -200,3 +200,12 @@ def test_git_identity_and_default_provenance(cache):
         input_sha256="SYNTHETIC",
     )
     assert len(pid) == 36
+
+
+def test_negative_duration_is_explicitly_invalid(events):
+    events[1]["duration"] = -0.2
+    assert validate_events(events) == events
+    frame = flatten_events(events)
+    assert pd.isna(frame.iloc[1].duration)
+    assert frame.iloc[1].duration__reason == "INVALID_NEGATIVE_DURATION"
+    assert events[1]["duration"] == -0.2  # Raw SYNTHETIC input is unchanged.

@@ -67,3 +67,9 @@ must report repeats and intervals; clustering will be described as a hypothesis.
 <!-- GENERATED_COVERAGE -->
 
 Coverage computation pending archive import.
+
+Negative source durations are retained in raw JSON but are invalid for time-based
+metrics. Flattened values are NaN with reason INVALID_NEGATIVE_DURATION.
+`negative_duration_events` counts these events. `annotation_anomalies.csv` lists
+competition_id, season_id, match_id, event_id, field, raw_value, reason and
+provenance_id. No interpolation or sign correction is applied.

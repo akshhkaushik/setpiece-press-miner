@@ -67,3 +67,9 @@ been installed or implemented. Bind only to loopback when Stage 5 is approved.
 Pitch direction, zone geometry, sequence windows, sensitivity runs, clustering,
 bootstrap intervals and press metric formulas await their approved stages.
 StatsBomb coordinates are 120 x 80; do not infer physical stadium dimensions.
+
+Negative source durations are retained in raw JSON but are invalid for time-based
+metrics. Flattened values are NaN with reason INVALID_NEGATIVE_DURATION.
+`negative_duration_events` counts these events. `annotation_anomalies.csv` lists
+competition_id, season_id, match_id, event_id, field, raw_value, reason and
+provenance_id. No interpolation or sign correction is applied.

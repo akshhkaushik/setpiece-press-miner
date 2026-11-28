@@ -77,8 +77,8 @@ def record_provenance(
             {
                 "python": platform.python_version(),
                 **{
-                    package: importlib.metadata.version(package)
-                    for package in ("pandas", "numpy", "pytest", "ruff")
+                    distribution.metadata["Name"]: distribution.version
+                    for distribution in importlib.metadata.distributions()
                 },
             },
             sort_keys=True,

@@ -17,3 +17,10 @@
 | 2026-11-28 | Mark AFC Fylde advert unavailable | Invent/reconstruct requirements | Supplied URL returns 410; no unsupported attribution |
 
 Competition/team selection remains pending the generated coverage and owner approval.
+
+2026-11-28: Full-corpus validation exposed negative recorded event durations.
+Keep raw values unchanged; use NaN + INVALID_NEGATIVE_DURATION in the loader,
+export event IDs and raw values for audit, and retain valid event-type counts.
+Reject malformed/nonfinite durations. Cache the checksum manifest in memory,
+reloading when its modification time changes, to avoid repetitive parsing.
+Capture every installed package version in provenance.

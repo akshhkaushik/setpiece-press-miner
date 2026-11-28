@@ -18,3 +18,9 @@
   to resolve redistribution and commercial-use restrictions.
 * Python 3.13.5/macOS ARM64 is the tested platform. Python 3.11+ compatibility is
   declared but not yet tested across multiple interpreters or operating systems.
+
+Negative source durations are retained in raw JSON but are invalid for time-based
+metrics. Flattened values are NaN with reason INVALID_NEGATIVE_DURATION.
+`negative_duration_events` counts these events. `annotation_anomalies.csv` lists
+competition_id, season_id, match_id, event_id, field, raw_value, reason and
+provenance_id. No interpolation or sign correction is applied.

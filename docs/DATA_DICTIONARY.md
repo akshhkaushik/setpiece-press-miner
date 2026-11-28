@@ -107,7 +107,7 @@ These are presence counts, not probabilities, and not annotation-quality estimat
 | code_commit, code_dirty, code_tree_sha256 | Generating commit, dirty integer and analytical source digest |
 | source_url | Exact pinned source file/base URL |
 | input_sha256 | Raw payload digest for events, sorted input-path/digest-map hash for coverage |
-| library_versions | JSON map: Python, pandas, numpy, pytest and ruff versions |
+| library_versions | JSON map: Python and all installed package versions |
 
 ## Supporting artifacts
 
@@ -122,3 +122,9 @@ retrieved_at_utc. The raw tree is downloaded Git inventory, not a derived table.
 
 `coverage.md` and the generated block in DATA_SOURCES render coverage rows and
 rank candidate team volumes. No tactical estimates or plots exist in Stage 1.
+
+Negative source durations are retained in raw JSON but are invalid for time-based
+metrics. Flattened values are NaN with reason INVALID_NEGATIVE_DURATION.
+`negative_duration_events` counts these events. `annotation_anomalies.csv` lists
+competition_id, season_id, match_id, event_id, field, raw_value, reason and
+provenance_id. No interpolation or sign correction is applied.

@@ -75,6 +75,9 @@ def flatten_events(events: list[dict]) -> pd.DataFrame:
         row = {}
         for column, path in FIELDS.items():
             row[column], row[f"{column}__reason"] = _lookup(event, path)
+        if "duration" in event and event["duration"] < 0:
+            row["duration"] = np.nan
+            row["duration__reason"] = "INVALID_NEGATIVE_DURATION"
         rows.append(row)
     return pd.DataFrame(rows)
 
@@ -86,11 +89,18 @@ class EventLoader:
         self.raw = raw
         self.database = database
         self.identity = identity
+        self._cached_manifest: dict | None = None
+        self._manifest_mtime: int | None = None
 
     def _manifest(self) -> dict:
-        manifest = decode_json((self.raw / "manifest.json").read_bytes())
+        path = self.raw / "manifest.json"
+        mtime = path.stat().st_mtime_ns
+        if self._cached_manifest is not None and self._manifest_mtime == mtime:
+            return self._cached_manifest
+        manifest = decode_json(path.read_bytes())
         if manifest.get("data_commit") != DATA_COMMIT:
             raise SchemaError("Cache data commit differs from configured pin")
+        self._cached_manifest, self._manifest_mtime = manifest, mtime
         return manifest
 
     def read_events(self, match_id: int) -> tuple[list[dict], dict]:

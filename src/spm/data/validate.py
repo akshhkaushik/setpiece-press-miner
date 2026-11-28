@@ -84,7 +84,9 @@ def validate_events(events: Any) -> list[dict]:
         for field in ("under_pressure", "counterpress"):
             if field in event and not isinstance(event[field], bool):
                 raise SchemaError(f"{event_id}: {field} must be boolean")
-        if "duration" in event and (not _number(event["duration"]) or event["duration"] < 0):
+        # Negative finite durations occur in the real source. Preserve raw bytes;
+        # flattening flags these as invalid measurements, never as valid time.
+        if "duration" in event and not _number(event["duration"]):
             raise SchemaError(f"{event_id}: invalid duration")
         for container, key, sizes in (
             (event, "location", (2,)),
