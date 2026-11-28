@@ -170,7 +170,10 @@ def club_accent(team: int) -> str:
     from matplotlib.colors import to_rgb
 
     for color in club_theme(team)["colors"]:
-        if sum(to_rgb(color)) / 3 < 0.7:
+        rgb = to_rgb(color)
+        linear = [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in rgb]
+        luminance = sum(v * w for v, w in zip(linear, (0.2126, 0.7152, 0.0722), strict=True))
+        if 1.05 / (luminance + 0.05) >= 3:
             return color
     return "#414750"  # Neutral ink for white/silver kits, never labelled a kit colour.
 

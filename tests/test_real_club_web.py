@@ -15,6 +15,8 @@ def test_colour_references_are_explicit_and_kit_precision_is_not_invented():
     assert "not a manufacturer" in club_theme(220)["basis"]
     assert "approximation" in club_theme(219)["basis"]
     assert club_accent(220) != "#FFFFFF"
+    assert club_accent(222) != "#FFFF00"
+    assert club_accent(208) != "#FFFF00"
     assert "#A50044" in club_styles(217)
 
 
