@@ -80,6 +80,7 @@ def test_public_assets_contain_real_aggregates_and_no_raw_exports():
     assert len(fixture_scopes) == 380
     allowed = {".html", ".css", ".js", ".json", ".svg", ".png", ".ttf", ".pdf"}
     files = [p for p in root.rglob("*") if p.is_file() and ".vercel" not in p.parts]
-    assert all(p.suffix in allowed for p in files)
+    assert all(p.suffix in allowed or p.name == "FONT-LICENSE.txt" for p in files)
+    assert "Bitstream Vera Fonts Copyright" in (root / "FONT-LICENSE.txt").read_text()
     assert not any("data/raw" in str(p) or p.suffix == ".csv" for p in files)
     assert not any("Actual deliveries:" in p.read_text() for p in files if p.suffix == ".svg")

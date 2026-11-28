@@ -142,6 +142,7 @@ def main() -> None:
     fonts = Path(matplotlib.get_data_path()) / "fonts/ttf"
     for font in ["DejaVuSans.ttf", "DejaVuSans-Bold.ttf"]:
         shutil.copy2(fonts / font, out / font)
+    shutil.copy2(fonts / "LICENSE_DEJAVU", out / "FONT-LICENSE.txt")
     shutil.copy2(config.RAW / "source_metadata/StatsBomb-logo.png", out / "statsbomb.png")
     (out / "vercel.json").write_text(json.dumps({"version": 2, "cleanUrls": True}) + "\n")
     index = []
@@ -311,6 +312,8 @@ def main() -> None:
             index.append({"id": team, "name": name})
             LOGGER.info("Built public derived views: %s (%s families)", name, len(families))
     (out / "data/index.json").write_text(json.dumps(index, ensure_ascii=False) + "\n")
+    fonts = Path(matplotlib.get_data_path()) / "fonts/ttf"
+    shutil.copy2(fonts / "LICENSE_DEJAVU", out / "FONT-LICENSE.txt")
     manifest = {
         str(p.relative_to(out)): {
             "sha256": hashlib.sha256(p.read_bytes()).hexdigest(),
@@ -382,6 +385,8 @@ def refresh_shell() -> None:
     )
     for ext, filename in (("html", "index.html"), ("css", "site.css"), ("js", "site.js")):
         shutil.copy2(TEMPLATES / f"club_web.{ext}", out / filename)
+    fonts = Path(matplotlib.get_data_path()) / "fonts/ttf"
+    shutil.copy2(fonts / "LICENSE_DEJAVU", out / "FONT-LICENSE.txt")
     manifest = {
         str(p.relative_to(out)): {
             "sha256": hashlib.sha256(p.read_bytes()).hexdigest(),

@@ -15,3 +15,5 @@
 .spm-source{font-size:12px;line-height:1.9;color:#56606A;overflow-wrap:anywhere;margin:24px 0}
 .chart-grid{grid-template-columns:1fr}.chart-block figure{margin:0 auto;max-width:1000px;overflow-x:auto}.chart-block img{min-width:800px}
 @media(max-width:800px){.kit-art{display:none}}
+
+.footer-logo{display:block;background:white;padding:8px;margin:0 0 20px}
