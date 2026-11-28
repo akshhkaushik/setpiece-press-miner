@@ -47,6 +47,8 @@ Full clean-clone, byte-identical analysis reproducibility is a Stage 6 deliverab
 * `docs/DATA_SOURCES.md`: exact terms, live-layout findings and generated coverage.
 * `data/derived/coverage.csv`, `team_coverage.csv`, `match_coverage.csv`,
   `field_coverage.csv`, `coverage.md`, `coverage_summary.json`.
+* `data/derived/unlinked_event_coverage.csv` and `annotation_anomalies.csv`: explicit
+  missing match-catalog linkage and invalid recorded durations.
 * `data/derived/provenance.sqlite`: table `provenance`, referenced by every coverage row.
 * `data/raw/manifest.json`: per-input SHA-256, Git blob, retrieval time and cache path.
 * `make test`: labelled synthetic unit fixtures only; terminal and XML test coverage.

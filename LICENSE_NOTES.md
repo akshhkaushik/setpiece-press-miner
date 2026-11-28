@@ -10,7 +10,8 @@ See the clause quotations and source URLs in `docs/DATA_SOURCES.md`.
 The README requests source credit and the StatsBomb logo for published research,
 analysis or insights. The PDF additionally restricts data redistribution and
 commercial exploitation of data or derived analysis, and asks users to register
-their interest. Local research is the present scope. Nothing is uploaded or
+their interest. Clause 1.2.4 also restricts defamatory or damaging material.
+Local research is the present scope. Nothing is uploaded or
 published. Revisit these conditions before portfolio publication or club use;
 attribution alone does not resolve all the PDF restrictions.
 
