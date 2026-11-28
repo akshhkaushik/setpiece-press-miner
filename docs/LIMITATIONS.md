@@ -43,3 +43,14 @@ overlapping pressures may share a regain. Source event timing limits threshold
 interpretation. The known-match corner check audits JSON, not video. No curve
 is guessed from foot alone, and no current Barcelona tactics are claimed from
 historical 2015/16 data. No routine clustering or tactical confidence exists yet.
+
+Stages 3–4: modelled delivery families are exploratory hypotheses and cannot
+identify coordinated off-ball routines. Conditional match-bootstrap intervals
+do not cover annotation bias or cluster-selection uncertainty. A zero-variation
+bootstrap cannot bound unseen rare outcomes and is labelled accordingly.
+Method disagreement and sparse match support reduce confidence. Reference-family
+mix is comparable only under the shared league codebook. Player totals at
+non-shot delivery time, true physical first-touch winners and marking style
+remain unknown; visible shot-time teammates are not substituted for totals.
+No synthetic football observations are used in analytical outputs. Historical
+labelled unit-test fixtures remain separate from all source/derived analysis.

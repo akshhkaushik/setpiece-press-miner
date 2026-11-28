@@ -261,3 +261,111 @@ extractors), including the real-cache known-match test. Independent audit checks
 every exported source reference, window boundary and per-window reason; full
 details are in stage2/consistency_audit.json. The audit code is retained as local
 verification work, not an additional analysis module.
+
+## Stages 3–4 authorization and real-data boundary
+
+The owner explicitly requested real observations, careful Stage 3 completion,
+implications/conclusions, and continuation through Stage 4. This supersedes the
+previous stop between those two stages. No further input is required for this
+scope. Use the selected 380-match La Liga 2015/16 catalog and Barcelona focus,
+with draft-v1 zones retained as explicit analyst definitions. Do not publish,
+upload, use paid/login-only sources or extend into the dashboard/PDF stage.
+Existing labelled synthetic unit fixtures remain isolated software checks. New
+mining verification uses the actual cached data. No synthetic football rows,
+simulated outcomes, interpolation, oversampling or numerically imputed players
+are used in analytical tables, examples, plots, implications or conclusions.
+
+## Stage 3 — delivery features, two methods and honest inference
+
+Rebuild every Stage 2 restart chain from the checksummed raw events and compare
+its source IDs, shot IDs, xG values and outcomes before fitting. Retain all
+39,641 source restarts, including missing-core/unclassified cases; never repair
+a missing endpoint. Feature rows remain linked to their original event UUIDs.
+The input count is verified from the source, not generated as training data.
+
+Cluster inputs: observed start/end coordinates (bottom corners mirrored to top),
+continuous endpoint-derived length in StatsBomb units, start/target grid zones,
+recorded pass-height category, recorded curve category and pass/direct-shot mode.
+Numerical inputs are standardised; categorical inputs are one-hot encoded.
+Structural non-pass height and unrecorded categories are explicitly distinguished
+in a separate model category, leaving raw height NaN and its reason intact.
+Missing numerical core features make a row unclassified. No numerical imputer
+is used. The raw feature table also records contact zone and outcomes, but they
+are excluded from clustering to avoid grouping by later defensive response,
+shots, goals or xG. Taker identity is not a routine label.
+
+Total attackers at delivery remain NaN: no 360 exists in this season, and later
+shot frames cannot reconstruct earlier corner positions. At a direct-shot anchor,
+a contemporary shot frame can count only visible teammates in the box, excluding
+the shooter. That count is explicitly a partial snapshot, not total attackers;
+it is not substituted for missing total counts or used as a sparse cluster input.
+Near/far zone names apply to canonical corners; for other restart types these
+are fixed upper/lower grid cells, not claims about proximity to their taker.
+
+Per team and restart type, compare KMeans with scikit-learn HDBSCAN. KMeans:
+k=2..min(8,n//5,unique feature rows), n_init=20, max_iter=300, random_state=42.
+Record every candidate, inertia, iterations, minimum cluster size and silhouette.
+All eligible events are fitted. Silhouette uses all rows up to 500; for larger
+groups, a seeded sample of actual rows includes each fitted cluster, with every
+sample event ID exported. It is diagnostic subsampling, not synthetic training.
+Choose the highest silhouette among candidates whose clusters all contain at
+least five events; use a single broad family if no score >=0.20 is supported.
+A single family is explicitly not proof of a repeated off-ball routine.
+
+HDBSCAN uses min_cluster_size=5, min_samples=5, Euclidean distance and one job;
+allow_single_cluster=False. Noise/small groups remain rare/unclassified. Compare
+partitions using adjusted Rand index including noise and, where meaningful,
+common-assigned events. A trivial single partition is not reported as perfect
+agreement. Check minimum-size sensitivity at 3/5/10; the accepted default remains
+five. Canonical cluster IDs are assigned by median target coordinates for
+repeatability, not by outcomes. Representative examples are actual recorded
+events nearest a fitted centre; no averaged/centroid delivery is displayed as a
+real example. A centre is a model parameter, not an additional football row.
+
+Two independently fitted team-local label numbers have no shared meaning. A
+separate competition-wide KMeans reference model per restart type supplies
+comparable reference-family mix. It fits all eligible competition deliveries;
+HDBSCAN comparison is per team/type, not silently claimed for this codebook.
+Short-delivery counts use 15 source units with 10/15/20 sensitivity, but the
+arbitrary binary threshold is excluded from clustering in favour of length.
+
+Cluster frequency denominator is all recorded team/type restarts, including
+unclassified. Outcome rates exclude incomplete or missing chains. Sequence xG
+sums all source shot xG values; a complete no-shot chain contributes an explicit
+structural zero, not an imputed shot value. Missing xG remains NaN. Each rate
+reports events, distinct contributing matches, excluded observations and interval.
+
+Use 1,000 seeded observed-match block resamples and 90% percentile intervals.
+Resampling repeats actual match blocks as statistical weights; it does not
+create events, player positions or synthetic football data. Local summaries use
+that team's actual match list. Team-versus-other-team comparisons jointly
+resample all 380 season matches, preserving both sides of each match. The
+baseline excludes focal-team deliveries but retains other teams' observations
+from those same matches. Intervals are conditional on fitted clusters/definitions
+and do not capture cluster-selection uncertainty or annotation bias.
+
+Fewer than five contributing matches, insufficient valid bootstrap replicates
+(<90%), or no eligible denominator give NaN bounds with a reason. A degenerate
+observed bootstrap is labelled as unable to bound unseen events; it is not proof
+that an unobserved goal/rare event is impossible. Medium evidence additionally
+requires >=20 relevant observations, >=10 matches, a nondegenerate interval and,
+for local families, adjusted Rand >=0.60 and a supported split. Otherwise use
+Low. No High label is issued before the later stability audit.
+
+For league comparisons, an unusual flag requires a 90% difference interval
+excluding zero plus sufficient sample/evidence and exploratory BH q<=0.10.
+Approximate two-sided p-values use the centred observed-match bootstrap
+(|bootstrap difference - observed difference| >= |observed difference|), with
+finite-replicate correction. BH is applied within declared metric families.
+These are exploratory guards, not exact confirmatory tests or causal claims.
+The k-search, interval, sample and size choices are all declared in config.py.
+
+Defensive tables report recorded landing zones, shots/goals and xG against with
+intervals. The share whose first recorded ball-action actor is the defender is
+only an action-order proxy. True physical first-contact win rate and zonal/man
+marking style remain NaN with explicit reasons. They are not filled from that
+proxy. No conclusion asserts a preplanned full routine from event geometry alone.
+
+Primary API references verified for pinned scikit-learn 1.7.2:
+https://scikit-learn.org/1.7/modules/generated/sklearn.cluster.KMeans.html
+https://scikit-learn.org/1.7/modules/generated/sklearn.cluster.HDBSCAN.html

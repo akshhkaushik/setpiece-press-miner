@@ -24,3 +24,10 @@ Stage 2 adds Matplotlib 3.10.1 (PSF-based Matplotlib license) for manual pitch
 geometry drawing; its installed distribution includes its license. Dependencies
 and transitive versions are pinned in requirements.lock and captured in provenance.
 No mplsoccer, logo asset, tracking feed or additional match data is introduced.
+
+Stages 3–4 add scikit-learn 1.7.2, SciPy 1.16.3, joblib 1.5.2 and threadpoolctl
+3.6.0, all under BSD-style open-source licenses included with their installed
+distributions. Exact versions are locked. The original StatsBomb logo asset is
+read from the pinned local source archive and checked against its Git blob hash;
+it is an attribution asset, not project-owned code or newly generated artwork.
+Attribution does not remove the data agreement's other restrictions.

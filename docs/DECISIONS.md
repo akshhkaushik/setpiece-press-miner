@@ -58,3 +58,15 @@ unknown windows rather than converting them to failures. Fix window-specific
 censoring labels with a regression test. Final metrics originate from code
 2f2b258e16d75e0ce2455ae40ee3ef0b1b7e6174; later commits record documentation only.
 Zone bounds and approval for Stage 3 remain pending.
+
+2026-11-28: The owner authorized careful real-data Stage 3 analysis followed by
+Stage 4 without another intermediate permission stop. Retain historical La Liga
+2015/16 and the declared draft zones. No synthetic analytical observations or
+imputation. Existing labelled synthetic fixtures stay isolated; new mining tests
+use the cached real data. Rebuild every raw restart chain before fitting.
+Exclude outcomes and later contact response from routine clustering; compare
+KMeans/HDBSCAN, retain noise and minimum-sample guards. Use a shared league
+reference model for comparable mix, not unrelated local labels. Bootstrap
+observed matches, not fabricated football events. Keep total off-ball counts,
+true first-touch wins and marking style unknown. Code license remains unchosen;
+no publishing/uploading or Stage 5 implementation is authorized.
