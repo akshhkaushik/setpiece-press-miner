@@ -244,3 +244,13 @@ def test_opponents_own_goal_benefits_taking_team():
     source[1] = event(2, 1, "Own Goal Against", team=2)
     row = extract_setpieces(EventIndex(source), CONTEXT)[0]
     assert row["goal_flag"] is True and row["shot_count"] == 0
+
+
+def test_short_window_is_not_censored_when_longer_window_hits_half_end():
+    source = pressure_chain().events[:2]
+    source.append(event(3, 7, "Half End", team=2, owner=2))
+    row = extract_pressures(EventIndex(source), CONTEXT)[0]
+    assert row["regain_within_5s"] is False
+    assert row["regain_within_5s__reason"] == "NO_REGAIN_WITHIN_WINDOW"
+    assert math.isnan(row["regain_within_8s"])
+    assert row["regain_within_8s__reason"] == "PERIOD_END_CENSORED"

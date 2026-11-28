@@ -225,8 +225,10 @@ def extract_pressures(
                 flag, reason = True, "OBSERVED_ASSOCIATION_NOT_CAUSATION"
             elif status != "OBSERVED":
                 flag, reason = math.nan, status
-            elif horizon >= window or closed_reason == "STOPPAGE_BEFORE_REGAIN":
-                flag, reason = False, closed_reason or "NO_REGAIN_WITHIN_WINDOW"
+            elif closed_reason == "STOPPAGE_BEFORE_REGAIN":
+                flag, reason = False, "STOPPAGE_BEFORE_REGAIN"
+            elif horizon >= window:
+                flag, reason = False, "NO_REGAIN_WITHIN_WINDOW"
             else:
                 flag, reason = math.nan, "PERIOD_END_CENSORED"
             label = f"regain_within_{window:g}s"
