@@ -302,3 +302,9 @@ Zone PNG/SVG and alt text are under outputs/. Their provenance JSON gives
 provenance_id, zone_schema, match_ids=[] (geometry only), competition_id, season_id,
 data_commit, retrieved_at_utc, code_commit, code_dirty, code_tree_sha256, kind
 (GEOMETRY_NOT_EMPIRICAL_PATTERN) and zone_regions (named coordinate bounds).
+
+`consistency_audit.json`: status; checks (counts of independently checked row
+provenance, bounded restart chains, pressure windows/links and complete match-ID
+sets); known_match; extra_time_orientation; window_specific_censoring_reasons;
+geometry_provenance; source; data_commit; code_commit; retrieved_at_utc;
+provenance_id; focus_provenance_id. It reports validation results, not tactical metrics.

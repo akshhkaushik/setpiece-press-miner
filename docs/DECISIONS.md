@@ -50,3 +50,11 @@ alone. Exclude dead-ball restarts from regain success and preserve unknown or
 censored windows. Compare restart windows 10/15/20 and regain windows 3/5/8.
 Use manually drawn Matplotlib markings; avoid another pitch-library dependency.
 No models, dashboard or Stage 3 work is authorized yet. Remain local only.
+
+2026-11-28: Stage 2 run completed and all inclusion counts reconcile to Stage 1.
+Independent audit passed for 153722 extracted rows and
+380 match pressure-ID sets. Preserve all
+unknown windows rather than converting them to failures. Fix window-specific
+censoring labels with a regression test. Final metrics originate from code
+2f2b258e16d75e0ce2455ae40ee3ef0b1b7e6174; later commits record documentation only.
+Zone bounds and approval for Stage 3 remain pending.

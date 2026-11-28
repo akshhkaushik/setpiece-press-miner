@@ -68,7 +68,7 @@ are `NaN`, reason `NOT_APPLICABLE_DESCRIPTIVE_CENSUS`; no pattern is being infer
 Coverage gaps and low match volume remain explicit. All future tactical patterns
 must report repeats and intervals; clustering will be described as a hypothesis.
 
-## Stage 1 recommendation — awaiting owner confirmation
+## Stage 1 recommendation — adopted as the Stage 2 default
 
 Recommend **La Liga 2015/2016, Barcelona**, competition_id **11**, season_id
 **27**, team_id **217**. The downloaded catalog contains 380 matches; Barcelona
@@ -86,7 +86,7 @@ contains only Leverkusen fixtures, so a competition average would be conditional
 on those games and must not be presented as an unbiased league baseline.
 
 These are exact coverage counts. Volume supports exploration, not a promise of
-stable routines. No competition or team has been selected without confirmation.
+stable routines. The owner instructed “begin stage 2”; this recommendation is used as the Stage 2 default.
 All rows resolve match IDs, source/code commits and retrieval timestamps through
 the provenance table and companion team/match coverage CSVs.
 

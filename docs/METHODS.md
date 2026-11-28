@@ -214,3 +214,50 @@ sensitivity rows reference a separate all-catalog or focus-team scope containing
 all underlying match IDs, raw input hashes, code commit and library versions.
 The zone map is geometry only: its provenance lists match_ids=[] with no sample
 or statistical interval, and the complete source/code identity appears in its footer.
+
+## Stage 2 observed validation — 28 November 2026
+
+The complete run and independent source-link audit passed. These are descriptive
+counts, not tactical patterns or estimates of current team behaviour. Intervals
+are not applicable to the exact extraction census. Default windows: restart 15 s,
+regain association 5 s.
+
+| Scope | Type | Matches | Included events | Incomplete / unknown |
+|---|---|---:|---:|---:|
+| competition_all_teams | Corner | 380 | 3841 | 6 |
+| competition_all_teams | Free Kick | 380 | 12062 | 18 |
+| competition_all_teams | Throw-in | 380 | 17597 | 22 |
+| competition_all_teams | Goal Kick | 380 | 6141 | 6 |
+| competition_all_teams | Pressure | 380 | 114081 | 17076 |
+| focus_team | Corner | 38 | 221 | 0 |
+| focus_team | Free Kick | 38 | 652 | 1 |
+| focus_team | Throw-in | 38 | 758 | 1 |
+| focus_team | Goal Kick | 38 | 234 | 1 |
+| focus_team | Pressure | 38 | 4659 | 693 |
+
+All-catalog provenance: `24fc0f74-5f68-4799-b381-f7f82cde2bf2`; focus-team provenance: `7474b157-e3bb-4888-aa6a-6742efdf60b4`.
+Known-match audit provenance: `9dc7f46a-8c6e-47d3-80a9-a74cce3783d4` (9 corners, 7 Barcelona).
+Generating code commit: `2f2b258e16d75e0ce2455ae40ee3ef0b1b7e6174`; source commit: `4b73468fc5b0f1950f9f66fada70ad3a4f9327cb`.
+Retrieved UTC: 2026-11-28T08:19:48.913851+00:00. Full match lists resolve in the provenance table.
+
+The raw data contains 52 selected-catalog restart-chain timestamp reversals and
+40 pressure-window timestamp reversals. Affected outcomes stay unknown. The
+default pressure window also retains 16,964 source-possession-context conflicts
+and 72 period-end censored cases as unknown. Those reason counts reconcile to
+17,076 unknown windows. Barcelona has 693 unknown default pressure outcomes.
+These are data/definition limits, not evidence that a team pressed badly.
+
+An audit caught a window-specific censoring-label bug; the regression test now
+ensures a fully observed 5-second window is not marked censored merely because
+the 8-second window reaches half-time. Outcome inclusion counts were unchanged.
+
+Nonfailed Ball Recovery is a controlled-action proxy only when explicit source
+ownership has also changed to the pressing team. No missing failure flag is
+exported as false. Missing counterpress remains NaN. These rules are not a
+claim that the observed regain was caused by pressure.
+
+The 142-test suite passes (99.79% statement coverage across data, geometry and
+extractors), including the real-cache known-match test. Independent audit checks
+every exported source reference, window boundary and per-window reason; full
+details are in stage2/consistency_audit.json. The audit code is retained as local
+verification work, not an additional analysis module.
