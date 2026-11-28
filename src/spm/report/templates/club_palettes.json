@@ -1,0 +1,265 @@
+{
+  "207": {
+    "team": "Valencia CF",
+    "colors": [
+      "#FFFFFF",
+      "#000000",
+      "#F57710"
+    ],
+    "source": "https://teamcolours.netlify.app/data.json",
+    "reference_entry": "Valencia CF",
+    "pattern": "plain",
+    "season": "2015/16",
+    "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+    "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+  },
+  "208": {
+    "team": "UD Las Palmas",
+    "colors": [
+      "#FFFF00",
+      "#0000FF"
+    ],
+    "source": "https://teamcolours.netlify.app/data.json",
+    "reference_entry": "UD Las Palmas",
+    "pattern": "plain",
+    "season": "2015/16",
+    "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+    "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+  },
+  "209": {
+    "team": "Celta de Vigo",
+    "colors": [
+      "#99CCFF",
+      "#FFFFFF"
+    ],
+    "source": "https://teamcolours.netlify.app/data.json",
+    "reference_entry": "Celta de Vigo",
+    "pattern": "plain",
+    "season": "2015/16",
+    "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+    "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+  },
+  "210": {
+    "team": "Real Sociedad",
+    "colors": [
+      "#0000FF",
+      "#FFFFFF"
+    ],
+    "source": "https://teamcolours.netlify.app/data.json",
+    "reference_entry": "Real Sociedad",
+    "pattern": "stripes",
+    "season": "2015/16",
+    "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+    "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+  },
+  "212": {
+    "team": "Atlético Madrid",
+    "colors": [
+      "#CF321F",
+      "#FFFFFF",
+      "#212B61"
+    ],
+    "source": "https://teamcolours.netlify.app/data.json",
+    "reference_entry": "Atlético Madrid",
+    "pattern": "stripes",
+    "season": "2015/16",
+    "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+    "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+  },
+  "213": {
+    "team": "Sevilla FC",
+    "colors": [
+      "#FFFFFF",
+      "#FF0000"
+    ],
+    "source": "https://teamcolours.netlify.app/data.json",
+    "reference_entry": "Sevilla FC",
+    "pattern": "plain",
+    "season": "2015/16",
+    "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+    "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+  },
+  "214": {
+    "team": "RCD Espanyol",
+    "colors": [
+      "#007FC8",
+      "#FFFFFF"
+    ],
+    "source": "https://teamcolorcodes.com/rcd-espanyol-colors/",
+    "reference_entry": "RCD Espanyol",
+    "pattern": "stripes",
+    "season": "2015/16",
+    "basis": "Published digital blue/white references; not a certified fabric specification.",
+    "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+  },
+  "215": {
+    "team": "Athletic Bilbao",
+    "colors": [
+      "#FF0000",
+      "#FFFFFF"
+    ],
+    "source": "https://teamcolours.netlify.app/data.json",
+    "reference_entry": "Athletic Bilbao",
+    "pattern": "stripes",
+    "season": "2015/16",
+    "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+    "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+  },
+  "216": {
+    "team": "Getafe CF",
+    "colors": [
+      "#0000FF",
+      "#FFFFFF"
+    ],
+    "source": "https://teamcolours.netlify.app/data.json",
+    "reference_entry": "Getafe CF",
+    "pattern": "plain",
+    "season": "2015/16",
+    "basis": "Published digital club reference; not certified 2015/16 fabric values. White neutral canvas added for contrast.",
+    "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+  },
+  "217": {
+    "team": "FC Barcelona",
+    "colors": [
+      "#004D98",
+      "#A50044",
+      "#EDBB00"
+    ],
+    "source": "https://teamcolorcodes.com/barcelona-fc-colors/",
+    "reference_entry": "FC Barcelona",
+    "pattern": "hoops",
+    "season": "2015/16",
+    "basis": "Published blue/garnet digital HEX references; horizontal layout follows the 2015/16 home kit.",
+    "kit_source": "https://www.youtube.com/watch?v=exeeV0CbmCI"
+  },
+  "218": {
+    "team": "Real Betis Balompié",
+    "colors": [
+      "#00954C",
+      "#FFFFFF"
+    ],
+    "source": "https://teamcolours.netlify.app/data.json",
+    "reference_entry": "Real Betis Balompié",
+    "pattern": "stripes",
+    "season": "2015/16",
+    "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+    "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+  },
+  "219": {
+    "team": "Deportivo de La Coruña",
+    "colors": [
+      "#0000FF",
+      "#FFFFFF"
+    ],
+    "source": "https://www.footyheadlines.com/2015/06/deportivo-la-coruna-15-16-kits.html",
+    "reference_entry": "Deportivo de La Coruña",
+    "pattern": "stripes",
+    "season": "2015/16",
+    "basis": "Blue/white kit family verified; #0000FF is an explicit standard-blue design approximation. Exact manufacturer HEX unavailable.",
+    "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+  },
+  "220": {
+    "team": "Real Madrid",
+    "colors": [
+      "#FFFFFF",
+      "#C0C0C0"
+    ],
+    "source": "https://www.footballkitarchive.com/real-madrid-2015-16-home-kit-601/",
+    "reference_entry": "Real Madrid",
+    "pattern": "plain",
+    "season": "2015/16",
+    "basis": "2015/16 white/silver-grey kit verified. White #FFFFFF; #C0C0C0 is the standard CSS silver UI interpretation, not a manufacturer-specified fabric code.",
+    "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+  },
+  "221": {
+    "team": "Levante UD",
+    "colors": [
+      "#0000CC",
+      "#CC0000"
+    ],
+    "source": "https://teamcolours.netlify.app/data.json",
+    "reference_entry": "Levante UD",
+    "pattern": "stripes",
+    "season": "2015/16",
+    "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+    "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+  },
+  "222": {
+    "team": "Villarreal CF",
+    "colors": [
+      "#FFFF00",
+      "#0073FF"
+    ],
+    "source": "https://teamcolours.netlify.app/data.json",
+    "reference_entry": "Villarreal CF",
+    "pattern": "plain",
+    "season": "2015/16",
+    "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+    "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+  },
+  "223": {
+    "team": "Málaga CF",
+    "colors": [
+      "#3399FF",
+      "#FFFFFF"
+    ],
+    "source": "https://teamcolours.netlify.app/data.json",
+    "reference_entry": "Málaga CF",
+    "pattern": "stripes",
+    "season": "2015/16",
+    "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+    "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+  },
+  "322": {
+    "team": "SD Eibar",
+    "colors": [
+      "#E01212",
+      "#0707E0"
+    ],
+    "source": "https://teamcolours.netlify.app/data.json",
+    "reference_entry": "SD Eibar",
+    "pattern": "stripes",
+    "season": "2015/16",
+    "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+    "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+  },
+  "360": {
+    "team": "Rayo Vallecano",
+    "colors": [
+      "#FFFFFF",
+      "#FF0000"
+    ],
+    "source": "https://teamcolours.netlify.app/data.json",
+    "reference_entry": "Rayo Vallecano",
+    "pattern": "sash",
+    "season": "2015/16",
+    "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+    "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+  },
+  "1041": {
+    "team": "Sporting Gijón",
+    "colors": [
+      "#FF0000",
+      "#FFFFFF"
+    ],
+    "source": "https://teamcolours.netlify.app/data.json",
+    "reference_entry": "Sporting Gijón",
+    "pattern": "stripes",
+    "season": "2015/16",
+    "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+    "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+  },
+  "1049": {
+    "team": "Granada CF",
+    "colors": [
+      "#FF0000",
+      "#FFFFFF"
+    ],
+    "source": "https://teamcolours.netlify.app/data.json",
+    "reference_entry": "Granada CF",
+    "pattern": "hoops",
+    "season": "2015/16",
+    "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+    "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+  }
+}

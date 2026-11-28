@@ -890,7 +890,9 @@ def write_opposition_pdf(data: PresentationData, brief: dict, record: dict, outp
 
     from spm import config
     from spm.viz.setpiece_plots import routine_pitch_png
-    from spm.viz.theme import ACCENT, BORDER, INK, MUTED
+    from spm.viz.theme import BORDER, INK, MUTED, club_accent
+
+    ACCENT = club_accent(brief["team_id"])
 
     fonts = Path(matplotlib.get_data_path()) / "fonts/ttf"
     for name, file in [("SPM", "DejaVuSans.ttf"), ("SPM-Bold", "DejaVuSans-Bold.ttf")]:
@@ -948,7 +950,7 @@ def write_opposition_pdf(data: PresentationData, brief: dict, record: dict, outp
         anchor="c",
         mask="auto",
     )
-    text(width - margin - 140, 758, "Historical data - local review", 7.7, False, MUTED)
+    text(width - margin - 140, 758, "Historical data - research review", 7.7, False, MUTED)
     text(margin, 714, "DELIVERY FAMILIES  /  hypotheses, not full routines", 9.7, True)
     gap = 10
     card_width = (content - 2 * gap) / 3

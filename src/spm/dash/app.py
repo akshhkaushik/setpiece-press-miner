@@ -125,6 +125,9 @@ def main() -> None:
         )
         st.caption("Source: StatsBomb Open Data")
         st.caption("Everything runs on this machine. No telemetry or publication.")
+    from spm.viz.theme import club_styles
+
+    st.html("<style>" + club_styles(team) + "</style>")
     brief = data.brief(team)
     record = manifest["team_records"][str(team)]
     tabs = st.tabs(

@@ -10,3 +10,5 @@ data/raw/
 data/derived/
 outputs/
 .DS_Store
+
+.vercel/

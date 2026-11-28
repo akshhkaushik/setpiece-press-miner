@@ -152,3 +152,87 @@ def chart_html(svg: str, record: dict, caption: str) -> str:
         f"<details><summary>StatsBomb source and complete match provenance</summary>"
         f"{html.escape(details)}</details></figcaption></figure>"
     )
+
+
+def club_theme(team: int) -> dict:
+    """Published digital club colours, with explicit kit-season and uncertainty sources."""
+    import json
+    from pathlib import Path
+
+    palettes = json.loads(
+        (Path(__file__).resolve().parents[1] / "report/templates/club_palettes.json").read_text()
+    )
+    return palettes[str(team)]
+
+
+def club_accent(team: int) -> str:
+    """Choose a chart colour with readable contrast; preserve kit swatches separately."""
+    from matplotlib.colors import to_rgb
+
+    for color in club_theme(team)["colors"]:
+        if sum(to_rgb(color)) / 3 < 0.7:
+            return color
+    return "#414750"  # Neutral ink for white/silver kits, never labelled a kit colour.
+
+
+def club_cmap(team: int):
+    """Sequential count/rate scale from white to the team's legible chart ink."""
+    from matplotlib.colors import LinearSegmentedColormap
+
+    return LinearSegmentedColormap.from_list("club", ["#FFFFFF", club_accent(team)])
+
+
+def club_svg(svg: str, team: int) -> str:
+    """Recolour chart marks without altering geometry, data, labels or source IDs."""
+    import colorsys
+    import re
+
+    from matplotlib.colors import to_hex, to_rgb
+
+    accent = club_accent(team)
+    colors = club_theme(team)["colors"]
+    second = next((c for c in colors if c != accent and c.upper() != "#FFFFFF"), "#747B84")
+    if team == 220:
+        second = "#747B84"
+
+    def replace(match):
+        color = match.group(0)
+        if color.lower() == INK.lower():
+            return color
+        r, g, b = to_rgb(color)
+        hue, light, saturation = colorsys.rgb_to_hls(r, g, b)
+        if saturation > 0.12 and 0.48 <= hue <= 0.75:
+            weight = min(1.0, max(0.06, (1 - light) / 0.65))
+            return to_hex(tuple(1 - weight * (1 - c) for c in to_rgb(accent)))
+        if saturation > 0.3 and color.lower() not in ("#a50044", "#004d98"):
+            return second
+        return color
+
+    return re.sub(r"#[0-9a-fA-F]{6}\b", replace, svg)
+
+
+def club_styles(team: int) -> str:
+    """Apply kit identity to the local evidence dashboard using explicit CSS."""
+    p = club_theme(team)
+    a, b = p["colors"][:2]
+    accent = club_accent(team)
+    light = a.upper() == "#FFFFFF" or sum(int(a[i : i + 2], 16) for i in (1, 3, 5)) > 600
+    ink = "#171B22" if light else "#FFFFFF"
+    band = f"linear-gradient(90deg,{a} 0 75%,{b} 75% 100%)"
+    if p["pattern"] == "hoops":
+        band = f"repeating-linear-gradient(0deg,{a} 0 52px,{b} 52px 104px)"
+    elif p["pattern"] == "stripes":
+        band = f"repeating-linear-gradient(90deg,{a} 0 52px,{b} 52px 104px)"
+    elif p["pattern"] == "sash":
+        band = f"linear-gradient(135deg,{a} 0 43%,{b} 43% 57%,{a} 57%)"
+    return f""".spm-hero{{background:{a};color:{ink};border-radius:0;border-bottom:12px solid {b};
+position:relative;overflow:hidden}}
+.spm-hero:after{{content:"";position:absolute;right:0;bottom:0;width:28%;height:100%;background:{band};opacity:.18;pointer-events:none}}
+.spm-hero h1,.spm-hero p,.spm-hero .spm-eyebrow{{color:{ink}}}
+.spm-hero>*{{position:relative;z-index:1}}
+.spm-kpi,.spm-card{{border-radius:2px}}
+.spm-kpi .value,.spm-card .big{{color:{accent}}}
+.spm-meter span{{background:{accent}}}
+.spm-card{{border-top:3px solid {accent}}}
+a{{text-underline-offset:3px}}
+"""

@@ -568,4 +568,6 @@ def presentation_press(data, team: int, view: str) -> str:
     buffer = io.StringIO()
     fig.savefig(buffer, format="svg", metadata={"Date": None})
     plt.close(fig)
-    return buffer.getvalue()
+    from spm.viz.theme import club_svg
+
+    return club_svg(buffer.getvalue(), team)

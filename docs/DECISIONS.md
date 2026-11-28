@@ -152,3 +152,24 @@ confidence and UUID evidence; unsupported tactics or marking claims are forbidde
 2026-11-29 — Loopback-only Streamlit server, usage telemetry disabled and fonts/
 source logo embedded locally. Preserve checksums, code fingerprinting (including
 CSS/HTML), source-run identity and a fail-loud path for stale or missing data.
+
+2026-11-29 — User superseded the local-only sharing instruction for this task,
+explicitly requested publication to their Vercel, rejected generated design skills,
+and selected 2015/16 home kits. Implement identity directly in CSS and native
+scientific graphics; no image/design generator. Cite the published digital
+palettes and historical kit sources. Distinguish club-reference HEX values from
+certified fabric specifications. Barcelona uses published #004D98 / #A50044;
+Madrid's selected season is white/silver, not red/green. Its #C0C0C0 is explicitly a
+standard-silver UI interpretation. Deportivo standard-blue is explicitly an
+approximation because an exact manufacturer HEX was unavailable. Never fabricate
+precision from photos or from crest colours that do not match a home kit.
+
+Vercel publication is a static interactive derived-research view, with all 20
+clubs, all retained KMeans/HDBSCAN families, six pressing views, real match
+aggregates, A4 PDFs, source lineage and colour-source links. Keep event-level
+JSON/CSV in the local Streamlit analyst app. The StatsBomb source agreement
+expressly permits public analysis with its logo and restricts raw data
+redistribution and commercial exploitation. Publish only the allowlisted asset
+folder, not the repository, caches, Git history, credentials or raw/derived CSVs.
+Use an independently named Vercel project in the authenticated user's own team.
+Stage 6 analytical validation remains pending; no stronger confidence is implied.

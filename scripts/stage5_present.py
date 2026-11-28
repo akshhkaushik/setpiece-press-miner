@@ -15,7 +15,7 @@ from threadpoolctl import threadpool_limits
 from spm import config
 from spm.data.provenance import AnalysisRun
 from spm.report.brief import PresentationData, json_safe, overview_html, write_opposition_pdf
-from spm.viz.theme import dashboard_styles
+from spm.viz.theme import club_styles, dashboard_styles
 
 LOGGER = logging.getLogger(__name__)
 
@@ -74,7 +74,7 @@ def save_brief(data, run, team, match_id=None) -> dict:
         'name="viewport" '
         'content="width=device-width,initial-scale=1">'
         f"<title>{brief['team']} - real-data review</title><style>"
-        f"{dashboard_styles()}body{{margin:0;background:#F3F6F9}}main{{max-width:1440px;margin:auto;padding:24px}}</style>"
+        f"{dashboard_styles()}{club_styles(team)}body{{margin:0;background:#F3F6F9}}main{{max-width:1440px;margin:auto;padding:24px}}</style>"
         f""
         f""
         f""

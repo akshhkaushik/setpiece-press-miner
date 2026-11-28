@@ -32,6 +32,8 @@ def code_identity(root: Path = ROOT) -> dict[str, Any]:
             *root.glob("src/**/*.py"),
             *root.glob("src/**/*.css"),
             *root.glob("src/**/*.html"),
+            *root.glob("src/**/*.js"),
+            *root.glob("src/**/*.json"),
             *root.glob("scripts/*.py"),
             root / "pyproject.toml",
             root / "requirements.lock",

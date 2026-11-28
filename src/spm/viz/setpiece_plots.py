@@ -358,7 +358,9 @@ def presentation_routine(data, card: dict, *, compact: bool = True) -> str:
         },
     )
     plt.close(fig)
-    return buffer.getvalue()
+    from spm.viz.theme import club_svg
+
+    return club_svg(buffer.getvalue(), int(part.team_id.iloc[0]))
 
 
 def presentation_defence(data, team: int, *, kind="Corner") -> str:
@@ -407,7 +409,9 @@ def presentation_defence(data, team: int, *, kind="Corner") -> str:
     buffer = io.StringIO()
     fig.savefig(buffer, format="svg", metadata={"Date": None})
     plt.close(fig)
-    return buffer.getvalue()
+    from spm.viz.theme import club_svg
+
+    return club_svg(buffer.getvalue(), team)
 
 
 def routine_pitch_png(data, card: dict) -> bytes:
@@ -415,6 +419,8 @@ def routine_pitch_png(data, card: dict) -> bytes:
     import io
 
     import matplotlib.pyplot as plt
+
+    from spm.viz.theme import club_cmap
 
     part = data.tables["features"].loc[
         data.tables["features"].restart_event_id.isin(card["event_ids"])
@@ -426,7 +432,15 @@ def routine_pitch_png(data, card: dict) -> bytes:
         counts, xs, ys = np.histogram2d(
             valid.canonical_end_x, valid.canonical_end_y, bins=(12, 8), range=((0, 120), (0, 80))
         )
-        ax.pcolormesh(xs, ys, counts.T, cmap="Blues", alpha=0.45, shading="flat", zorder=0)
+        ax.pcolormesh(
+            xs,
+            ys,
+            counts.T,
+            cmap=club_cmap(int(part.team_id.iloc[0])),
+            alpha=0.45,
+            shading="flat",
+            zorder=0,
+        )
     opacity = max(0.08, min(0.65, float(card["share"]["estimate"])))
     for row in valid.itertuples():
         ax.annotate(

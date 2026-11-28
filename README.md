@@ -137,3 +137,18 @@ Full source/input/code hashes and actual match lists resolve through SQLite;
 PDF footers print them and chart source footers expose them in HTML. Review
 candidates are observational, not proof of causation or marking faults. Do not
 publish derived data/analysis without the separate rights review described above.
+
+## Club-colour web edition
+
+The 2015/16 home-kit identity is implemented directly in CSS and scientific plots.
+`src/spm/report/templates/club_palettes.json` records the actual digital reference
+codes, sources and uncertainty. Barcelona: #004D98 / #A50044. Real Madrid: white /
+silver-grey; neutral dark ink keeps charts legible. These are digital references,
+not certified fabric specifications. The Data & colours tab explains exceptions.
+
+After a clean local commit, run `make report`, then
+`.venv/bin/python scripts/club_web.py`. The generated `outputs/club_web` folder is
+the only Vercel upload target. It contains a static interactive dashboard of
+research summaries and figures, all 20 A4 PDFs, and match aggregates. Raw events,
+row exports, the source cache and the Python analyst runtime remain local.
+The original `make dash` app still provides event-level analyst drill-down.

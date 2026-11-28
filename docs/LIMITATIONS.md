@@ -76,3 +76,13 @@ they use different declared real-match resampling scopes. Competition selectors
 cannot invent analysis for unprocessed competitions. Local-only sharing,
 attribution/logo, source redistribution/commercial restrictions and the unconfirmed
 code licence remain in force. No full Stage 6 reproducibility/stability claim.
+
+2026-11-29 public research edition: the user now authorises this specific Vercel
+publication. Derived graphics and aggregate summaries are published with source
+attribution/logo. Raw event JSON/CSV and cached source data remain local. Earlier
+local-only statements describe prior stages, not a prohibition against the newly
+authorised publication. No commercial service or raw-data redistribution is added.
+Digital club colour references are not certified 2015/16 textile specifications;
+Madrid silver and Deportivo blue have explicit UI-interpretation caveats in the
+colour registry and public Data & colours panel. Jersey motif artwork is drawn in
+CSS, with no generated bitmap, copied kit image, sponsor logo or club crest.
