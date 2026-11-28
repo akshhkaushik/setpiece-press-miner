@@ -341,6 +341,73 @@ def main() -> None:
     )
 
 
+def refresh_shell() -> None:
+    """Update only HTML/CSS/JS, verifying and retaining the original analytical lineage."""
+    import subprocess
+
+    out = config.ROOT / "outputs/club_web"
+    previous = json.loads((config.DERIVED / "club_web/run.json").read_text())
+    if previous["status"] != "COMPLETE":
+        raise ValueError("A complete public research build is required")
+    assets = config.DERIVED / "club_web/public_assets.json"
+    expected = previous["artifacts"]["public_assets"]["sha256"]
+    if hashlib.sha256(assets.read_bytes()).hexdigest() != expected:
+        raise ValueError("Previous asset manifest changed")
+    for filename, info in json.loads(assets.read_text()).items():
+        if hashlib.sha256((out / filename).read_bytes()).hexdigest() != info["sha256"]:
+            raise ValueError("Previously rendered analytical asset changed: " + filename)
+    catalog = json.loads((out / "data/index.json").read_text())
+    if len(catalog) != 20:
+        raise ValueError("Incomplete club build")
+    original = json.loads((out / f"data/{catalog[0]['id']}.json").read_text())
+    commit = original["provenance"]["code_commit"]
+    changed = subprocess.check_output(
+        ["git", "diff", "--name-only", commit, "HEAD"], cwd=config.ROOT, text=True
+    ).splitlines()
+    allowed = {"scripts/club_web.py", "tests/test_real_club_web.py", "README.md"}
+    allowed |= {f"src/spm/report/templates/club_web.{ext}" for ext in ("css", "js", "html")}
+    if any(path not in allowed and not path.startswith("docs/") for path in changed):
+        raise ValueError("Analytical or palette code changed: run the complete public build")
+    run = AnalysisRun(
+        "club_web_shell",
+        {
+            "inherited_figure_run": previous["run_id"],
+            "original_figure_commit": commit,
+            "analytical_values_refit": False,
+            "raw_event_exports": False,
+        },
+        [assets, *(TEMPLATES / f"club_web.{ext}" for ext in ("html", "css", "js"))],
+    )
+    for ext, filename in (("html", "index.html"), ("css", "site.css"), ("js", "site.js")):
+        shutil.copy2(TEMPLATES / f"club_web.{ext}", out / filename)
+    manifest = {
+        str(p.relative_to(out)): {
+            "sha256": hashlib.sha256(p.read_bytes()).hexdigest(),
+            "bytes": p.stat().st_size,
+        }
+        for p in sorted(out.rglob("*"))
+        if p.is_file() and ".vercel" not in p.parts
+    }
+    path = run.output / "public_assets.json"
+    path.write_text(json.dumps(manifest, indent=2) + "\n")
+    run.artifacts["public_assets"] = {
+        "path": path.name,
+        "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+    }
+    run.complete(
+        checks={
+            "original_analytical_assets_verified": True,
+            "clubs": 20,
+            "shell_only": True,
+            "raw_event_exports": False,
+        }
+    )
+    LOGGER.info("Refreshed shell; original charts and data retain commit %s", commit)
+
+
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
-    main()
+    if "--shell-only" in sys.argv:
+        refresh_shell()
+    else:
+        main()

@@ -9,3 +9,5 @@
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
 @media(max-width:800px){.club-hero{display:block;position:relative}.hero-copy{position:relative;z-index:1}.kit-art{position:absolute;right:20px;top:35px;opacity:.16;pointer-events:none}h1{font-size:clamp(32px,7vw,48px);overflow-wrap:anywhere}.masthead{gap:12px;flex-wrap:wrap}.hero-meta{font-size:12px}.toolbar{flex-wrap:wrap}}
+
+@media(min-width:801px){.kit-art{align-self:center;background:#EEF0F2;color:#343C45;padding:18px 0 12px}.club-hero{min-height:330px}}
