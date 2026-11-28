@@ -14,7 +14,7 @@ import matplotlib
 from threadpoolctl import threadpool_limits
 
 from spm import config
-from spm.data.provenance import AnalysisRun, code_identity
+from spm.data.provenance import AnalysisRun
 from spm.report.brief import (
     PresentationData,
     display_band,
@@ -107,8 +107,8 @@ def main() -> None:
     """Build all 20 real club views into an allowlisted, dependency-free Vercel upload folder."""
     data = PresentationData()
     stage5 = json.loads((config.DERIVED / "stage5/presentation.json").read_text())
-    if stage5["render_identity"] != code_identity():
-        raise ValueError("Commit changes and rebuild make report before the public view.")
+    if stage5["source_runs"] != {str(k): v["run_id"] for k, v in data.runs.items()}:
+        raise ValueError("Analytical snapshot changed. Rebuild make report first.")
     inputs = [data.derived / f"stage{stage}/{name}.csv" for stage, name in data.TABLES.values()]
     inputs += [
         config.DERIVED / "stage5/presentation.json",
@@ -253,13 +253,22 @@ def main() -> None:
                 ["Strongest allowed confidence", "Medium; Stage 6 validation pending"],
             ]
             pdf = f"briefs/{team}.pdf"
-            shutil.copy2(config.ROOT / f"outputs/stage5/brief_{team}_season.pdf", out / pdf)
+            pdf_source = config.ROOT / f"outputs/stage5/brief_{team}_season.pdf"
+            source_entry = next(
+                b for b in stage5["briefs"] if b["team_id"] == team and b["match_id"] is None
+            )
+            if (
+                hashlib.sha256(pdf_source.read_bytes()).hexdigest()
+                != source_entry["files_sha256"][pdf_source.name]
+            ):
+                raise ValueError("A4 source checksum mismatch")
+            shutil.copy2(pdf_source, out / pdf)
             obj = {
                 "id": team,
                 "name": name,
                 "palette": p,
                 "overview": public_html(body),
-                "metrics_html": metric_tiles_html(brief["metrics"]),
+                "metrics_html": metric_tiles_html(brief),
                 "families": families,
                 "family_counts": counts,
                 "restart_types": list(config.RESTART_TYPES),
@@ -283,6 +292,7 @@ def main() -> None:
                 "matches": matches,
                 "provenance": record,
                 "analytical_commit": stage5["analytical_code_commit"],
+                "brief_render_commit": stage5["render_identity"]["code_commit"],
                 "pdf": pdf,
                 "unknown_pressures": brief["unknown_pressure_windows"],
                 "pressure_count": len(pressure),
