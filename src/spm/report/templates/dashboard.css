@@ -25,7 +25,9 @@ border-right:none}
 
 [data-testid="stSidebar"] *{color:#FAFBFC}
 
-[data-testid="stSidebar"] [data-baseweb="select"] *{color:#172E40}
+[data-testid="stSidebar"] [data-testid="stSelectbox"] input,
+[data-testid="stSidebar"] [data-testid="stSelectbox"] button,
+[data-testid="stSidebar"] [data-testid="stSelectbox"] svg{color:#172E40}
 
 [data-testid="stSidebar"] label{font-size:.875rem!important}
 
