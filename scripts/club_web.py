@@ -77,12 +77,13 @@ def public_html(body: str) -> str:
     """Remove cohort UUID metadata in embedded SVGs; retain match-level source footers."""
 
     def clean(match):
-        payload = base64.b64encode(
-            public_svg(base64.b64decode(match.group(1)).decode()).encode()
-        ).decode()
-        return "data:image/svg+xml;base64," + payload
+        svg = public_svg(base64.b64decode(match.group(1)).decode())
+        filename = "charts/delivery-" + hashlib.sha256(svg.encode()).hexdigest()[:24] + ".svg"
+        (config.ROOT / "outputs/club_web" / filename).write_text(svg)
+        return filename
 
-    return re.sub(r"data:image/svg\+xml;base64,([A-Za-z0-9+/=]+)", clean, body)
+    body = re.sub(r"data:image/svg\+xml;base64,([A-Za-z0-9+/=]+)", clean, body)
+    return body.replace("<img src=", '<img loading="lazy" src=')
 
 
 def table(headers, rows) -> str:
@@ -144,6 +145,12 @@ def main() -> None:
     shutil.copy2(config.RAW / "source_metadata/StatsBomb-logo.png", out / "statsbomb.png")
     (out / "vercel.json").write_text(json.dumps({"version": 2, "cleanUrls": True}) + "\n")
     index = []
+    matplotlib.rcParams["svg.hashsalt"] = config.DATA_COMMIT
+    catalog = [
+        {"id": team, "name": name}
+        for team, name in sorted(data.team_names.items(), key=lambda x: x[1])
+    ]
+    (out / "data/index.json").write_text(json.dumps(catalog, ensure_ascii=False) + "\n")
     with threadpool_limits(limits=1):
         for team, name in sorted(data.team_names.items(), key=lambda x: x[1]):
             brief = data.brief(team)
