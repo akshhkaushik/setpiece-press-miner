@@ -44,6 +44,8 @@ def write_stage3_review(run: AnalysisRun) -> None:
     baseline = pd.read_csv(run.output / "league_comparisons.csv")
     focus = stats.loc[(stats.team_id == FOCUS_TEAM_ID) & stats.method.eq("kmeans")]
     local = choices.loc[choices.team_id.eq(FOCUS_TEAM_ID)]
+    geometry = pd.read_csv(run.output / "geometry_weight_sensitivity.csv")
+    geometry = geometry.loc[geometry.team_id.eq(FOCUS_TEAM_ID)]
     lines = [
         "# Stage 3 — real-event set-piece review",
         "",
@@ -87,7 +89,7 @@ def write_stage3_review(run: AnalysisRun) -> None:
         "",
         "Intervals are 90% observed-match block bootstrap, conditional on the fitted assignments. "
         "They do not include uncertainty in the clustering choice. "
-        "Low agreement, sparse match support or a degenerate "
+        "Low agreement, geometry-weight instability, sparse match support or a degenerate "
         "observed bootstrap keep confidence Low. No family receives "
         "High confidence before the later stability audit.",
         "",
@@ -138,6 +140,27 @@ def write_stage3_review(run: AnalysisRun) -> None:
         "mean | Difference [90% interval] | Exploratory flag |",
         "|---|---|---:|---|---|",
     ]
+    # Keep actual sensitivity results visible before interpreting baseline outcomes.
+    location = lines.index("## League comparison and implications")
+    sensitivity_lines = [
+        "## Geometry sensitivity",
+        "",
+        "Local family confidence is Low if the minimum adjusted Rand agreement with "
+        "the default over weights 1/2/4 is below 0.60 or not comparable. This guards "
+        "known definition instability; it is not the later split-half stability audit.",
+        "",
+        "| Type | Minimum geometry-weight ARI vs default | Interpretation |",
+        "|---|---:|---|",
+    ]
+    for kind, part in geometry.groupby("setpiece_type", sort=True):
+        minimum = part.ari_vs_default_kmeans.min()
+        label = (
+            "Low: partition changes with declared weights or is not comparable"
+            if not math.isfinite(minimum) or minimum < run.parameters["METHOD_AGREEMENT_THRESHOLD"]
+            else "Conditional family hypothesis; later stability audit pending"
+        )
+        sensitivity_lines.append(f"| {kind} | {_number(minimum)} | {label} |")
+    lines[location:location] = sensitivity_lines + [""]
     xg = baseline.loc[baseline.team_id.eq(FOCUS_TEAM_ID) & baseline.metric.eq("xg_per_restart")]
     for _, row in xg.iterrows():
         lines.append(

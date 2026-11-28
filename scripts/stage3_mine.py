@@ -208,12 +208,17 @@ def routine_statistics(
 ) -> pd.DataFrame:
     """Summarise each retained hypothesis without treating uncertain outcomes as failures."""
     rows = []
+    geometry = pd.read_csv(run.output / "geometry_weight_sensitivity.csv")
     for (team, kind), part in data.groupby(["team_id", "setpiece_type"], sort=True):
         team = int(team)
         boot = MatchBootstrap(run.team_matches[team])
         selection = selections.loc[
             (selections.team_id == team) & selections.setpiece_type.eq(kind)
         ].iloc[0]
+        geometry_min = geometry.loc[
+            geometry.team_id.eq(team) & geometry.setpiece_type.eq(kind),
+            "ari_vs_default_kmeans",
+        ].min()
         for method, column in (("kmeans", "kmeans_cluster"), ("hdbscan", "hdbscan_cluster")):
             for cluster, selected in part.groupby(column, sort=True):
                 cluster = int(cluster)
@@ -235,6 +240,11 @@ def routine_statistics(
                     else "DELIVERY_FAMILY_HYPOTHESIS_NOT_COMPLETE_ROUTINE",
                     "event_ids": json.dumps(selected.restart_event_id.tolist()),
                     "adjusted_rand_all": selection.adjusted_rand_all,
+                    "geometry_min_ari": geometry_min,
+                    "geometry_stability_reason": "PARTITION_AGREES_ACROSS_DECLARED_WEIGHTS"
+                    if math.isfinite(geometry_min)
+                    and geometry_min >= config.METHOD_AGREEMENT_THRESHOLD
+                    else "GEOMETRY_WEIGHT_PARTITION_UNSTABLE_OR_NOT_COMPARABLE",
                     "selected_k": selection.k,
                     "selection_reason": selection.selection_reason,
                     "provenance_id": run.scope("routine_statistics", team_id=team),
@@ -274,6 +284,8 @@ def routine_statistics(
                         or selection.k == 1
                         or not math.isfinite(selection.adjusted_rand_all)
                         or selection.adjusted_rand_all < config.METHOD_AGREEMENT_THRESHOLD
+                        or not math.isfinite(geometry_min)
+                        or geometry_min < config.METHOD_AGREEMENT_THRESHOLD
                     ):
                         values["confidence"] = "Low"
                     rows.append(
@@ -281,8 +293,8 @@ def routine_statistics(
                             **base,
                             "metric": metric,
                             **values,
-                            "confidence_reason": "SAMPLE_AND_METHOD_AGREEMENT_GUARD_NO_STAG"
-                            "E6_STABILITY_YET",
+                            "confidence_reason": "SAMPLE_METHOD_AND_GEOMETRY_GUARDS_"
+                            "NO_STAGE6_STABILITY",
                         }
                     )
     return pd.DataFrame(rows)

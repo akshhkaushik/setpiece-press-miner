@@ -538,3 +538,10 @@ sample is larger. This is a descriptive support guard, not a claim of a proved
 trigger. Sparse sensitivity-table fields belonging to other named families are
 explicitly structural NOT_APPLICABLE; descriptive route-support counts have no
 pattern interval and say so in ci_reason.
+
+Stage 3 local-family confidence also uses the observed geometry sensitivity:
+minimum KMeans adjusted Rand agreement with default over declared weights
+1/2/4 must meet the same named 0.60 partition-agreement guard. Otherwise the
+family is Low, even if the two default methods happen to agree. Actual minimum
+ARI and the stability reason are exported in every routine summary, and the
+review reports them. This does not replace Stage 6 split-half/video validation.

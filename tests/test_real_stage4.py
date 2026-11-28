@@ -265,3 +265,10 @@ def test_full_real_analysis_pipeline_when_requested():
         metadata = json.loads((config.DERIVED / f"stage{stage}/run.json").read_text())
         assert metadata["status"] == "COMPLETE" and metadata["synthetic_analytical_rows"] == 0
         assert len(metadata["match_ids"]) == 380 and not metadata["code_dirty"]
+        if stage == 3:
+            stats = pd.read_csv(config.DERIVED / "stage3/routine_statistics.csv")
+            unstable = (
+                stats.geometry_min_ari.lt(config.METHOD_AGREEMENT_THRESHOLD)
+                | stats.geometry_min_ari.isna()
+            )
+            assert stats.loc[unstable, "confidence"].eq("Low").all()

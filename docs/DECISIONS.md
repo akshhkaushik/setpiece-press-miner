@@ -113,3 +113,11 @@ and footer overlaps seen in rendered Stage 4 images. Tighten burst-category
 confidence to require twenty actual category occurrences in ten matches, rather
 than allowing a six-event category to inherit support from all bursts. Preserve
 rates/intervals and show category support. Repeat the affected real pipeline.
+
+2026-11-28 — Default-method agreement alone missed known geometry sensitivity:
+Barcelona free-kick and throw-in partitions have minimum declared-weight ARI
+0.441 and 0.271. Apply the existing named partition-agreement guard to that
+sensitivity too, forcing unstable local families Low. Corner minimum ARI 0.867
+supports a conditional delivery-family hypothesis; no complete routine or High
+confidence is claimed. Retain all candidate results and show actual sensitivity
+numbers in the review. This guard changes confidence, not source data or outcomes.

@@ -376,7 +376,7 @@ category count used by its extra repeat-support guard.
 
 `stage3/origin_tolerance_sensitivity.csv`: `setpiece_type`, `tolerance_units`, `typed_source_restarts`, `plausible_origin_rows`, `flagged_origin_rows`, `provenance_id`.
 
-`stage3/routine_statistics.csv`: `team_id`, `team`, `setpiece_type`, `method`, `cluster`, `n_deliveries`, `n_type_total`, `n_cluster_matches`, `hypothesis_status`, `event_ids`, `adjusted_rand_all`, `selected_k`, `selection_reason`, `provenance_id`, `metric`, `estimate`, `ci_low`, `ci_high`, `ci_reason`, `n`, `n_matches`, `numerator`, `denominator`, `valid_bootstrap`, `confidence`, `confidence_reason`.
+`stage3/routine_statistics.csv`: `team_id`, `team`, `setpiece_type`, `method`, `cluster`, `n_deliveries`, `n_type_total`, `n_cluster_matches`, `hypothesis_status`, `event_ids`, `adjusted_rand_all`, `selected_k`, `selection_reason`, `provenance_id`, `metric`, `estimate`, `ci_low`, `ci_high`, `ci_reason`, `n`, `n_matches`, `numerator`, `denominator`, `valid_bootstrap`, `confidence`, `confidence_reason`, `geometry_min_ari`, `geometry_stability_reason`.
 
 `stage3/short_length_sensitivity.csv`: `team_id`, `setpiece_type`, `threshold_units`, `observed_lengths`, `short_count`, `unknown_length_count`, `provenance_id`.
 
@@ -400,9 +400,9 @@ category count used by its extra repeat-support guard.
 
 `stage4/first_recorded_pressers.csv`: `team_id`, `first_recorded_player`, `player_reason`, `estimate`, `ci_low`, `ci_high`, `ci_reason`, `n`, `n_matches`, `numerator`, `denominator`, `valid_bootstrap`, `confidence`, `first_pressure_event_ids`, `provenance_id`.
 
-`stage4/league_metrics.csv`: `team_id`, `team`, `metric`, `unit`, `estimate`, `ci_low`, `ci_high`, `ci_reason`, `n`, `n_matches`, `baseline`, `baseline_low`, `baseline_high`, `baseline_n`, `baseline_matches`, `difference`, `difference_low`, `difference_high`, `difference_reason`, `bootstrap_p`, `confidence`, `nominal_interval_excludes_zero`, `unknown_n`, `nonzero_matches`, `comparison_family`, `interpretation`, `provenance_id`, `bootstrap_q`, `unusual_exploratory`, `multiple_comparison_reason`, `nonzero_n`.
+`stage4/league_metrics.csv`: `team_id`, `team`, `metric`, `unit`, `estimate`, `ci_low`, `ci_high`, `ci_reason`, `n`, `n_matches`, `baseline`, `baseline_low`, `baseline_high`, `baseline_n`, `baseline_matches`, `difference`, `difference_low`, `difference_high`, `difference_reason`, `bootstrap_p`, `confidence`, `nominal_interval_excludes_zero`, `unknown_n`, `nonzero_matches`, `nonzero_n`, `comparison_family`, `interpretation`, `provenance_id`, `bootstrap_q`, `unusual_exploratory`, `multiple_comparison_reason`.
 
-`stage4/metric_match_contributions.csv`: `match_id`, `team_id`, `numerator`, `denominator`, `unknown_n`, `support_n`, `aggregation_reason`, `metric`, `unit`, `provenance_id`, `opponent_live_seconds`, `unknown_live_seconds`, `nonzero_n`, `exposure_fields_reason`.
+`stage4/metric_match_contributions.csv`: `match_id`, `team_id`, `numerator`, `denominator`, `unknown_n`, `support_n`, `nonzero_n`, `aggregation_reason`, `metric`, `unit`, `provenance_id`, `opponent_live_seconds`, `unknown_live_seconds`, `exposure_fields_reason`.
 
 `stage4/metric_sensitivity.csv`: `team_id`, `family`, `parameter`, `estimate`, `ci_low`, `ci_high`, `ci_reason`, `n`, `n_matches`, `numerator`, `denominator`, `valid_bootstrap`, `confidence`, `provenance_id`, `supported_route_count`, `row_schema_reason`.
 
@@ -538,7 +538,9 @@ category count used by its extra repeat-support guard.
 | `flagged_origin_rows` | Actual typed anchors outside this tolerance; retained with exclusion reasons. |
 | `gap_seconds` | Declared maximum consecutive pressure-clock gap, seconds; default 2. |
 | `gap_threshold_seconds` | Maximum unobserved live gap allowed by the event-clock exposure estimate; default 30, sensitivity 15/30/60. |
+| `geometry_min_ari` | Lowest KMeans adjusted Rand agreement with the default across declared geometry weights 1/2/4 on the same actual team/type rows; instability below 0.60 forces local-family confidence Low. |
 | `geometry_scaling` | Fixed x/120, y/80 and length/pitch-diagonal scaling rule, without group variance amplification. |
+| `geometry_stability_reason` | Whether the same actual local partition agrees across declared geometry weights at the 0.60 agreement guard, or is unstable/not comparable; unstable local family summaries are Low. |
 | `geometry_weight` | Multiplier for fixed pitch-scaled numerical geometry relative to categorical one-hot features; default 2, sensitivity 1/2/4. |
 | `goal_flag` | Observed goal benefiting the taker team, including opponent own goal; incomplete negative outcomes remain NaN. |
 | `goal_flag_reason` | Explicit observation, missingness, frame, eligibility or censoring reason for the corresponding field; see METHODS. |
