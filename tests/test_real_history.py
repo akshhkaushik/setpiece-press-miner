@@ -2,6 +2,7 @@
 
 import json
 import sqlite3
+from contextlib import closing
 
 import pytest
 
@@ -139,7 +140,7 @@ def test_result_sources_do_not_inherit_statsbomb_provider_identity(tmp_path, arc
         data_commit=s["commit"],
         identity=code_identity(),
     )
-    with sqlite3.connect(db) as con:
+    with closing(sqlite3.connect(db)) as con:
         row = con.execute(
             "SELECT source,data_commit,source_url,match_ids FROM provenance WHERE provenance_id=?",
             (pid,),
