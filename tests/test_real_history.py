@@ -34,7 +34,7 @@ def test_all_ten_seasons_have_complete_reported_scores_and_conserved_totals(arch
     assert len(manifest["files"]) == 25
     assert len(datasets) == 20
     assert sum(len(d["matches"]) for d in datasets) == 5108
-    assert len(clubs) == 117
+    assert len(clubs) == 118  # 117 from the pinned results plus Real Oviedo (2025/26)
     for d in datasets:
         matches, totals = season_census(d, clubs)
         assert (
