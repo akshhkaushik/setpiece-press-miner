@@ -124,6 +124,6 @@ The bidirectional ARI check tests transferred KMeans geometry partitions, not
 prospective outcomes. HDBSCAN has no held-out prediction claim and remains Low.
 A non-significant pressing shift is not an equivalence result. Bootstrap bands
 condition on recorded matches and do not cover timing or annotation bias.
-Clean-clone comparison covers exact scientific CSV cells after excluding only
-run-specific provenance keys; rendered audit footers, UUIDs and timestamps are
+Clean-clone comparison covers exact scientific CSV cells after normalising only
+run-specific provenance foreign keys to their verified source scopes; rendered audit footers, UUIDs and timestamps are
 explicitly not claimed byte-identical. The tested platform is unchanged.

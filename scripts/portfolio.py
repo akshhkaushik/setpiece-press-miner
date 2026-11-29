@@ -199,7 +199,8 @@ def main() -> None:
                     f"downgraded in briefs and dashboards. make all rebuilds extraction, "
                     f"models, validation, reports and the static site. make reproduce runs "
                     f"it in two clean local clones and compares exact scientific CSV cells, "
-                    f"excluding only run-specific provenance foreign keys. Audit UUIDs, "
+                    f"normalising only run-specific provenance foreign keys to verified "
+                    f"source scopes. Audit UUIDs, "
                     f"timestamps and rendered audit footers legitimately differ."
                 ),
             ),

@@ -31,6 +31,8 @@ def real_features():
 
 
 def test_actual_chronology_is_disjoint_complete_and_19_matches_each():
+    if not (config.RAW / "matches/11/27.json").exists():
+        pytest.skip("Real catalog absent; no generated source fixtures")
     matches = json.loads((config.RAW / "matches/11/27.json").read_text())
     splits = module("stage6_validate").chronological_splits(matches)
     dates = {m["match_id"]: m["match_date"] for m in matches}
@@ -78,6 +80,8 @@ def test_held_out_assignments_are_compared_on_actual_rows_and_keep_unknowns(real
 
 
 def test_half_bootstrap_preserves_exact_source_ratio_and_counts():
+    if not (config.DERIVED / "stage4/metric_match_contributions.csv").exists():
+        pytest.skip("Real contribution table absent; run make all")
     api = module("stage6_validate")
     frame = pd.read_csv(config.DERIVED / "stage4/metric_match_contributions.csv")
     frame = frame.loc[frame.team_id.eq(217) & frame.metric.eq("press_height")]
@@ -151,3 +155,23 @@ def test_portable_lock_contains_no_absolute_machine_paths():
     text = (config.ROOT / "requirements.lock").read_text()
     assert "file://" not in text and "/Users/" not in text
     assert all("==" in line for line in text.splitlines() if line and not line.startswith("#"))
+
+
+def test_reproduction_reads_full_real_cohorts_and_compares_audit_scope(tmp_path):
+    import shutil
+
+    source = config.DERIVED / "stage6/manual_video_audit.csv"
+    if not source.exists():
+        pytest.skip("Real audit cohort absent; run make validate")
+    frame = pd.read_csv(source)
+    assert frame.event_ids.str.len().max() > 131072
+    destination = tmp_path / "data/derived/stage6"
+    destination.mkdir(parents=True)
+    shutil.copy2(source, destination / source.name)
+    (tmp_path / "data/derived/provenance.sqlite").symlink_to(config.DERIVED / "provenance.sqlite")
+    hashes = module("reproduce").analytical_hashes(tmp_path)
+    actual = hashes["stage6/manual_video_audit.csv"]
+    assert actual["rows"] == 10
+    assert "provenance_id" in actual["columns"]
+    assert "event_ids" in actual["columns"]
+    assert len(actual["sha256"]) == 64

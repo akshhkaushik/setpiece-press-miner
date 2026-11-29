@@ -58,7 +58,8 @@ manifest. The source digest hashes sorted source/script/config/lock paths and
 bytes. Reports record the code commit that actually generated them, even when
 documentation is committed later. Random provenance UUIDs and audit timestamps
 are intentionally run-specific. Stage 6 compares exact scientific CSV cells after
-excluding only provenance foreign keys; it does not discard numerical differences.
+normalising only random audit foreign keys to verified source scopes; it does not
+discard numerical differences.
 
 ## Deferred choices
 
@@ -705,7 +706,8 @@ Coverage writes its current report under ignored derived data rather than
 mutating committed docs. `make reproduce` performs two complete rebuilds in
 independent clean local clones using the pinned cached bytes and exact locked
 existing environment. Compare all CSV column names, ordered string cells and
-missing-value reasons exactly, excluding only `provenance_id`. Random audit IDs,
+missing-value reasons exactly, normalising only `provenance_id` and `source_provenance_id` to their verified
+source/match/code/software scopes. No columns or numerical differences are dropped. Random audit IDs,
 timestamps, database layout and printed audit footers remain run-specific; their
 binary hashes are recorded separately, not falsely declared identical. See
 `REPRODUCIBILITY.md` for the executable protocol and resulting manifest.

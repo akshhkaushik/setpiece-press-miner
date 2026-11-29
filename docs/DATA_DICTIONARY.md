@@ -905,7 +905,8 @@ raw event UUID audit cohorts remain local.
 
 Reproduction: `data/derived/reproducibility/verification.json` includes both
 exact scientific result hash maps (`sha256`, `rows`, `columns` per table), the
-explicit excluded column `provenance_id`, source manifests, commit/platform,
+explicit scope-normalised audit keys `provenance_id` and `source_provenance_id`
+(no excluded CSV columns), source manifests, pipeline/driver commits and platform,
 log paths and any differences. `outputs/portfolio/` contains the local two-page
 PDF draft, two rendered PNG pages, attached/separate full-scope `evidence.json`,
 manual audit CSV and handover; its hashes are in `data/derived/portfolio/manifest.json`.

@@ -36,7 +36,7 @@ web:
 portfolio:
 	$(PYTHON) scripts/portfolio.py
 reproduce:
-	$(PYTHON) scripts/reproduce.py
+	$(PYTHON) scripts/reproduce.py $(REPRO_ARGS)
 dash:
 	$(PYTHON) -m streamlit run src/spm/dash/app.py --server.address 127.0.0.1 --browser.gatherUsageStats false
 all:
