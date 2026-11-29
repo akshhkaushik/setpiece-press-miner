@@ -2421,6 +2421,25 @@
         "FK Shakhtar Donetsk",
         "Shakhtar Donetsk"
       ]
+    },
+    "esp:realoviedo": {
+      "key": "esp:realoviedo",
+      "name": "Real Oviedo",
+      "country": "ESP",
+      "raw": "Real Oviedo",
+      "id": "of-esp-realoviedo",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Real Oviedo"
+      ]
     }
   }
 }
