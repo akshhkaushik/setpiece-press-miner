@@ -162,3 +162,13 @@ class MatchContext:
 
 
 BURST_SPAN_SENSITIVITY = (3.0, 5.0, 8.0)
+
+# Results-only history: completed seasons ending 2016–2025, not fabricated event coverage.
+RESULTS_START_YEARS = tuple(range(2015, 2025))
+RESULTS_LAST_FIVE_START_YEAR = 2020
+RESULTS_EXPECTED_FIXTURES = {
+    "laliga": {year: 380 for year in RESULTS_START_YEARS},
+    "ucl": {
+        year: 119 if year == 2019 else 189 if year == 2024 else 125 for year in RESULTS_START_YEARS
+    },
+}

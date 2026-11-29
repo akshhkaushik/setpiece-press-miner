@@ -210,3 +210,36 @@ Candidates below have recorded pressure events. Selection needs user approval. A
 | Manchester United | 2 / 27 | 38 | 228 | 5656 | eed87bd2-ed2c-44b7-8fad-7eb9b7318e9e |
 
 Companion tables: `data/derived/{coverage,team_coverage,match_coverage,field_coverage}.csv`. Match membership and all source/code versions are in the SQLite `provenance` table. Raw SHA-256 / Git blob hashes are in `data/raw/manifest.json`. Counts sharing a match across catalogs must not be summed without deduplication; summary totals above deduplicate match IDs.
+
+## Ten-season result archive (historical dashboard)
+
+The dashboard now reads **real OpenFootball CC0 results** for La Liga and the Champions
+League main tournament, 2015/16 through 2024/25. Qualifiers are excluded. La Liga has
+3,800 fixtures; Champions League has 1,308, including the shortened 2019/20 knockouts
+and the expanded 2024/25 format. These records provide scores, not tactical events,
+player minutes, goal scorers, xG, squad lists or tracking.
+
+Pinned sources:
+
+- `openfootball/football.json`, commit `e6744429ee395bc86f247348c6184bb08d4eb361`:
+  La Liga 2015/16–2023/24, UCL 2015/16–2019/20; its two 2024/25 JSON exports are
+  retained for audit only.
+- `openfootball/champions-league`, commit `abfaeddc2ee3d14f99ecc163c9ddb46cb4d67cef`:
+  upstream `cl.txt` for 2020/21–2024/25.
+- `openfootball/espana`, commit `80035a93dd4920985af52aa097a54a6fb888563b`:
+  upstream `2024-25/1-liga.txt`.
+
+The ignored `data/raw/results/manifest.json` records all 25 original files, exact
+pinned URLs, bytes, Git blob hashes, SHA256 and per-file UTC retrieval times. Every
+build verifies every cached byte before parsing. All three source licences are
+cached. Both entire 2024/25 upstream text datasets are selected because the JSON
+exports contained eleven missing final scores and two tied penalty totals. The
+13 affected records have a source-to-source reconciliation log. No hand-filled
+scores are introduced. All 380 2015/16 La Liga fixture dates, pairings and scores
+were independently matched to the pinned StatsBomb catalog, with zero differences.
+
+New clubs have explicitly derived UI identifiers (`of-...`), never fabricated
+StatsBomb IDs. Declared aliases retain original names. Palettes use the cached
+published digital reference collection; unmatched palettes are explicitly neutral.
+The existing twenty clubs retain their cited 2015/16 reference motifs. This does
+not claim season-specific or manufacturer-certified textile HEX values.

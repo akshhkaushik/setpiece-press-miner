@@ -1,0 +1,2426 @@
+{
+  "reference_collection_sha256": "92e4f3248d7d8defb54b026127e607f9b57746bf425d9e8a4a71fea64b319a57",
+  "palette_note": "Club digital references; not season-by-season jersey replicas. Neutral fallbacks are explicit.",
+  "clubs": {
+    "aut:salzburg": {
+      "key": "aut:salzburg",
+      "name": "FC Red Bull Salzburg",
+      "country": "AUT",
+      "raw": "FC Red Bull Salzburg (AUT)",
+      "id": "of-aut-salzburg",
+      "palette": {
+        "colors": [
+          "#E41349",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Red Bull Salzburg",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "FC Red Bull Salzburg",
+        "RB Salzburg"
+      ]
+    },
+    "aut:sksturmgraz": {
+      "key": "aut:sksturmgraz",
+      "name": "SK Sturm Graz",
+      "country": "AUT",
+      "raw": "SK Sturm Graz (AUT)",
+      "id": "of-aut-sksturmgraz",
+      "palette": {
+        "colors": [
+          "#000000",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "SK Sturm Graz",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "SK Sturm Graz"
+      ]
+    },
+    "aze:qarabagfk": {
+      "key": "aze:qarabagfk",
+      "name": "Qarabağ FK",
+      "country": "AZE",
+      "raw": "Qarabağ FK (AZE)",
+      "id": "of-aze-qarabagfk",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Qarabağ FK"
+      ]
+    },
+    "bel:clubbruggekv": {
+      "key": "bel:clubbruggekv",
+      "name": "Club Brugge KV",
+      "country": "BEL",
+      "raw": "Club Brugge KV (BEL)",
+      "id": "of-bel-clubbruggekv",
+      "palette": {
+        "colors": [
+          "#0000FF",
+          "#000000"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Club Brugge KV",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Club Brugge KV"
+      ]
+    },
+    "bel:kaagent": {
+      "key": "bel:kaagent",
+      "name": "KAA Gent",
+      "country": "BEL",
+      "raw": "KAA Gent (BEL)",
+      "id": "of-bel-kaagent",
+      "palette": {
+        "colors": [
+          "#FFFFFF",
+          "#0033CC"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "KAA Gent",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "KAA Gent"
+      ]
+    },
+    "bel:krcgenk": {
+      "key": "bel:krcgenk",
+      "name": "KRC Genk",
+      "country": "BEL",
+      "raw": "KRC Genk (BEL)",
+      "id": "of-bel-krcgenk",
+      "palette": {
+        "colors": [
+          "#FFFFFF",
+          "#0000FF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "KRC Genk",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "KRC Genk"
+      ]
+    },
+    "bel:royalantwerp": {
+      "key": "bel:royalantwerp",
+      "name": "Royal Antwerp FC",
+      "country": "BEL",
+      "raw": "Royal Antwerp FC (BEL)",
+      "id": "of-bel-royalantwerp",
+      "palette": {
+        "colors": [
+          "#FFFFFF",
+          "#FF0000"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Royal Antwerp FC",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Royal Antwerp FC"
+      ]
+    },
+    "bel:rscanderlecht": {
+      "key": "bel:rscanderlecht",
+      "name": "RSC Anderlecht",
+      "country": "BEL",
+      "raw": "RSC Anderlecht (BEL)",
+      "id": "of-bel-rscanderlecht",
+      "palette": {
+        "colors": [
+          "#FFFFFF",
+          "#660099"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "RSC Anderlecht",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "RSC Anderlecht"
+      ]
+    },
+    "blr:bateborisov": {
+      "key": "blr:bateborisov",
+      "name": "BATE Borisov",
+      "country": "BLR",
+      "raw": "BATE Borisov (BLR)",
+      "id": "of-blr-bateborisov",
+      "palette": {
+        "colors": [
+          "#233D92",
+          "#FCDA06"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "BATE Borisov",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "BATE Borisov"
+      ]
+    },
+    "bul:pfcludogoretsrazgrad": {
+      "key": "bul:pfcludogoretsrazgrad",
+      "name": "PFC Ludogorets Razgrad",
+      "country": "BUL",
+      "raw": "PFC Ludogorets Razgrad (BUL)",
+      "id": "of-bul-pfcludogoretsrazgrad",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "PFC Ludogorets Razgrad"
+      ]
+    },
+    "cro:dinamozagreb": {
+      "key": "cro:dinamozagreb",
+      "name": "GNK Dinamo Zagreb",
+      "country": "CRO",
+      "raw": "GNK Dinamo Zagreb (CRO)",
+      "id": "of-cro-dinamozagreb",
+      "palette": {
+        "colors": [
+          "#1C388C",
+          "#E32118"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "GNK Dinamo Zagreb",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Dinamo Zagreb",
+        "GNK Dinamo Zagreb"
+      ]
+    },
+    "cyp:apoel": {
+      "key": "cyp:apoel",
+      "name": "APOEL Nikosia",
+      "country": "CYP",
+      "raw": "APOEL Nikosia (CYP)",
+      "id": "of-cyp-apoel",
+      "palette": {
+        "colors": [
+          "#2E3A90",
+          "#F5BC21"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "APOEL Nicosia",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "APOEL Nikosia"
+      ]
+    },
+    "cze:acspartapraha": {
+      "key": "cze:acspartapraha",
+      "name": "AC Sparta Praha",
+      "country": "CZE",
+      "raw": "AC Sparta Praha (CZE)",
+      "id": "of-cze-acspartapraha",
+      "palette": {
+        "colors": [
+          "#0C18C9",
+          "#DEA335",
+          "#B31616"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "AC Sparta Praha",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "AC Sparta Praha"
+      ]
+    },
+    "cze:slaviapraha": {
+      "key": "cze:slaviapraha",
+      "name": "Slavia Praha",
+      "country": "CZE",
+      "raw": "Slavia Praha (CZE)",
+      "id": "of-cze-slaviapraha",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Slavia Praha"
+      ]
+    },
+    "cze:viktoriaplzen": {
+      "key": "cze:viktoriaplzen",
+      "name": "Viktoria Plzeň",
+      "country": "CZE",
+      "raw": "Viktoria Plzeň (CZE)",
+      "id": "of-cze-viktoriaplzen",
+      "palette": {
+        "colors": [
+          "#FF0000",
+          "#0000FF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "FC Viktoria Plzen",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Viktoria Plzeň"
+      ]
+    },
+    "den:kbenhavn": {
+      "key": "den:kbenhavn",
+      "name": "FC København",
+      "country": "DEN",
+      "raw": "FC København (DEN)",
+      "id": "of-den-kbenhavn",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "FC København"
+      ]
+    },
+    "den:midtjylland": {
+      "key": "den:midtjylland",
+      "name": "FC Midtjylland",
+      "country": "DEN",
+      "raw": "FC Midtjylland (DEN)",
+      "id": "of-den-midtjylland",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "FC Midtjylland"
+      ]
+    },
+    "eng:arsenal": {
+      "key": "eng:arsenal",
+      "name": "Arsenal FC",
+      "country": "ENG",
+      "raw": "Arsenal FC (ENG)",
+      "id": "of-eng-arsenal",
+      "palette": {
+        "colors": [
+          "#EF0107",
+          "#FFFFFF",
+          "#9C824A"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Arsenal FC",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Arsenal FC"
+      ]
+    },
+    "eng:astonvilla": {
+      "key": "eng:astonvilla",
+      "name": "Aston Villa FC",
+      "country": "ENG",
+      "raw": "Aston Villa FC (ENG)",
+      "id": "of-eng-astonvilla",
+      "palette": {
+        "colors": [
+          "#670E36",
+          "#95BFE5"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Aston Villa",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Aston Villa FC"
+      ]
+    },
+    "eng:chelsea": {
+      "key": "eng:chelsea",
+      "name": "Chelsea FC",
+      "country": "ENG",
+      "raw": "Chelsea FC (ENG)",
+      "id": "of-eng-chelsea",
+      "palette": {
+        "colors": [
+          "#004793",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Chelsea FC",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Chelsea FC"
+      ]
+    },
+    "eng:leicestercity": {
+      "key": "eng:leicestercity",
+      "name": "Leicester City",
+      "country": "ENG",
+      "raw": "Leicester City (ENG)",
+      "id": "of-eng-leicestercity",
+      "palette": {
+        "colors": [
+          "#0053A0",
+          "#FDBE11"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Leicester City",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Leicester City"
+      ]
+    },
+    "eng:liverpool": {
+      "key": "eng:liverpool",
+      "name": "Liverpool FC",
+      "country": "ENG",
+      "raw": "Liverpool FC (ENG)",
+      "id": "of-eng-liverpool",
+      "palette": {
+        "colors": [
+          "#D10022",
+          "#FFFFFF",
+          "#00A499"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Liverpool FC",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Liverpool FC"
+      ]
+    },
+    "eng:manchestercity": {
+      "key": "eng:manchestercity",
+      "name": "Manchester City FC",
+      "country": "ENG",
+      "raw": "Manchester City FC (ENG)",
+      "id": "of-eng-manchestercity",
+      "palette": {
+        "colors": [
+          "#84BBFF",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Manchester City",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Manchester City",
+        "Manchester City FC"
+      ]
+    },
+    "eng:manchesterunited": {
+      "key": "eng:manchesterunited",
+      "name": "Manchester United FC",
+      "country": "ENG",
+      "raw": "Manchester United FC (ENG)",
+      "id": "of-eng-manchesterunited",
+      "palette": {
+        "colors": [
+          "#D9020D",
+          "#FFFFFF",
+          "#000000"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Manchester United",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Manchester United",
+        "Manchester United FC"
+      ]
+    },
+    "eng:newcastleunited": {
+      "key": "eng:newcastleunited",
+      "name": "Newcastle United FC",
+      "country": "ENG",
+      "raw": "Newcastle United FC (ENG)",
+      "id": "of-eng-newcastleunited",
+      "palette": {
+        "colors": [
+          "#000000",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Newcastle United",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Newcastle United FC"
+      ]
+    },
+    "eng:tottenhamhotspur": {
+      "key": "eng:tottenhamhotspur",
+      "name": "Tottenham Hotspur",
+      "country": "ENG",
+      "raw": "Tottenham Hotspur (ENG)",
+      "id": "of-eng-tottenhamhotspur",
+      "palette": {
+        "colors": [
+          "#FFFFFF",
+          "#001C58"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Tottenham Hotspur",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Tottenham Hotspur"
+      ]
+    },
+    "esp:alaves": {
+      "key": "esp:alaves",
+      "name": "Deportivo Alavés",
+      "country": "ESP",
+      "raw": "Deportivo Alavés",
+      "id": "of-esp-alaves",
+      "palette": {
+        "colors": [
+          "#048FD9",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Deportivo Alavés",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "CD Alavés",
+        "Deportivo Alavés"
+      ]
+    },
+    "esp:almeria": {
+      "key": "esp:almeria",
+      "name": "UD Almería",
+      "country": "ESP",
+      "raw": "UD Almería",
+      "id": "of-esp-almeria",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "UD Almería"
+      ]
+    },
+    "esp:athleticbilbao": {
+      "key": "esp:athleticbilbao",
+      "name": "Athletic Club",
+      "country": "ESP",
+      "raw": "Athletic Club",
+      "id": 215,
+      "palette": {
+        "team": "Athletic Bilbao",
+        "colors": [
+          "#FF0000",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "reference_entry": "Athletic Bilbao",
+        "pattern": "stripes",
+        "season": "2015/16",
+        "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+        "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+      },
+      "aliases": [
+        "Athletic Club"
+      ]
+    },
+    "esp:atleticomadrid": {
+      "key": "esp:atleticomadrid",
+      "name": "Atlético Madrid",
+      "country": "ESP",
+      "raw": "Club Atlético de Madrid (ESP)",
+      "id": 212,
+      "palette": {
+        "team": "Atlético Madrid",
+        "colors": [
+          "#CF321F",
+          "#FFFFFF",
+          "#212B61"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "reference_entry": "Atlético Madrid",
+        "pattern": "stripes",
+        "season": "2015/16",
+        "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+        "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+      },
+      "aliases": [
+        "Atlético Madrid",
+        "Club Atlético de Madrid"
+      ]
+    },
+    "esp:barcelona": {
+      "key": "esp:barcelona",
+      "name": "Barcelona",
+      "country": "ESP",
+      "raw": "FC Barcelona (ESP)",
+      "id": 217,
+      "palette": {
+        "team": "FC Barcelona",
+        "colors": [
+          "#004D98",
+          "#A50044",
+          "#EDBB00"
+        ],
+        "source": "https://teamcolorcodes.com/barcelona-fc-colors/",
+        "reference_entry": "FC Barcelona",
+        "pattern": "hoops",
+        "season": "2015/16",
+        "basis": "Published blue/garnet digital HEX references; horizontal layout follows the 2015/16 home kit.",
+        "kit_source": "https://www.youtube.com/watch?v=exeeV0CbmCI"
+      },
+      "aliases": [
+        "FC Barcelona"
+      ]
+    },
+    "esp:cadiz": {
+      "key": "esp:cadiz",
+      "name": "Cádiz CF",
+      "country": "ESP",
+      "raw": "Cádiz CF",
+      "id": "of-esp-cadiz",
+      "palette": {
+        "colors": [
+          "#FFFF00",
+          "#0000FF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Cádiz CF",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Cádiz CF"
+      ]
+    },
+    "esp:celtavigo": {
+      "key": "esp:celtavigo",
+      "name": "Celta Vigo",
+      "country": "ESP",
+      "raw": "RC Celta de Vigo",
+      "id": 209,
+      "palette": {
+        "team": "Celta de Vigo",
+        "colors": [
+          "#99CCFF",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "reference_entry": "Celta de Vigo",
+        "pattern": "plain",
+        "season": "2015/16",
+        "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+        "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+      },
+      "aliases": [
+        "RC Celta",
+        "RC Celta de Vigo"
+      ]
+    },
+    "esp:deportivo": {
+      "key": "esp:deportivo",
+      "name": "RC Deportivo La Coruña",
+      "country": "ESP",
+      "raw": "Deportivo La Coruña",
+      "id": 219,
+      "palette": {
+        "team": "Deportivo de La Coruña",
+        "colors": [
+          "#0000FF",
+          "#FFFFFF"
+        ],
+        "source": "https://www.footyheadlines.com/2015/06/deportivo-la-coruna-15-16-kits.html",
+        "reference_entry": "Deportivo de La Coruña",
+        "pattern": "stripes",
+        "season": "2015/16",
+        "basis": "Blue/white kit family verified; #0000FF is an explicit standard-blue design approximation. Exact manufacturer HEX unavailable.",
+        "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+      },
+      "aliases": [
+        "Deportivo La Coruña"
+      ]
+    },
+    "esp:eibar": {
+      "key": "esp:eibar",
+      "name": "Eibar",
+      "country": "ESP",
+      "raw": "SD Eibar",
+      "id": 322,
+      "palette": {
+        "team": "SD Eibar",
+        "colors": [
+          "#E01212",
+          "#0707E0"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "reference_entry": "SD Eibar",
+        "pattern": "stripes",
+        "season": "2015/16",
+        "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+        "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+      },
+      "aliases": [
+        "SD Eibar"
+      ]
+    },
+    "esp:elche": {
+      "key": "esp:elche",
+      "name": "Elche CF",
+      "country": "ESP",
+      "raw": "Elche CF",
+      "id": "of-esp-elche",
+      "palette": {
+        "colors": [
+          "#FFFFFF",
+          "#00CC33"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Elche CF",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Elche CF"
+      ]
+    },
+    "esp:espanyol": {
+      "key": "esp:espanyol",
+      "name": "Espanyol",
+      "country": "ESP",
+      "raw": "RCD Espanyol de Barcelona",
+      "id": 214,
+      "palette": {
+        "team": "RCD Espanyol",
+        "colors": [
+          "#007FC8",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolorcodes.com/rcd-espanyol-colors/",
+        "reference_entry": "RCD Espanyol",
+        "pattern": "stripes",
+        "season": "2015/16",
+        "basis": "Published digital blue/white references; not a certified fabric specification.",
+        "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+      },
+      "aliases": [
+        "Espanyol Barcelona",
+        "RCD Espanyol de Barcelona"
+      ]
+    },
+    "esp:getafe": {
+      "key": "esp:getafe",
+      "name": "Getafe",
+      "country": "ESP",
+      "raw": "Getafe CF",
+      "id": 216,
+      "palette": {
+        "team": "Getafe CF",
+        "colors": [
+          "#0000FF",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "reference_entry": "Getafe CF",
+        "pattern": "plain",
+        "season": "2015/16",
+        "basis": "Published digital club reference; not certified 2015/16 fabric values. White neutral canvas added for contrast.",
+        "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+      },
+      "aliases": [
+        "Getafe CF"
+      ]
+    },
+    "esp:girona": {
+      "key": "esp:girona",
+      "name": "Girona FC",
+      "country": "ESP",
+      "raw": "Girona FC (ESP)",
+      "id": "of-esp-girona",
+      "palette": {
+        "colors": [
+          "#FF0000",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Girona FC",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Girona FC"
+      ]
+    },
+    "esp:granada": {
+      "key": "esp:granada",
+      "name": "Granada",
+      "country": "ESP",
+      "raw": "Granada CF",
+      "id": 1049,
+      "palette": {
+        "team": "Granada CF",
+        "colors": [
+          "#FF0000",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "reference_entry": "Granada CF",
+        "pattern": "hoops",
+        "season": "2015/16",
+        "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+        "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+      },
+      "aliases": [
+        "Granada CF"
+      ]
+    },
+    "esp:huesca": {
+      "key": "esp:huesca",
+      "name": "SD Huesca",
+      "country": "ESP",
+      "raw": "SD Huesca",
+      "id": "of-esp-huesca",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "SD Huesca"
+      ]
+    },
+    "esp:laspalmas": {
+      "key": "esp:laspalmas",
+      "name": "Las Palmas",
+      "country": "ESP",
+      "raw": "UD Las Palmas",
+      "id": 208,
+      "palette": {
+        "team": "UD Las Palmas",
+        "colors": [
+          "#FFFF00",
+          "#0000FF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "reference_entry": "UD Las Palmas",
+        "pattern": "plain",
+        "season": "2015/16",
+        "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+        "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+      },
+      "aliases": [
+        "UD Las Palmas"
+      ]
+    },
+    "esp:leganes": {
+      "key": "esp:leganes",
+      "name": "CD Leganés",
+      "country": "ESP",
+      "raw": "CD Leganés",
+      "id": "of-esp-leganes",
+      "palette": {
+        "colors": [
+          "#0000FF",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "CD Leganés",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "CD Leganés"
+      ]
+    },
+    "esp:levanteud": {
+      "key": "esp:levanteud",
+      "name": "Levante UD",
+      "country": "ESP",
+      "raw": "Levante UD",
+      "id": 221,
+      "palette": {
+        "team": "Levante UD",
+        "colors": [
+          "#0000CC",
+          "#CC0000"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "reference_entry": "Levante UD",
+        "pattern": "stripes",
+        "season": "2015/16",
+        "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+        "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+      },
+      "aliases": [
+        "Levante UD"
+      ]
+    },
+    "esp:malaga": {
+      "key": "esp:malaga",
+      "name": "Málaga",
+      "country": "ESP",
+      "raw": "Málaga CF",
+      "id": 223,
+      "palette": {
+        "team": "Málaga CF",
+        "colors": [
+          "#3399FF",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "reference_entry": "Málaga CF",
+        "pattern": "stripes",
+        "season": "2015/16",
+        "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+        "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+      },
+      "aliases": [
+        "Málaga CF"
+      ]
+    },
+    "esp:mallorca": {
+      "key": "esp:mallorca",
+      "name": "RCD Mallorca",
+      "country": "ESP",
+      "raw": "RCD Mallorca",
+      "id": "of-esp-mallorca",
+      "palette": {
+        "colors": [
+          "#FF0000",
+          "#000000"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "RCD Mallorca",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "RCD Mallorca"
+      ]
+    },
+    "esp:osasuna": {
+      "key": "esp:osasuna",
+      "name": "CA Osasuna",
+      "country": "ESP",
+      "raw": "CA Osasuna",
+      "id": "of-esp-osasuna",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "CA Osasuna"
+      ]
+    },
+    "esp:rayovallecano": {
+      "key": "esp:rayovallecano",
+      "name": "Rayo Vallecano",
+      "country": "ESP",
+      "raw": "Rayo Vallecano de Madrid",
+      "id": 360,
+      "palette": {
+        "team": "Rayo Vallecano",
+        "colors": [
+          "#FFFFFF",
+          "#FF0000"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "reference_entry": "Rayo Vallecano",
+        "pattern": "sash",
+        "season": "2015/16",
+        "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+        "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+      },
+      "aliases": [
+        "Rayo Vallecano",
+        "Rayo Vallecano de Madrid"
+      ]
+    },
+    "esp:realbetis": {
+      "key": "esp:realbetis",
+      "name": "Real Betis",
+      "country": "ESP",
+      "raw": "Real Betis Balompié",
+      "id": 218,
+      "palette": {
+        "team": "Real Betis Balompié",
+        "colors": [
+          "#00954C",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "reference_entry": "Real Betis Balompié",
+        "pattern": "stripes",
+        "season": "2015/16",
+        "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+        "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+      },
+      "aliases": [
+        "Real Betis",
+        "Real Betis Balompié"
+      ]
+    },
+    "esp:realmadrid": {
+      "key": "esp:realmadrid",
+      "name": "Real Madrid",
+      "country": "ESP",
+      "raw": "Real Madrid CF (ESP)",
+      "id": 220,
+      "palette": {
+        "team": "Real Madrid",
+        "colors": [
+          "#FFFFFF",
+          "#C0C0C0"
+        ],
+        "source": "https://www.footballkitarchive.com/real-madrid-2015-16-home-kit-601/",
+        "reference_entry": "Real Madrid",
+        "pattern": "plain",
+        "season": "2015/16",
+        "basis": "2015/16 white/silver-grey kit verified. White #FFFFFF; #C0C0C0 is the standard CSS silver UI interpretation, not a manufacturer-specified fabric code.",
+        "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+      },
+      "aliases": [
+        "Real Madrid",
+        "Real Madrid CF"
+      ]
+    },
+    "esp:realsociedad": {
+      "key": "esp:realsociedad",
+      "name": "Real Sociedad",
+      "country": "ESP",
+      "raw": "Real Sociedad de Fútbol (ESP)",
+      "id": 210,
+      "palette": {
+        "team": "Real Sociedad",
+        "colors": [
+          "#0000FF",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "reference_entry": "Real Sociedad",
+        "pattern": "stripes",
+        "season": "2015/16",
+        "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+        "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+      },
+      "aliases": [
+        "Real Sociedad",
+        "Real Sociedad de Fútbol"
+      ]
+    },
+    "esp:realvalladolid": {
+      "key": "esp:realvalladolid",
+      "name": "Real Valladolid CF",
+      "country": "ESP",
+      "raw": "Real Valladolid CF",
+      "id": "of-esp-realvalladolid",
+      "palette": {
+        "colors": [
+          "#7F2282",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Real Valladolid CF",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Real Valladolid",
+        "Real Valladolid CF"
+      ]
+    },
+    "esp:sevilla": {
+      "key": "esp:sevilla",
+      "name": "Sevilla",
+      "country": "ESP",
+      "raw": "Sevilla FC (ESP)",
+      "id": 213,
+      "palette": {
+        "team": "Sevilla FC",
+        "colors": [
+          "#FFFFFF",
+          "#FF0000"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "reference_entry": "Sevilla FC",
+        "pattern": "plain",
+        "season": "2015/16",
+        "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+        "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+      },
+      "aliases": [
+        "Sevilla FC"
+      ]
+    },
+    "esp:sportinggijon": {
+      "key": "esp:sportinggijon",
+      "name": "Sporting Gijón",
+      "country": "ESP",
+      "raw": "Sporting Gijón",
+      "id": 1041,
+      "palette": {
+        "team": "Sporting Gijón",
+        "colors": [
+          "#FF0000",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "reference_entry": "Sporting Gijón",
+        "pattern": "stripes",
+        "season": "2015/16",
+        "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+        "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+      },
+      "aliases": [
+        "Sporting Gijón"
+      ]
+    },
+    "esp:valencia": {
+      "key": "esp:valencia",
+      "name": "Valencia",
+      "country": "ESP",
+      "raw": "Valencia CF (ESP)",
+      "id": 207,
+      "palette": {
+        "team": "Valencia CF",
+        "colors": [
+          "#FFFFFF",
+          "#000000",
+          "#F57710"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "reference_entry": "Valencia CF",
+        "pattern": "plain",
+        "season": "2015/16",
+        "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+        "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+      },
+      "aliases": [
+        "Valencia CF"
+      ]
+    },
+    "esp:villarreal": {
+      "key": "esp:villarreal",
+      "name": "Villarreal",
+      "country": "ESP",
+      "raw": "Villarreal CF (ESP)",
+      "id": 222,
+      "palette": {
+        "team": "Villarreal CF",
+        "colors": [
+          "#FFFF00",
+          "#0073FF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "reference_entry": "Villarreal CF",
+        "pattern": "plain",
+        "season": "2015/16",
+        "basis": "Published digital club reference; not certified 2015/16 fabric values.",
+        "kit_source": "https://www.footballkitarchive.com/la-liga-kits-2015-16-l150/"
+      },
+      "aliases": [
+        "Villarreal CF"
+      ]
+    },
+    "fra:lilleosc": {
+      "key": "fra:lilleosc",
+      "name": "Lille OSC",
+      "country": "FRA",
+      "raw": "Lille OSC (FRA)",
+      "id": "of-fra-lilleosc",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Lille OSC"
+      ]
+    },
+    "fra:olympiquelyonnais": {
+      "key": "fra:olympiquelyonnais",
+      "name": "Olympique Lyonnais",
+      "country": "FRA",
+      "raw": "Olympique Lyonnais (FRA)",
+      "id": "of-fra-olympiquelyonnais",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Olympique Lyonnais"
+      ]
+    },
+    "fra:olympiquemarseille": {
+      "key": "fra:olympiquemarseille",
+      "name": "Olympique Marseille",
+      "country": "FRA",
+      "raw": "Olympique Marseille (FRA)",
+      "id": "of-fra-olympiquemarseille",
+      "palette": {
+        "colors": [
+          "#FFFFFF",
+          "#099FFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Olympique Marseille",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Olympique Marseille"
+      ]
+    },
+    "fra:parissaintgermain": {
+      "key": "fra:parissaintgermain",
+      "name": "Paris Saint-Germain FC",
+      "country": "FRA",
+      "raw": "Paris Saint-Germain FC (FRA)",
+      "id": "of-fra-parissaintgermain",
+      "palette": {
+        "colors": [
+          "#00093F",
+          "#FFFFFF",
+          "#FF2000"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Paris Saint-Germain",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Paris Saint-Germain",
+        "Paris Saint-Germain FC"
+      ]
+    },
+    "fra:racingclubdelens": {
+      "key": "fra:racingclubdelens",
+      "name": "Racing Club de Lens",
+      "country": "FRA",
+      "raw": "Racing Club de Lens (FRA)",
+      "id": "of-fra-racingclubdelens",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Racing Club de Lens"
+      ]
+    },
+    "fra:stadebrestois29": {
+      "key": "fra:stadebrestois29",
+      "name": "Stade Brestois 29",
+      "country": "FRA",
+      "raw": "Stade Brestois 29 (FRA)",
+      "id": "of-fra-stadebrestois29",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Stade Brestois 29"
+      ]
+    },
+    "fra:staderennais": {
+      "key": "fra:staderennais",
+      "name": "Stade Rennais",
+      "country": "FRA",
+      "raw": "Stade Rennais (FRA)",
+      "id": "of-fra-staderennais",
+      "palette": {
+        "colors": [
+          "#E13327",
+          "#FFFFFF",
+          "#000000"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Stade Rennais FC",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Stade Rennais"
+      ]
+    },
+    "ger:1899hoffenheim": {
+      "key": "ger:1899hoffenheim",
+      "name": "1899 Hoffenheim",
+      "country": "GER",
+      "raw": "1899 Hoffenheim (GER)",
+      "id": "of-ger-1899hoffenheim",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "1899 Hoffenheim"
+      ]
+    },
+    "ger:1fcunionberlin": {
+      "key": "ger:1fcunionberlin",
+      "name": "1. FC Union Berlin",
+      "country": "GER",
+      "raw": "1. FC Union Berlin (GER)",
+      "id": "of-ger-1fcunionberlin",
+      "palette": {
+        "colors": [
+          "#E40019",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "1.FC Union Berlin",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "1. FC Union Berlin"
+      ]
+    },
+    "ger:bayerleverkusen": {
+      "key": "ger:bayerleverkusen",
+      "name": "Bayer 04 Leverkusen",
+      "country": "GER",
+      "raw": "Bayer 04 Leverkusen (GER)",
+      "id": "of-ger-bayerleverkusen",
+      "palette": {
+        "colors": [
+          "#FF0000",
+          "#000000"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Bayer 04 Leverkusen",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Bayer 04 Leverkusen",
+        "Bayer Leverkusen"
+      ]
+    },
+    "ger:bayernmunchen": {
+      "key": "ger:bayernmunchen",
+      "name": "FC Bayern München",
+      "country": "GER",
+      "raw": "FC Bayern München (GER)",
+      "id": "of-ger-bayernmunchen",
+      "palette": {
+        "colors": [
+          "#DB072D",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Bayern Munich",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Bayern München",
+        "FC Bayern München"
+      ]
+    },
+    "ger:borussiadortmund": {
+      "key": "ger:borussiadortmund",
+      "name": "Borussia Dortmund",
+      "country": "GER",
+      "raw": "Borussia Dortmund (GER)",
+      "id": "of-ger-borussiadortmund",
+      "palette": {
+        "colors": [
+          "#FDF105",
+          "#000000"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Borussia Dortmund",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Borussia Dortmund"
+      ]
+    },
+    "ger:eintrachtfrankfurt": {
+      "key": "ger:eintrachtfrankfurt",
+      "name": "Eintracht Frankfurt",
+      "country": "GER",
+      "raw": "Eintracht Frankfurt (GER)",
+      "id": "of-ger-eintrachtfrankfurt",
+      "palette": {
+        "colors": [
+          "#FF0000",
+          "#000000",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Eintracht Frankfurt",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Eintracht Frankfurt"
+      ]
+    },
+    "ger:monchengladbach": {
+      "key": "ger:monchengladbach",
+      "name": "Bor. Mönchengladbach",
+      "country": "GER",
+      "raw": "Bor. Mönchengladbach (GER)",
+      "id": "of-ger-monchengladbach",
+      "palette": {
+        "colors": [
+          "#000000",
+          "#FFFFFF",
+          "#00CC00"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Borussia Mönchengladbach",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Bor. Mönchengladbach"
+      ]
+    },
+    "ger:rbleipzig": {
+      "key": "ger:rbleipzig",
+      "name": "RB Leipzig",
+      "country": "GER",
+      "raw": "RB Leipzig (GER)",
+      "id": "of-ger-rbleipzig",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "RB Leipzig"
+      ]
+    },
+    "ger:schalke04": {
+      "key": "ger:schalke04",
+      "name": "FC Schalke 04",
+      "country": "GER",
+      "raw": "FC Schalke 04 (GER)",
+      "id": "of-ger-schalke04",
+      "palette": {
+        "colors": [
+          "#025FAC",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "FC Schalke 04",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "FC Schalke 04"
+      ]
+    },
+    "ger:vfbstuttgart": {
+      "key": "ger:vfbstuttgart",
+      "name": "VfB Stuttgart",
+      "country": "GER",
+      "raw": "VfB Stuttgart (GER)",
+      "id": "of-ger-vfbstuttgart",
+      "palette": {
+        "colors": [
+          "#FFFFFF",
+          "#FF0000"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "VfB Stuttgart",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "VfB Stuttgart"
+      ]
+    },
+    "ger:vflwolfsburg": {
+      "key": "ger:vflwolfsburg",
+      "name": "VfL Wolfsburg",
+      "country": "GER",
+      "raw": "VfL Wolfsburg (GER)",
+      "id": "of-ger-vflwolfsburg",
+      "palette": {
+        "colors": [
+          "#0C4011",
+          "#FFFFFF",
+          "#77BBFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "VfL Wolfsburg",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "VfL Wolfsburg"
+      ]
+    },
+    "gre:aekathen": {
+      "key": "gre:aekathen",
+      "name": "AEK Athen",
+      "country": "GRE",
+      "raw": "AEK Athen (GRE)",
+      "id": "of-gre-aekathen",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "AEK Athen"
+      ]
+    },
+    "gre:olympiakospiraeus": {
+      "key": "gre:olympiakospiraeus",
+      "name": "Olympiakos Piraeus",
+      "country": "GRE",
+      "raw": "Olympiakos Piraeus (GRE)",
+      "id": "of-gre-olympiakospiraeus",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Olympiakos Piraeus"
+      ]
+    },
+    "hun:ferencvarositc": {
+      "key": "hun:ferencvarositc",
+      "name": "Ferencvárosi TC",
+      "country": "HUN",
+      "raw": "Ferencvárosi TC (HUN)",
+      "id": "of-hun-ferencvarositc",
+      "palette": {
+        "colors": [
+          "#006600",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Ferencvárosi TC",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Ferencvárosi TC"
+      ]
+    },
+    "isr:maccabihaifa": {
+      "key": "isr:maccabihaifa",
+      "name": "Maccabi Haifa",
+      "country": "ISR",
+      "raw": "Maccabi Haifa (ISR)",
+      "id": "of-isr-maccabihaifa",
+      "palette": {
+        "colors": [
+          "#14A11D",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Maccabi Haifa",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Maccabi Haifa"
+      ]
+    },
+    "isr:maccabitelaviv": {
+      "key": "isr:maccabitelaviv",
+      "name": "Maccabi Tel Aviv",
+      "country": "ISR",
+      "raw": "Maccabi Tel Aviv (ISR)",
+      "id": "of-isr-maccabitelaviv",
+      "palette": {
+        "colors": [
+          "#123163",
+          "#FFFF00",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Maccabi Tel Aviv",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Maccabi Tel Aviv"
+      ]
+    },
+    "ita:acmilan": {
+      "key": "ita:acmilan",
+      "name": "AC Milan",
+      "country": "ITA",
+      "raw": "AC Milan (ITA)",
+      "id": "of-ita-acmilan",
+      "palette": {
+        "colors": [
+          "#B50909",
+          "#050505"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "AC Milan",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "AC Milan"
+      ]
+    },
+    "ita:asroma": {
+      "key": "ita:asroma",
+      "name": "AS Roma",
+      "country": "ITA",
+      "raw": "AS Roma (ITA)",
+      "id": "of-ita-asroma",
+      "palette": {
+        "colors": [
+          "#FFB22E",
+          "#9E142B"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "AS Roma",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "AS Roma"
+      ]
+    },
+    "ita:atalanta": {
+      "key": "ita:atalanta",
+      "name": "Atalanta BC",
+      "country": "ITA",
+      "raw": "Atalanta BC (ITA)",
+      "id": "of-ita-atalanta",
+      "palette": {
+        "colors": [
+          "#295CB0",
+          "#1E191A",
+          "#157A52"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Atalanta BC",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Atalanta",
+        "Atalanta BC"
+      ]
+    },
+    "ita:bolognafc1909": {
+      "key": "ita:bolognafc1909",
+      "name": "Bologna FC 1909",
+      "country": "ITA",
+      "raw": "Bologna FC 1909 (ITA)",
+      "id": "of-ita-bolognafc1909",
+      "palette": {
+        "colors": [
+          "#ED0909",
+          "#483DEB"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Bologna FC 1909",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Bologna FC 1909"
+      ]
+    },
+    "ita:inter": {
+      "key": "ita:inter",
+      "name": "FC Internazionale Milano",
+      "country": "ITA",
+      "raw": "FC Internazionale Milano (ITA)",
+      "id": "of-ita-inter",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "FC Internazionale Milano",
+        "Inter"
+      ]
+    },
+    "ita:juventus": {
+      "key": "ita:juventus",
+      "name": "Juventus FC",
+      "country": "ITA",
+      "raw": "Juventus FC (ITA)",
+      "id": "of-ita-juventus",
+      "palette": {
+        "colors": [
+          "#FCFCFC",
+          "#0A0909"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Juventus FC",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Juventus",
+        "Juventus FC"
+      ]
+    },
+    "ita:lazio": {
+      "key": "ita:lazio",
+      "name": "SS Lazio",
+      "country": "ITA",
+      "raw": "SS Lazio (ITA)",
+      "id": "of-ita-lazio",
+      "palette": {
+        "colors": [
+          "#DCECF2",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "SS Lazio",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Lazio Roma",
+        "SS Lazio"
+      ]
+    },
+    "ita:sscnapoli": {
+      "key": "ita:sscnapoli",
+      "name": "SSC Napoli",
+      "country": "ITA",
+      "raw": "SSC Napoli (ITA)",
+      "id": "of-ita-sscnapoli",
+      "palette": {
+        "colors": [
+          "#0080FF",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "SSC Napoli",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "SSC Napoli"
+      ]
+    },
+    "kaz:fkastana": {
+      "key": "kaz:fkastana",
+      "name": "FK Astana",
+      "country": "KAZ",
+      "raw": "FK Astana (KAZ)",
+      "id": "of-kaz-fkastana",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "FK Astana"
+      ]
+    },
+    "mco:monaco": {
+      "key": "mco:monaco",
+      "name": "AS Monaco FC",
+      "country": "MCO",
+      "raw": "AS Monaco FC (MCO)",
+      "id": "of-mco-monaco",
+      "palette": {
+        "colors": [
+          "#FF0000",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "AS Monaco",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "AS Monaco",
+        "AS Monaco FC"
+      ]
+    },
+    "mda:sheriff": {
+      "key": "mda:sheriff",
+      "name": "FC Sheriff",
+      "country": "MDA",
+      "raw": "FC Sheriff (MDA)",
+      "id": "of-mda-sheriff",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "FC Sheriff"
+      ]
+    },
+    "ned:ajax": {
+      "key": "ned:ajax",
+      "name": "AFC Ajax",
+      "country": "NED",
+      "raw": "AFC Ajax (NED)",
+      "id": "of-ned-ajax",
+      "palette": {
+        "colors": [
+          "#FF0000",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Ajax Amsterdam",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "AFC Ajax"
+      ]
+    },
+    "ned:feyenoord": {
+      "key": "ned:feyenoord",
+      "name": "Feyenoord Rotterdam",
+      "country": "NED",
+      "raw": "Feyenoord Rotterdam (NED)",
+      "id": "of-ned-feyenoord",
+      "palette": {
+        "colors": [
+          "#FF0808",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Feyenoord Rotterdam",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Feyenoord",
+        "Feyenoord Rotterdam"
+      ]
+    },
+    "ned:psv": {
+      "key": "ned:psv",
+      "name": "PSV",
+      "country": "NED",
+      "raw": "PSV (NED)",
+      "id": "of-ned-psv",
+      "palette": {
+        "colors": [
+          "#ED1C23",
+          "#FFFFFF",
+          "#000000"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "PSV Eindhoven",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "PSV",
+        "PSV Eindhoven"
+      ]
+    },
+    "pol:legiawarszawa": {
+      "key": "pol:legiawarszawa",
+      "name": "Legia Warszawa",
+      "country": "POL",
+      "raw": "Legia Warszawa (POL)",
+      "id": "of-pol-legiawarszawa",
+      "palette": {
+        "colors": [
+          "#FF0000",
+          "#FFFFFF",
+          "#08610E"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Legia Warszawa",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Legia Warszawa"
+      ]
+    },
+    "por:benfica": {
+      "key": "por:benfica",
+      "name": "Sport Lisboa e Benfica",
+      "country": "POR",
+      "raw": "Sport Lisboa e Benfica (POR)",
+      "id": "of-por-benfica",
+      "palette": {
+        "colors": [
+          "#FF0000",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "SL Benfica",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "SL Benfica",
+        "Sport Lisboa e Benfica"
+      ]
+    },
+    "por:porto": {
+      "key": "por:porto",
+      "name": "FC Porto",
+      "country": "POR",
+      "raw": "FC Porto (POR)",
+      "id": "of-por-porto",
+      "palette": {
+        "colors": [
+          "#0037EB",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "FC Porto",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "FC Porto"
+      ]
+    },
+    "por:sporting": {
+      "key": "por:sporting",
+      "name": "Sporting Clube de Portugal",
+      "country": "POR",
+      "raw": "Sporting Clube de Portugal (POR)",
+      "id": "of-por-sporting",
+      "palette": {
+        "colors": [
+          "#008056",
+          "#FFFFFF",
+          "#F3C242"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Sporting CP",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Sporting CP",
+        "Sporting Clube de Portugal"
+      ]
+    },
+    "por:sportingclubedebraga": {
+      "key": "por:sportingclubedebraga",
+      "name": "Sporting Clube de Braga",
+      "country": "POR",
+      "raw": "Sporting Clube de Braga (POR)",
+      "id": "of-por-sportingclubedebraga",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Sporting Clube de Braga"
+      ]
+    },
+    "rus:cskamoskva": {
+      "key": "rus:cskamoskva",
+      "name": "CSKA Moskva",
+      "country": "RUS",
+      "raw": "CSKA Moskva (RUS)",
+      "id": "of-rus-cskamoskva",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "CSKA Moskva"
+      ]
+    },
+    "rus:fkkrasnodar": {
+      "key": "rus:fkkrasnodar",
+      "name": "FK Krasnodar",
+      "country": "RUS",
+      "raw": "FK Krasnodar (RUS)",
+      "id": "of-rus-fkkrasnodar",
+      "palette": {
+        "colors": [
+          "#000000",
+          "#158C43"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "FK Krasnodar",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "FK Krasnodar"
+      ]
+    },
+    "rus:fkrostov": {
+      "key": "rus:fkrostov",
+      "name": "FK Rostov",
+      "country": "RUS",
+      "raw": "FK Rostov (RUS)",
+      "id": "of-rus-fkrostov",
+      "palette": {
+        "colors": [
+          "#F2E10B",
+          "#D8DBE2",
+          "#08204C"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "FK Rostov",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "FK Rostov"
+      ]
+    },
+    "rus:lokomotivmoskva": {
+      "key": "rus:lokomotivmoskva",
+      "name": "Lokomotiv Moskva",
+      "country": "RUS",
+      "raw": "Lokomotiv Moskva (RUS)",
+      "id": "of-rus-lokomotivmoskva",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Lokomotiv Moskva"
+      ]
+    },
+    "rus:spartakmoskva": {
+      "key": "rus:spartakmoskva",
+      "name": "Spartak Moskva",
+      "country": "RUS",
+      "raw": "Spartak Moskva (RUS)",
+      "id": "of-rus-spartakmoskva",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Spartak Moskva"
+      ]
+    },
+    "rus:zenitstpetersburg": {
+      "key": "rus:zenitstpetersburg",
+      "name": "Zenit St. Petersburg",
+      "country": "RUS",
+      "raw": "Zenit St. Petersburg (RUS)",
+      "id": "of-rus-zenitstpetersburg",
+      "palette": {
+        "colors": [
+          "#016196",
+          "#FFFFFF",
+          "#21A5EF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Zenit St. Petersburg",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Zenit St. Petersburg"
+      ]
+    },
+    "sco:celtic": {
+      "key": "sco:celtic",
+      "name": "Celtic FC",
+      "country": "SCO",
+      "raw": "Celtic FC (SCO)",
+      "id": "of-sco-celtic",
+      "palette": {
+        "colors": [
+          "#009933",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Celtic FC",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Celtic FC"
+      ]
+    },
+    "sco:rangers": {
+      "key": "sco:rangers",
+      "name": "Rangers FC",
+      "country": "SCO",
+      "raw": "Rangers FC (SCO)",
+      "id": "of-sco-rangers",
+      "palette": {
+        "colors": [
+          "#0000FF",
+          "#FFFFFF",
+          "#FF0000"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Rangers FC",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Rangers FC"
+      ]
+    },
+    "srb:crvenazvezda": {
+      "key": "srb:crvenazvezda",
+      "name": "FK Crvena Zvezda",
+      "country": "SRB",
+      "raw": "FK Crvena Zvezda (SRB)",
+      "id": "of-srb-crvenazvezda",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Crvena Zvezda",
+        "FK Crvena Zvezda"
+      ]
+    },
+    "sui:basel1893": {
+      "key": "sui:basel1893",
+      "name": "FC Basel 1893",
+      "country": "SUI",
+      "raw": "FC Basel 1893 (SUI)",
+      "id": "of-sui-basel1893",
+      "palette": {
+        "colors": [
+          "#FF1433",
+          "#004093"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "FC Basel 1893",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "FC Basel 1893"
+      ]
+    },
+    "sui:bscyoungboys": {
+      "key": "sui:bscyoungboys",
+      "name": "BSC Young Boys",
+      "country": "SUI",
+      "raw": "BSC Young Boys (SUI)",
+      "id": "of-sui-bscyoungboys",
+      "palette": {
+        "colors": [
+          "#FFD940",
+          "#000002"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "BSC Young Boys",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "BSC Young Boys"
+      ]
+    },
+    "svk:skslovanbratislava": {
+      "key": "svk:skslovanbratislava",
+      "name": "ŠK Slovan Bratislava",
+      "country": "SVK",
+      "raw": "ŠK Slovan Bratislava (SVK)",
+      "id": "of-svk-skslovanbratislava",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "ŠK Slovan Bratislava"
+      ]
+    },
+    "svn:nkmaribor": {
+      "key": "svn:nkmaribor",
+      "name": "NK Maribor",
+      "country": "SVN",
+      "raw": "NK Maribor (SVN)",
+      "id": "of-svn-nkmaribor",
+      "palette": {
+        "colors": [
+          "#9900CC",
+          "#FFFF00"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "NK Maribor",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "NK Maribor"
+      ]
+    },
+    "swe:malmoff": {
+      "key": "swe:malmoff",
+      "name": "Malmö FF",
+      "country": "SWE",
+      "raw": "Malmö FF (SWE)",
+      "id": "of-swe-malmoff",
+      "palette": {
+        "colors": [
+          "#81C0FF",
+          "#FFFFFF"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Malmö FF",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Malmö FF"
+      ]
+    },
+    "tur:besiktas": {
+      "key": "tur:besiktas",
+      "name": "Beşiktaş",
+      "country": "TUR",
+      "raw": "Beşiktaş (TUR)",
+      "id": "of-tur-besiktas",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Beşiktaş"
+      ]
+    },
+    "tur:galatasaray": {
+      "key": "tur:galatasaray",
+      "name": "Galatasaray SK",
+      "country": "TUR",
+      "raw": "Galatasaray SK (TUR)",
+      "id": "of-tur-galatasaray",
+      "palette": {
+        "colors": [
+          "#FFAE00",
+          "#FF0000"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Galatasaray SK",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Galatasaray",
+        "Galatasaray SK"
+      ]
+    },
+    "tur:istanbulbasaksehir": {
+      "key": "tur:istanbulbasaksehir",
+      "name": "İstanbul Başakşehir",
+      "country": "TUR",
+      "raw": "İstanbul Başakşehir (TUR)",
+      "id": "of-tur-istanbulbasaksehir",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "İstanbul Başakşehir"
+      ]
+    },
+    "ukr:dinamokiev": {
+      "key": "ukr:dinamokiev",
+      "name": "Dinamo Kiev",
+      "country": "UKR",
+      "raw": "Dinamo Kiev (UKR)",
+      "id": "of-ukr-dinamokiev",
+      "palette": {
+        "colors": [
+          "#414750",
+          "#FFFFFF"
+        ],
+        "source": null,
+        "basis": "No unambiguous published palette entry matched. Explicit neutral UI theme; no invented official colours.",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "Dinamo Kiev"
+      ]
+    },
+    "ukr:shakhtardonetsk": {
+      "key": "ukr:shakhtardonetsk",
+      "name": "FK Shakhtar Donetsk",
+      "country": "UKR",
+      "raw": "FK Shakhtar Donetsk (UKR)",
+      "id": "of-ukr-shakhtardonetsk",
+      "palette": {
+        "colors": [
+          "#FF6600",
+          "#000000"
+        ],
+        "source": "https://teamcolours.netlify.app/data.json",
+        "basis": "Published digital club reference. Not certified kit-manufacturer values for each historical season.",
+        "reference_entry": "Shakhtar Donetsk",
+        "pattern": "plain"
+      },
+      "aliases": [
+        "FK Shakhtar Donetsk",
+        "Shakhtar Donetsk"
+      ]
+    }
+  }
+}

@@ -152,3 +152,18 @@ the only Vercel upload target. It contains a static interactive dashboard of
 research summaries and figures, all 20 A4 PDFs, and match aggregates. Raw events,
 row exports, the source cache and the Python analyst runtime remain local.
 The original `make dash` app still provides event-level analyst drill-down.
+
+### Historical dashboard: 2015/16–2024/25
+
+The public dashboard adds audited OpenFootball CC0 result censuses for all ten
+seasons of La Liga and the Champions League main tournament (5,108 fixtures).
+Use the competition and season selectors, the five/ten-season comparison, and
+opponent/result filters. Player event contributions and fitted tactical charts
+remain explicitly scoped to La Liga 2015/16. No synthetic observations are used.
+
+With the pinned result cache and original verified public analytical assets present,
+`make history` verifies their hashes and builds the static historical release.
+It requires a clean committed source tree. Its audit files live under
+`data/derived/season_web/`; the only deployable folder is `outputs/club_web/`.
+Source pins and the 2024/25 export reconciliation are documented in
+`docs/DATA_SOURCES.md`. No credentials or raw StatsBomb event exports enter this folder.

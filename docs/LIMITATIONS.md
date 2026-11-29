@@ -86,3 +86,31 @@ Digital club colour references are not certified 2015/16 textile specifications;
 Madrid silver and Deportivo blue have explicit UI-interpretation caveats in the
 colour registry and public Data & colours panel. Jersey motif artwork is drawn in
 CSS, with no generated bitmap, copied kit image, sponsor logo or club crest.
+
+## Historical results are a separate evidence layer
+
+The ten-season window means 2015/16–2024/25, not calendar years or a current-season
+feed. “Last five” means 2020/21–2024/25 within that archive. Champions League excludes
+qualification rounds. Its fixtures are not interchangeable with league schedules.
+No knockout points table or unverified official league ranking is calculated.
+
+Scores are the provider's reported final match score before shootouts. Extra time
+is included where provided; some source text omits extra-time qualifiers. The
+interface therefore uses **goals per match**, never a verified per-90 claim. Missing
+FT, HT, ET or penalty fields remain null and are displayed as not recorded/not
+applicable. Shootout goals do not contribute to GF, GA or match W/D/L. A team can
+advance on penalties after a drawn match. UCL venue splits are labelled “listed
+first/second” because neutral finals must not become home-advantage evidence.
+
+Result counts are descriptive censuses, with CI reason
+`NOT_APPLICABLE_DESCRIPTIVE_CENSUS`. They carry no predictive confidence. No
+pressing, set-piece, xG or player-quality estimate is derived from a scoreline.
+Event-based models remain La Liga 2015/16 only, with their actual Medium/Low
+confidence, unknown outcomes and intervals. Partial event catalogs in later seasons
+are exposed as availability counts, not fitted tactical findings. Historical
+player contribution tables count recorded 2015/16 actors, without minutes or
+ability adjustment; they are not contemporary squad lists.
+
+The public site reuses the verified original analytical SVG/PDF assets with their
+true code lineage. The season release has a separate code identity, CC0 provider
+provenance and complete asset digest; source providers are not mislabeled.

@@ -55,11 +55,13 @@ def record_provenance(
     artifact: str,
     competition_id: int | None,
     season_id: int | None,
-    match_ids: list[int],
+    match_ids: list[int | str],
     retrieved_at_utc: str,
     source_url: str,
     input_sha256: str,
     identity: dict | None = None,
+    source: str = SOURCE,
+    data_commit: str = DATA_COMMIT,
 ) -> str:
     """Persist one auditable input/artifact scope and return its unique key."""
     database.parent.mkdir(parents=True, exist_ok=True)
@@ -67,11 +69,11 @@ def record_provenance(
     row = {
         "provenance_id": str(uuid.uuid4()),
         "artifact": artifact,
-        "source": SOURCE,
+        "source": source,
         "competition_id": competition_id,
         "season_id": season_id,
         "match_ids": json.dumps(sorted(match_ids)),
-        "data_commit": DATA_COMMIT,
+        "data_commit": data_commit,
         "retrieved_at_utc": retrieved_at_utc,
         "generated_at_utc": utc_now(),
         **identity,

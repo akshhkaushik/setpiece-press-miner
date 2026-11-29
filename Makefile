@@ -1,7 +1,7 @@
 PYTHON ?= .venv/bin/python
 RUFF := .venv/bin/ruff
 
-.PHONY: setup data features mine report dash test lint all
+.PHONY: setup data features mine report history dash test lint all
 setup:
 	python3 -m venv .venv
 	$(PYTHON) -m pip install -r requirements.lock
@@ -22,6 +22,8 @@ mine:
 	$(PYTHON) scripts/stage4_mine.py
 report:
 	$(PYTHON) scripts/stage5_present.py
+history:
+	$(PYTHON) scripts/season_web.py
 dash:
 	$(PYTHON) -m streamlit run src/spm/dash/app.py --server.address 127.0.0.1 --browser.gatherUsageStats false
 all:
