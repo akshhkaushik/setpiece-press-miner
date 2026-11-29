@@ -259,5 +259,11 @@ that original source were not verified. This is a deliberate owner decision (29 
 * `scripts/openplay_laliga.py <download dir> <output dir>` writes one JSON per season
   plus `openplay-index.json`. Goals for and against reconcile with the openplay match
   table for all 100 club-seasons (own goals credited to the opponent).
-* 2021/22 has 379 of 380 matches (one has no events on the source). 2025/26 Real
-  Oviedo has no entry in the club registry and is not shown.
+* 2021/22 has 379 of 380 matches (one has no events on the source).
+* La Liga 2025/26 results (the OpenFootball files stop at 2024/25) come from the same
+  match table, via `scripts/openplay_results.py <download dir> <site dir>`, which adds
+  `results/laliga-2025-26.json` and the season entry in `history-index.json`. They are
+  labelled third party in the site. The final table (points, W/D/L, goals) matches the
+  RSSSF table for all 20 clubs: https://www.rsssf.org/tabless/span2026.html. Real Oviedo
+  is added to the club registry with the neutral colour theme. Matchdays are not in the
+  source and show as "Matchday not in source".
