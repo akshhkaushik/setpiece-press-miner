@@ -24,7 +24,5 @@ jobs:
         run: |
           python -m ruff check .
           python -m ruff format --check .
-      - name: Unit checks without downloading match data
-        run: >-
-          python -m pytest tests/test_data.py tests/test_geometry.py
-          tests/test_extractors.py --cov-fail-under=0
+      - name: Tests (real-data checks skip when the local cache is absent)
+        run: python -m pytest --cov-fail-under=0
