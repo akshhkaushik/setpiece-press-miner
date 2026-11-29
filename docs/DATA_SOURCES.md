@@ -243,3 +243,21 @@ StatsBomb IDs. Declared aliases retain original names. Palettes use the cached
 published digital reference collection; unmatched palettes are explicitly neutral.
 The existing twenty clubs retain their cited 2015/16 reference motifs. This does
 not claim season-specific or manufacturer-certified textile HEX values.
+
+## La Liga 2021/22 to 2025/26 (openplay)
+
+Set-piece, shot and defensive-action summaries for these five seasons come from
+[openplay](https://github.com/nlbair/openplay), release data-v0.1.0 (one person's
+open event data with xG). Its LICENSE allows sharing and adapting with credit, and
+says the underlying events "were collected from public match pages". The terms of
+that original source were not verified. This is a deliberate owner decision (29 Nov
+2026) and differs from the no-scraping rule used for the StatsBomb data above.
+
+* Numbers use a different provider and xG model than the StatsBomb 2015/16 data and
+  are not comparable with it.
+* The feed has no pressure events, so pressing is not measured for these seasons.
+* `scripts/openplay_laliga.py <download dir> <output dir>` writes one JSON per season
+  plus `openplay-index.json`. Goals for and against reconcile with the openplay match
+  table for all 100 club-seasons (own goals credited to the opponent).
+* 2021/22 has 379 of 380 matches (one has no events on the source). 2025/26 Real
+  Oviedo has no entry in the club registry and is not shown.
