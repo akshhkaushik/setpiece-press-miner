@@ -910,3 +910,77 @@ explicit scope-normalised audit keys `provenance_id` and `source_provenance_id`
 log paths and any differences. `outputs/portfolio/` contains the local two-page
 PDF draft, two rendered PNG pages, attached/separate full-scope `evidence.json`,
 manual audit CSV and handover; its hashes are in `data/derived/portfolio/manifest.json`.
+
+## Ten-season result and public JSON schemas
+
+The public JSON files are derived from the pinned source caches. JSON missing
+values are `null`; they never become invented zero scores, appearances or events.
+OpenFootball supplies no StatsBomb competition/season/match IDs: its scopes use
+provider competition/season strings and actual source JSON pointers or line
+references. New `of-...` club IDs are explicitly internal UI identifiers.
+
+`results/<competition>-<season>.json`: `provenance_id` resolves that entire pinned
+provider file; `matches` contains the actual selected rows:
+
+| Field | Meaning |
+|---|---|
+| `date` | Provider ISO fixture date |
+| `home`, `away` | Internal club IDs in provider first/second order; UCL finals may be neutral |
+| `score` | Reported final score before shootouts, including extra time where provided; not a verified per-90 result |
+| `detail.ft`, `detail.ht`, `detail.et`, `detail.p` | Separately recorded FT, half-time, extra-time and shootout pairs; null means not recorded/not applicable |
+| `round` | Provider round/stage label, without invented progression or table position |
+| `ref` | Exact `/matches/N` pointer or `line:N` source reference |
+| `basis` | Provider FT, explicitly provided ET or unqualified text-result reason |
+
+`data/history-index.json`: `schema_version`, `generated_at_utc`, `code_commit`,
+`code_dirty`, `code_tree_sha256` describe the export. `window`, `last_five`,
+`score_definition`, `ci_unavailable_reason`, `synthetic_observations` define the
+historical evidence layer. `analytical_figure_code` and `analytical_data_commit`
+preserve the actual cached event-figure lineage. `validation` points to its
+separate file/run. `clubs`, `seasons` and `event_coverage` are defined below.
+
+A club record has `key` (declared country/name identity), `id` (real existing
+StatsBomb ID or labelled internal `of-...` key), `name`, `country`, `raw` (retained
+source name), `aliases` (explicit known source names) and `palette`. Palette
+`colors`, `pattern`, `source`, `reference_entry`, `basis`, optional `season` and
+`kit_source` describe digital references and any approximation. A neutral palette
+is labelled unverified; these are not manufacturer-certified fabric codes.
+
+A season record has `competition`, `season`, `matches` (entire provider-file
+fixture count), `file`, `source`, `provenance_id` and `totals` keyed by actual club
+representation. `source` contains `repo`, `commit`, `path`, `url`,
+`retrieved_at_utc`, `sha256` and `git_blob` for the exact selected input.
+
+Club totals are `played`, `W`, `D`, `L`, `gf`, `ga`, `gd`, `clean_sheets`,
+`failed_to_score`, and chronological `form` (last five observed match outcomes).
+`points` is `3W+D` only for La Liga and null for UCL. `first`/`second` split the
+actual provider listing and each has `played`, `W`, `D`, `L`, `gf`, `ga`.
+Shootout goals never enter goals or W/D/L. These are descriptive censuses with
+`NOT_APPLICABLE_DESCRIPTIVE_CENSUS`, not a predictive confidence estimate.
+
+Event-coverage records have `competition`, `season`, `catalog_matches`,
+`by_club` (linked catalog fixture counts), `source_url`, `data_commit`, `sha256`,
+`retrieved_at_utc` and `pattern_confidence=NOT_ESTIMATED_AVAILABILITY_ONLY`.
+An absent club/season linkage is not zero football activity or a tactical model.
+
+`data/actors-2015-16.json` is explicitly La Liga 2015/16. `clubs` contains
+`pressures` and `restarts` censuses: each has `players` (`name`, `events`,
+`matches`), `unknown_actor_events` and `total_events`. `provenance` is keyed by
+club and contains its actual `match_ids` and `provenance_id`. Root code/data
+identity, retrieval UTC, `upstream_runs`, `upstream_sha256`, `measure` and
+`ci_unavailable_reason` record the exact aggregation and guard. No current squad,
+player ability or minutes adjustment is asserted.
+
+`data/reconciliation.json` lists thirteen actual defective export records, with
+`competition`, `season`, `date`, `first`, `second`, `export_score`,
+`upstream_reported_score`, `upstream_penalties`, `export_url`, `export_record`,
+`selected_url`, `selected_record` and `action`. Both entire 2024/25 selected
+sources are replaced by their complete pinned upstream text files; this is not
+manual score filling or a per-row inference.
+
+`data/raw/results/manifest.json` preserves provider/licence/policy metadata and
+all 25 exact original source/licence entries: `repo`, `commit`, `path`, `bytes`,
+`git_blob`, `url`, `retrieved_at_utc`, `cache_path`, `sha256` and
+`selected_for_analysis`. Nonselected defective JSON remains available for audit.
+The public asset manifests record exact byte length and SHA256 per exported
+file. None of these manifests relicense raw StatsBomb event data.

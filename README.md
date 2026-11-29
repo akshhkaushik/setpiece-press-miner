@@ -139,5 +139,7 @@ The public source repository is owner-authorised. There is no paid data/API, tra
 service or AI image generator. GitHub Actions runs explicitly labelled unit/lint
 checks without match downloads; full real-data acceptance remains the local
 `make all` / two-clean-clone evidence, rather than a misleading unit-only coverage claim.
-Current acceptance evidence and remaining scientific limits are indexed in
-[completion](docs/COMPLETION.md).
+Hosted Ubuntu/Python 3.13 installation, 138 unit tests and lint/format also pass.
+Full numerical reproducibility is verified separately on the stated macOS platform.
+See the [validation receipt](docs/VALIDATION_REPORT.json) and
+[completion](docs/COMPLETION.md) for acceptance evidence and scientific limits.
