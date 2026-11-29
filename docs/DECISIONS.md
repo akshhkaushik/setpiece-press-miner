@@ -221,3 +221,9 @@ source/match/code/software scope fingerprints rather than ignoring a second
 foreign key or changing numerical cells. Freeze the pipeline commit and support
 verified successful-build checkpoints so a post-build comparison failure does
 not require inventing success or unnecessarily repeating completed calculations.
+
+2026-11-29 — Final live phone QA found that a source-rights paragraph containing
+full forty-character commit hashes widened the Sources page to 427px at a 390px
+viewport. Wrap paragraph text without truncating or changing the audit values.
+Retain the successful numerical rebuild evidence; this is a presentation-only
+correction, followed by a new static export and live phone check.
