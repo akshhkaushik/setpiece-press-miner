@@ -3,7 +3,8 @@
 The owner's 2026-11-29 request authorises finishing the remaining stages without
 intermediate stage gates. It retains real-data-only analysis, free open sources,
 source attribution and the already authorised Vercel publication. The owner also
-selected MIT for original code. No GitHub push or repository publication is added.
+selected MIT for original code. The owner subsequently authorised a public GitHub repository as well. Only audited
+source, documentation, labelled software fixtures and example screenshots are pushed.
 
 | Stage | Implemented acceptance evidence |
 |---|---|

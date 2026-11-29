@@ -202,3 +202,22 @@ UUIDs, timestamps, databases or printed provenance footers are byte-identical.
 The methods note remains a local two-page draft; no raw event cache, private UUID
 audit, Git history or repository is uploaded. Update only the authorised public
 Vercel dashboard with aggregate validation evidence.
+
+
+2026-11-29 — The owner explicitly requested creation of a public repository. The
+connected GitHub account and CLI agree on akshhkaushik. Publish the audited
+MIT source, docs, labelled software fixtures and portfolio screenshots to
+akshhkaushik/setpiece-press-miner. Audit all reachable history for cached data and
+credential patterns before pushing. Raw StatsBomb data, private audit cohorts,
+credentials and the methods-note draft stay out. Add read-only unit/lint CI with
+no match-data downloads, separate from the full local real-data acceptance run.
+
+
+2026-11-29 — The first clean checkout completed make all with 192 passing tests,
+96.72% core coverage and clean lint/format. The comparison driver then hit the
+standard CSV field limit on a long real UUID cohort. Raise the reader limit
+without truncating fields; normalise both audit foreign-key columns to verified
+source/match/code/software scope fingerprints rather than ignoring a second
+foreign key or changing numerical cells. Freeze the pipeline commit and support
+verified successful-build checkpoints so a post-build comparison failure does
+not require inventing success or unnecessarily repeating completed calculations.

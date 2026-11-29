@@ -25,4 +25,5 @@ pytest-cov and Ruff use MIT. Installed distribution notices remain available in
 the environment. Exact versions are pinned in the portable `requirements.lock`.
 
 The two-page methods note is a local draft. Publishing the dashboard does not
-publish the draft, raw cache, private audit queue, source repository or Git history.
+publish the draft, raw cache or private audit queue. The owner separately authorised
+the audited original-code repository and its clean commit history on GitHub.

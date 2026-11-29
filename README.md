@@ -1,10 +1,13 @@
 # Opposition Desk / setpiece-press-miner
 
+[![Unit tests and code checks](https://github.com/akshhkaushik/setpiece-press-miner/actions/workflows/checks.yml/badge.svg)](https://github.com/akshhkaushik/setpiece-press-miner/actions/workflows/checks.yml)
+
 Explainable football analysis for a coach preparing an opponent and an analyst
 who needs to verify every claim. The project combines set-piece delivery-family
 hypotheses, recorded pressing patterns, one-page opposition briefs and a ten-season
 results archive. **Every football observation is real open data.**
 
+[Public source](https://github.com/akshhkaushik/setpiece-press-miner) ·
 [Live dashboard](https://setpiece-press-miner.vercel.app) ·
 [Barcelona](https://setpiece-press-miner.vercel.app/?team=217) ·
 [Real Madrid / Champions League](https://setpiece-press-miner.vercel.app/?team=220&competition=ucl)
@@ -93,11 +96,15 @@ its original analytical assets are intact.
 
 `make reproduce` uses the exact cached source bytes and the locked existing Python
 environment in two clean local Git clones. It compares every scientific CSV cell,
-column and row order after removing only `provenance_id`. Audit UUIDs, timestamps,
+column and row order with only random audit foreign keys normalised to their verified source scopes. Audit UUIDs, timestamps,
 SQLite files and rendered audit footers intentionally remain run-specific. Exact
 per-file hashes are also recorded. See [reproduction details](docs/REPRODUCIBILITY.md).
 
 ## Honest limits
+
+Software unit tests retain explicitly labelled `SYNTHETIC` fixtures under
+`tests/fixtures/`; those fixtures never enter analytical tables, reports or the
+public datasets.
 
 No synthetic analytical observations, silently imputed outcomes, reconstructed
 player positions, current squads, causal pressing claims, xG from scores, verified
@@ -118,6 +125,8 @@ visible. Full definitions are in [methods](docs/METHODS.md), the
 
 ## Attribution and rights
 
+![StatsBomb source attribution](https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/img/SB%20-%20Icon%20Lockup%20-%20Colour%20positive.png)
+
 Original code: **MIT**, approved by the owner. StatsBomb Open Data supplies event
 observations, under its separate Public Data User Agreement, with source credit
 and its logo in published analysis. OpenFootball supplies CC0 results. DejaVu Sans
@@ -126,6 +135,9 @@ cache, local UUID audit exports, source repository nor the draft methods note is
 published. See [data sources](docs/DATA_SOURCES.md) and [licence notes](LICENSE_NOTES.md).
 
 The Vercel publication is user-authorised independent non-commercial research.
-There is no GitHub remote push, paid data/API, tracking service or AI image generator.
+The public source repository is owner-authorised. There is no paid data/API, tracking
+service or AI image generator. GitHub Actions runs explicitly labelled unit/lint
+checks without match downloads; full real-data acceptance remains the local
+`make all` / two-clean-clone evidence, rather than a misleading unit-only coverage claim.
 Current acceptance evidence and remaining scientific limits are indexed in
 [completion](docs/COMPLETION.md).
