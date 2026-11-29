@@ -137,13 +137,36 @@ def main():
         )
     data = PresentationData()
     actors = {str(team): player_census(data, team) for team in data.team_names}
+    catalog = sb_manifest["files"]["data/matches/11/27.json"]
+    actor_provenance = {}
+    for team in data.team_names:
+        match_ids = sorted(data.scope_matches(team))
+        pid = record_provenance(
+            config.DERIVED / "provenance.sqlite",
+            artifact=f"recorded_player_counts:laliga:2015-16:{team}",
+            competition_id=11,
+            season_id=27,
+            match_ids=match_ids,
+            retrieved_at_utc=catalog["retrieved_at_utc"],
+            source_url=config.RAW_BASE + "/data/matches/11/27.json",
+            input_sha256=catalog["sha256"],
+            identity=identity,
+        )
+        actor_provenance[str(team)] = {"provenance_id": pid, "match_ids": match_ids}
     write(
         out / "data/actors-2015-16.json",
         {
             "competition": "laliga",
             "season": "2015-16",
             "clubs": actors,
+            "provenance": actor_provenance,
+            **identity,
             "data_commit": config.DATA_COMMIT,
+            "retrieved_at_utc": catalog["retrieved_at_utc"],
+            "upstream_sha256": {
+                f"stage{stage}/{name}.csv": sha(config.DERIVED / f"stage{stage}/{name}.csv")
+                for stage, name in (data.TABLES["pressures"], data.TABLES["features"])
+            },
             "upstream_runs": {str(k): v["run_id"] for k, v in data.runs.items()},
             "measure": (
                 "Recorded event volume; no minutes adjustment, player ability "

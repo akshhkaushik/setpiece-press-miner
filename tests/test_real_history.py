@@ -171,6 +171,9 @@ def test_public_history_matches_pinned_source_and_actor_totals(archive):
     actors = json.loads((root / "data/actors-2015-16.json").read_text())
     for team, counts in actors["clubs"].items():
         native = json.loads((root / f"data/{team}.json").read_text())
+        assert actors["data_commit"] == config.DATA_COMMIT
+        assert set(actors["provenance"][team]["match_ids"]) == {m["id"] for m in native["matches"]}
+        assert actors["provenance"][team]["provenance_id"]
         assert counts["pressures"]["total_events"] == native["pressure_count"]
         assert counts["restarts"]["total_events"] == sum(m["restarts"] for m in native["matches"])
         for bucket in counts.values():
