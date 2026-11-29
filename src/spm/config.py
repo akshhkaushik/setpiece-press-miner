@@ -141,6 +141,18 @@ GEOMETRY_WEIGHT_SENSITIVITY = (1.0, 2.0, 4.0)
 RESTART_ORIGIN_TOLERANCE_UNITS = 2.0
 RESTART_ORIGIN_SENSITIVITY = (0.5, 1.0, 2.0)
 
+# Stage 6: predeclared chronological repeatability checks, not outcome tuning.
+STABILITY_MIN_HALF_MATCHES = 10
+STABILITY_MIN_COMPARABLE_EVENTS = 20
+STABILITY_PARTITION_ARI = 0.60
+MANUAL_AUDIT_PER_FAMILY = 5
+STABILITY_PRESS_METRICS = (
+    "press_height",
+    "pressure_share_attacking_third",
+    "pressure_regain_5s",
+    "intensity_outside_own_third",
+)
+
 
 @dataclass(frozen=True)
 class MatchContext:

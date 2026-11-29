@@ -131,7 +131,7 @@ def main() -> None:
     brief = data.brief(team)
     record = manifest["team_records"][str(team)]
     tabs = st.tabs(
-        ["Overview", "Set pieces", "Pressing", "Match drill-down", "Data quality"],
+        ["Overview", "Set pieces", "Pressing", "Match drill-down", "Data quality", "Validation"],
         key="analysis_view",
         on_change="rerun",
     )
@@ -357,6 +357,45 @@ def main() -> None:
     with tabs[4]:
         if tabs[4].open:
             data_quality(data, manifest)
+    with tabs[5]:
+        if tabs[5].open:
+            validation_panel(data, team)
+
+
+def validation_panel(data, team) -> None:
+    """Expose actual split-half diagnostics and the local source-UUID video review queue."""
+    st.title("Validation / La Liga 2015/16")
+    st.caption("First 19 vs last 19 actual club fixtures, ordered by source date and ID.")
+    if data.validation is None:
+        st.error("Run make validate then make report; no placeholder diagnostics are shown.")
+        return
+    st.subheader("Independently fitted delivery partitions")
+    frame = data.validation["cluster_stability"]
+    st.dataframe(frame.loc[frame.team_id.eq(team)], hide_index=True, width="stretch")
+    st.subheader("Pressing metrics / real-match bootstrap differences")
+    frame = data.validation["press_stability"]
+    st.dataframe(frame.loc[frame.team_id.eq(team)], hide_index=True, width="stretch")
+    st.info(
+        "No detected shift is not proof of equivalence. Partition agreement does not "
+        "validate off-ball routines. Unstable/unsupported families and flagged shifts "
+        "are downgraded in the presentation. No High confidence is assigned."
+    )
+    st.subheader("Ten flagged patterns for optional video review")
+    audit = pd.read_csv(config.DERIVED / "stage6/manual_video_audit.csv")
+    st.dataframe(audit, hide_index=True, width="stretch")
+    st.download_button(
+        "Download actual video-audit event IDs",
+        audit.to_csv(index=False).encode(),
+        file_name="manual_video_audit.csv",
+        mime="text/csv",
+    )
+    st.warning(
+        "Video review has not been performed. No video was supplied; no verification is fabricated."
+    )
+    st.caption(
+        "Human-coded event timestamps may differ from true action timing. "
+        "Operational 3/5/8-second windows do not support sub-second claims."
+    )
 
 
 def match_drilldown(data, manifest, team) -> None:
@@ -524,8 +563,8 @@ def data_quality(data, manifest) -> None:
         "No tracking or 360 for this season. Marking style, physical "
         "first-contact wins, true defensive minutes and coordinated "
         "press escapes cannot be established. No causal or "
-        "current-team claims. No High labels before later "
-        "stability/video review."
+        "current-team claims. Split-half diagnostics are in Validation. "
+        "No High labels or external video-validation claims."
     )
     st.subheader("Actual match coverage")
     rows = [
@@ -552,7 +591,7 @@ def data_quality(data, manifest) -> None:
     st.caption(
         "Published analysis needs StatsBomb attribution/logo and a "
         "separate source-rights review. Data/derived-analysis "
-        "restrictions and the unconfirmed code licence remain in "
+        "restrictions and the approved MIT code licence are documented in "
         "LICENSE_NOTES.md. No data is sent by this application."
     )
 

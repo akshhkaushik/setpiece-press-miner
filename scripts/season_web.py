@@ -32,7 +32,15 @@ def main():
     templates = config.ROOT / "src/spm/report/templates"
     inherited = json.loads((config.DERIVED / "club_web/public_assets.json").read_text())
     for name, asset in inherited.items():
-        if name in {"index.html", "site.js", "site.css"}:
+        if name.startswith("results/") or name in {
+            "index.html",
+            "site.js",
+            "site.css",
+            "data/history-index.json",
+            "data/actors-2015-16.json",
+            "data/reconciliation.json",
+            "data/validation.json",
+        }:
             continue
         if sha(out / name) != asset["sha256"]:
             raise ValueError("Original analytical asset changed: " + name)
@@ -136,6 +144,49 @@ def main():
             }
         )
     data = PresentationData()
+    if data.validation is None:
+        raise ValueError("Build Stage 6 validation before the completed public release")
+    import sqlite3
+    from contextlib import closing
+
+    from spm.report.brief import json_safe
+
+    validation_run = json.loads((config.DERIVED / "stage6/run.json").read_text())
+    public_validation = {
+        "scope": "La Liga 2015/16 only",
+        "code_commit": validation_run["code_commit"],
+        "data_commit": config.DATA_COMMIT,
+        "summary": json.loads((config.DERIVED / "stage6/summary.json").read_text()),
+        "clusters": json_safe(data.validation["cluster_stability"].to_dict("records")),
+        "press": json_safe(data.validation["press_stability"].to_dict("records")),
+        "records": {},
+    }
+    pids = set(data.validation["cluster_stability"].provenance_id)
+    pids |= set(data.validation["press_stability"].provenance_id)
+    with closing(sqlite3.connect(config.DERIVED / "provenance.sqlite")) as connection:
+        connection.row_factory = sqlite3.Row
+        for pid in sorted(pids):
+            record = dict(
+                connection.execute(
+                    "SELECT * FROM provenance WHERE provenance_id=?", (pid,)
+                ).fetchone()
+            )
+            public_validation["records"][pid] = {
+                k: record[k]
+                for k in (
+                    "source",
+                    "competition_id",
+                    "season_id",
+                    "match_ids",
+                    "data_commit",
+                    "retrieved_at_utc",
+                    "code_commit",
+                    "provenance_id",
+                    "input_sha256",
+                )
+            }
+    write(out / "data/validation.json", public_validation)
+    index["validation"] = {"file": "data/validation.json", "run_id": validation_run["run_id"]}
     actors = {str(team): player_census(data, team) for team in data.team_names}
     catalog = sb_manifest["files"]["data/matches/11/27.json"]
     actor_provenance = {}

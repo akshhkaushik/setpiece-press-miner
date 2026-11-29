@@ -2,6 +2,7 @@
 
 import json
 import math
+from contextlib import closing
 
 import pytest
 from pypdf import PdfReader
@@ -97,7 +98,7 @@ def test_charts_are_source_backed_accessible_and_remote_asset_free(real_presenta
     # Use the actual stored source record, rather than a made-up provenance fixture.
     import sqlite3
 
-    with sqlite3.connect(config.DERIVED / "provenance.sqlite") as connection:
+    with closing(sqlite3.connect(config.DERIVED / "provenance.sqlite")) as connection:
         connection.row_factory = sqlite3.Row
         record = dict(
             connection.execute(
@@ -184,3 +185,21 @@ def test_native_dashboard_actual_selectors_and_drilldown():
     app.session_state["analysis_view"] = "Data quality"
     app.run()
     assert not app.exception and not app.error
+
+
+@pytest.mark.integration
+def test_native_validation_tab_uses_completed_real_diagnostics():
+    if not (config.DERIVED / "stage6/run.json").exists():
+        pytest.skip("Run make validate report first")
+    from streamlit.testing.v1 import AppTest
+
+    from spm.data.provenance import code_identity
+
+    saved = json.loads((config.DERIVED / "stage5/presentation.json").read_text())
+    if code_identity()["code_tree_sha256"] != saved["render_identity"]["code_tree_sha256"]:
+        pytest.skip("Rebuild presentation before UI QA")
+    app = AppTest.from_file(str(config.ROOT / "src/spm/dash/app.py"), default_timeout=90).run()
+    app.session_state["analysis_view"] = "Validation"
+    app.run()
+    assert not app.exception and not app.error
+    assert len(app.dataframe) == 3

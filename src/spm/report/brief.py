@@ -488,6 +488,37 @@ class PresentationData:
             self.opponents[(int(mid), int(team))]
             for mid, team in zip(feature.match_id, feature.team_id, strict=True)
         ]
+        self.validation = None
+        validation_path = self.derived / "stage6/run.json"
+        if validation_path.exists():
+            meta = json.loads(validation_path.read_text())
+            if meta["status"] != "COMPLETE":
+                raise ValueError("Stage 6 validation is incomplete. Run make validate.")
+            for relative, expected in meta["upstream_sha256"].items():
+                if hashlib.sha256((config.ROOT / relative).read_bytes()).hexdigest() != expected:
+                    raise ValueError("Stage 6 validation is stale. Run make validate.")
+            self.validation = {}
+            for name in ("cluster_stability", "press_stability"):
+                path = self.derived / f"stage6/{name}.csv"
+                if (
+                    hashlib.sha256(path.read_bytes()).hexdigest()
+                    != meta["artifacts"][name]["sha256"]
+                ):
+                    raise ValueError("Stage 6 validation checksum mismatch")
+                self.validation[name] = pd.read_csv(path)
+            for row in self.validation["cluster_stability"].itertuples():
+                mask = self.tables["routines"].team_id.eq(row.team_id)
+                mask &= self.tables["routines"].setpiece_type.eq(row.setpiece_type)
+                # No out-of-sample density classifier is claimed. KMeans can
+                # retain conditional Medium only after the partition guard.
+                if row.status == "PARTITION_AGREEMENT_ONLY_NOT_TACTICAL_VALIDATION":
+                    mask &= self.tables["routines"].method.eq("hdbscan")
+                self.tables["routines"].loc[mask, "confidence"] = "Low"
+            metrics = self.tables["press_metrics"]
+            for row in self.validation["press_stability"].itertuples():
+                if row.status != "NO_SHIFT_DETECTED_NOT_PROOF_OF_STABILITY":
+                    mask = metrics.team_id.eq(row.team_id) & metrics.metric.eq(row.metric)
+                    metrics.loc[mask, "confidence"] = "Low"
 
     def scope_matches(self, team: int, match_id: int | None = None) -> list[int]:
         """Return actual team membership; reject a match belonging to other clubs."""

@@ -2,7 +2,7 @@
 
 import json
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 import pandas as pd
@@ -38,6 +38,47 @@ class ClusterFit:
     candidates: list[dict]
     sensitivity: list[dict]
     examples: dict[int, str]
+    estimator: KMeans | None = None
+    encoder: OneHotEncoder | None = None
+    label_mapping: dict[int, int] = field(default_factory=dict)
+
+    def predict_kmeans(self, frame: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
+        """Assign real held-out rows using training-only categories and fitted centres.
+
+        A new categorical level is explicitly unclassified, never silently
+        zero-encoded. This transfers a delivery codebook, not an outcome model.
+        """
+        labels = np.full(len(frame), -1, dtype=int)
+        reasons = np.full(len(frame), "INELIGIBLE_GEOMETRY", dtype=object)
+        if self.estimator is None or self.encoder is None:
+            reasons[:] = "NO_FITTED_TRAINING_CODEBOOK"
+            return labels, reasons
+        known = frame.cluster_eligible.to_numpy().copy()
+        for column, categories in zip(
+            CATEGORICAL_CLUSTER_FEATURES, self.encoder.categories_, strict=True
+        ):
+            known &= frame[column].isin(categories).to_numpy()
+        reasons[frame.cluster_eligible.to_numpy() & ~known] = "UNSEEN_TRAINING_CATEGORY"
+        if known.any():
+            part = frame.loc[known]
+            scales = np.array(
+                [
+                    PITCH_LENGTH,
+                    PITCH_WIDTH,
+                    PITCH_LENGTH,
+                    PITCH_WIDTH,
+                    math.hypot(PITCH_LENGTH, PITCH_WIDTH),
+                ]
+            )
+            numeric = part[list(NUMERIC_CLUSTER_FEATURES)].to_numpy(float) / scales
+            numeric *= self.selection["geometry_weight"]
+            matrix = np.column_stack(
+                [numeric, self.encoder.transform(part[list(CATEGORICAL_CLUSTER_FEATURES)])]
+            )
+            raw = self.estimator.predict(matrix)
+            labels[known] = [self.label_mapping.get(int(v), -1) for v in raw]
+            reasons[known] = "TRAINING_ONLY_KMEANS_CODEBOOK"
+        return labels, reasons
 
 
 def _canonical_labels(labels: np.ndarray, frame: pd.DataFrame, minimum: int) -> np.ndarray:
@@ -157,6 +198,12 @@ def fit_routines(
                 "NO_SUPPORTED_SPLIT_SINGLE_BROAD_FAMILY_NOT_VERIFIED_ROUTINE",
             )
             raw_labels = np.zeros(n, dtype=int)
+            fitted[1] = KMeans(
+                n_clusters=1,
+                n_init=KMEANS_N_INIT,
+                max_iter=KMEANS_MAX_ITER,
+                random_state=RANDOM_SEED,
+            ).fit(matrix)
         labels = _canonical_labels(raw_labels, eligible, MIN_ROUTINE_SIZE)
         density_raw = (
             HDBSCAN(
@@ -243,4 +290,16 @@ def fit_routines(
         "geometry_scaling": "FIXED_PITCH_DIMENSIONS_NOT_NEAR_CONSTANT_STANDARD_DEVIATION",
         "status": "HYPOTHESES_NOT_OBSERVED_OFF_BALL_ROUTINES",
     }
-    return ClusterFit(full, full_density, matrix, selection, candidates, sensitivity, examples)
+    mapping = {int(raw): int(label) for raw, label in zip(raw_labels, labels, strict=True)}
+    return ClusterFit(
+        full,
+        full_density,
+        matrix,
+        selection,
+        candidates,
+        sensitivity,
+        examples,
+        fitted[k],
+        encoder,
+        mapping,
+    )

@@ -1,9 +1,7 @@
 """Pressing tests use actual pinned source events; never generate football records."""
 
-import importlib.util
 import json
 import math
-import os
 
 import numpy as np
 import pandas as pd
@@ -253,15 +251,10 @@ def test_real_cached_metric_rebuild_and_minimum_guards():
 
 
 @pytest.mark.integration
-def test_full_real_analysis_pipeline_when_requested():
-    if os.getenv("SPM_REBUILD_REAL_ANALYSIS") != "1":
-        pytest.skip("Full 380-match rebuild is opt-in; no synthetic fallback")
+def test_full_real_analysis_pipeline_outputs_are_complete():
+    # make all now performs the full rebuild. Tests verify it without mutating
+    # source runs underneath already-generated validation and presentation files.
     for stage in (3, 4):
-        path = config.ROOT / f"scripts/stage{stage}_mine.py"
-        spec = importlib.util.spec_from_file_location(f"real_stage{stage}", path)
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        module.main()
         metadata = json.loads((config.DERIVED / f"stage{stage}/run.json").read_text())
         assert metadata["status"] == "COMPLETE" and metadata["synthetic_analytical_rows"] == 0
         assert len(metadata["match_ids"]) == 380 and not metadata["code_dirty"]

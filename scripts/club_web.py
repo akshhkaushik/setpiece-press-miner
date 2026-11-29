@@ -118,6 +118,11 @@ def main() -> None:
         TEMPLATES / "club_web.css",
         TEMPLATES / "club_web.js",
     ]
+    if data.validation is not None:
+        inputs += [
+            config.DERIVED / f"stage6/{name}"
+            for name in ("run.json", "cluster_stability.csv", "press_stability.csv")
+        ]
     run = AnalysisRun(
         "club_web",
         {
@@ -258,7 +263,10 @@ def main() -> None:
                 ],
                 ["Tracking / 360", "Unavailable for this season"],
                 ["Synthetic analytical rows", 0],
-                ["Strongest allowed confidence", "Medium; Stage 6 validation pending"],
+                [
+                    "Strongest allowed confidence",
+                    "Conditional Medium; split-half guards applied; no High",
+                ],
             ]
             pdf = f"briefs/{team}.pdf"
             pdf_source = config.ROOT / f"outputs/stage5/brief_{team}_season.pdf"

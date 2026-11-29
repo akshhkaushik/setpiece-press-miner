@@ -22,11 +22,17 @@ LOGGER = logging.getLogger(__name__)
 
 def source_paths(data: PresentationData) -> list[Path]:
     """Complete CSV and source-run dependencies used by the presentation layer."""
-    return [data.derived / f"stage{stage}/{name}.csv" for stage, name in data.TABLES.values()] + [
+    paths = [data.derived / f"stage{stage}/{name}.csv" for stage, name in data.TABLES.values()] + [
         data.derived / "stage3/run.json",
         data.derived / "stage4/run.json",
         data.derived / "stage4/under_pressure_actions.csv",
     ]
+    if data.validation is not None:
+        paths += [
+            data.derived / f"stage6/{name}"
+            for name in ("run.json", "cluster_stability.csv", "press_stability.csv")
+        ]
+    return paths
 
 
 def save_brief(data, run, team, match_id=None) -> dict:
