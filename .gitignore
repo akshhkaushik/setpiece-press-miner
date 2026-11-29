@@ -8,7 +8,8 @@ htmlcov/
 coverage.xml
 data/raw/
 data/derived/
-outputs/
+outputs/*
+!outputs/gallery/
 .DS_Store
 
 .vercel/

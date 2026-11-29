@@ -57,7 +57,8 @@ mapping from input path to per-input SHA-256. Individual hashes are in the raw
 manifest. The source digest hashes sorted source/script/config/lock paths and
 bytes. Reports record the code commit that actually generated them, even when
 documentation is committed later. Random provenance UUIDs and audit timestamps
-are intentionally run-specific; byte-identical analytic outputs are Stage 6 work.
+are intentionally run-specific. Stage 6 compares exact scientific CSV cells after
+excluding only provenance foreign keys; it does not discard numerical differences.
 
 ## Deferred choices
 
@@ -631,6 +632,80 @@ the analysed 11/27 scope; other competitions are not represented with fake data.
 Run the server on 127.0.0.1 only. Disable browser.gatherUsageStats in both tracked
 configuration and the make command. Use no external asset requests, API keys or
 cloud persistence. A stale/incomplete presentation or changed analytical/source
-fingerprint must block use and direct the analyst to rebuild. Stage 6 full-clone,
-byte-identical reproducibility, split-half stability and video auditing remain
-separate, pending work; no High-confidence labels are introduced by design.
+fingerprint must block use and direct the analyst to rebuild. Stage 6 now supplies
+clean-clone analytical comparison, split-half diagnostics and the optional local
+video-audit queue below. No external video review or High-confidence labels are claimed.
+
+## Stage 6: chronological repeatability and independent rebuilds
+
+For every analysed club, sort its actual catalog fixtures by `(match_date,
+match_id)` and split the 38 fixtures into first 19 and last 19. This follows actual
+chronology, not provider nominal matchday, event order across unrelated matches
+or a random event split. Club-specific halves may overlap another club's halves;
+this is not a league-wide train/test prediction benchmark.
+
+Independently fit both halves for every club/restart type using the unchanged
+feature definitions, minimum sizes, k search, fixed seed and geometry scales.
+Retain the selected KMeans estimator, training-only OneHotEncoder and canonical
+label mapping. Transfer each training model to the other half's real eligible
+rows. A category never observed in training yields -1 with
+`UNSEEN_TRAINING_CATEGORY`; it is not silently zero-encoded or assigned a novel
+cluster. No goal/shot/outcome label enters the model.
+
+Compare transferred KMeans labels with the opposite half's independent fitted
+partition using adjusted Rand index (ARI), in both directions. Compare only rows
+assigned by both codebooks; publish their count, all unclassified/unseen counts
+and the two independent k values. Require at least 20 common events, a nontrivial
+partition on each side, at least ten actual matches in each half, and both ARIs
+at least 0.60. Otherwise report `UNSTABLE_PARTITION` or `NOT_COMPARABLE` rather
+than disguising a broad single cluster as perfect stability. ARI is a structural
+diagnostic, with `ARI_DIAGNOSTIC_NO_SAMPLING_INTERVAL`; agreement is not external
+validation or a predicted outcome. HDBSCAN is independently fitted in both halves
+and its within-half agreement recorded; no out-of-sample density classifier is
+claimed, and its presented families remain Low.
+
+For all 23 Stage 4 pressing metrics in all twenty clubs, use the original actual
+match contribution table. First/last-half estimates are sums of recorded
+numerators divided by sums of eligible denominators. Unknown trials are retained
+in separate counts. Independently resample the nineteen actual whole-match
+blocks in each half 1,000 times (seeds 42 and 43); ninety-percent percentile
+intervals condition on the observed match/annotation definitions. The last-minus-
+first difference draws provide its interval. The sign-tail bootstrap diagnostic
+has floor `2/(valid_draws+1)`; Benjamini-Hochberg q-values are computed across all
+460 club/metric comparisons. A shift flag needs adequate known support, at least
+ten matches per half, a difference interval excluding zero and q <= 0.10.
+This is exploratory; a missing flag is not an equivalence or stationarity test.
+Event-clock intensity remains Low independently of this check.
+
+Presentation reads validation only when its exact upstream/artifact hashes match.
+An unstable/unsupported local family or flagged/unsupported pressing comparison
+is downgraded to Low, never upgraded to High. Original point estimates, unknown
+counts and intervals are preserved. The original source tables remain immutable;
+the new presentation dependency records the validation input hashes.
+
+The optional manual audit is stratified random sampling with seed 42: five
+flagged KMeans delivery families and five flagged core-pressure patterns. The
+pressure pool includes detected shifts and explicitly Low event-clock intensity
+proxies. Sampling is without replacement within each pool. For each pattern,
+retain its full actual supporting event UUID cohort and sample five distinct
+actual examples, resolving period/time/type back to the checksum-verified raw
+JSON. Ten patterns/fifty examples are printed locally with an explicit
+`NOT_PERFORMED_NO_VIDEO_SUPPLIED` status. No fabricated video judgments, reviewers
+or off-ball observations are supplied.
+
+The supplied SportRxiv DOI could not be resolved and is not treated as a read
+source. The primary paper [Synchronization of passes in event and spatiotemporal
+soccer data](https://www.nature.com/articles/s41598-023-39616-2) describes systematic
+and non-systematic temporal annotation errors. This supports the caveat, not a
+quantified correction to this StatsBomb sample. Source clocks stay unchanged;
+3/5/8-second sensitivity is operational and never a sub-second timing claim.
+
+`make all` executes every stage in order, without network or publication.
+Coverage writes its current report under ignored derived data rather than
+mutating committed docs. `make reproduce` performs two complete rebuilds in
+independent clean local clones using the pinned cached bytes and exact locked
+existing environment. Compare all CSV column names, ordered string cells and
+missing-value reasons exactly, excluding only `provenance_id`. Random audit IDs,
+timestamps, database layout and printed audit footers remain run-specific; their
+binary hashes are recorded separately, not falsely declared identical. See
+`REPRODUCIBILITY.md` for the executable protocol and resulting manifest.

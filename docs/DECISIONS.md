@@ -1,5 +1,7 @@
 # Decision log
 
+Entries below preserve historical stage gates; current status is in COMPLETION.md.
+
 | Date | Decision | Alternatives | Reason/status |
 |---|---|---|---|
 | 2026-11-28 | Implement Stage 1 only, entirely locally | Complete all stages in one run | Explicit user stage gate; no network writes or remotes |
@@ -173,3 +175,30 @@ redistribution and commercial exploitation. Publish only the allowlisted asset
 folder, not the repository, caches, Git history, credentials or raw/derived CSVs.
 Use an independently named Vercel project in the authenticated user's own team.
 Stage 6 analytical validation remains pending; no stronger confidence is implied.
+
+
+2026-11-29 — The owner requested complete end-to-end delivery, superseding the
+remaining intermediate stage stops, and explicitly approved MIT for original code.
+Finish chronological split-half validation, independent clean-clone rebuilds,
+real-event video-audit preparation and local portfolio packaging. Preserve the
+optional unperformed video status and the supplied unresolved DOI honestly.
+Use a verified primary timing paper as an explicitly identified alternative.
+Fix absolute dependency-wheel paths and separate generated coverage from committed
+documentation so the full clean-code pipeline can run unattended.
+
+2026-11-29 — Split actual club fixture chronology 19/19. Transfer training-only
+KMeans codebooks bidirectionally, reject unseen categories and compare partitions
+with ARI rather than matching numeric labels. Require support and both ARIs >=0.60;
+keep unstable/unsupported or nontrivial-partition failures visible. HDBSCAN has no
+claimed held-out classifier and stays Low. All 23 pressing metrics are compared
+with whole-match bootstrap differences and BH q<=0.10 across 460 tests. No missing
+shift is labelled equivalence. Apply confidence downgrades in the presentation
+without changing original scientific point estimates.
+
+2026-11-29 — Reproduction uses two clean local clones and the same locked existing
+environment, with exact cached source bytes and no download. Compare every CSV
+scientific cell and order, excluding only provenance_id. Do not claim random audit
+UUIDs, timestamps, databases or printed provenance footers are byte-identical.
+The methods note remains a local two-page draft; no raw event cache, private UUID
+audit, Git history or repository is uploaded. Update only the authorised public
+Vercel dashboard with aggregate validation evidence.

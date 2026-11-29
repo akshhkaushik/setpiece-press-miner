@@ -471,8 +471,8 @@ category count used by its extra repeat-support guard.
 | `comparison_family` | Declared multiplicity family used for the BH adjustment. |
 | `competition_id` | StatsBomb competition ID; scope is 11 for the selected catalog. |
 | `completion_reason` | Schema-defined absent-outcome completion, recorded failure, unknown outcome, or NOT_A_PASS. |
-| `confidence` | Low or conditional Medium after sample/match/nonzero-support and method guards; no High before Stage 6. |
-| `confidence_reason` | Explicit sample, method-agreement and pending Stage 6 stability limitation. |
+| `confidence` | Low or conditional Medium after sample/match/nonzero-support and method guards; no High; Stage 6 may downgrade presentation confidence. |
+| `confidence_reason` | Explicit sample/method guards; Stage 6 separately supplies repeatability diagnostics. |
 | `counterpress` | Raw sparse boolean; missing remains NaN. |
 | `counterpress_event_ids` | JSON list of actual Pressure UUIDs explicitly annotated counterpress=true; absent flags are never added. |
 | `counterpress_reason` | Explicit observation, missingness, frame, eligibility or censoring reason for the corresponding field; see METHODS. |
@@ -845,3 +845,67 @@ On-demand builds use `data/derived/stage5_requested` and
 `outputs/stage5_requested` with the same schema and actual selected scope, without
 overwriting the 20-club season presentation manifest. The local server uses only
 verified complete snapshots and never generates substitute football data.
+
+## Stage 6 validation tables
+
+All are under `data/derived/stage6/`. Each row includes `provenance_id`, resolving
+StatsBomb source, competition 11, season 27, actual club match IDs, data/code pins,
+retrieval UTC and the combined input hash through SQLite.
+
+`match_splits.csv`: `team_id`, `half` (`first`/`second`), `match_id`,
+`provenance_id`. Each club has two disjoint nineteen-fixture sets in actual date
+and ID order. No source event is divided across the same club's halves.
+
+`cluster_stability.csv`:
+
+| Column / exact field family | Definition |
+|---|---|
+| `team_id`, `team`, `setpiece_type` | Actual club and recorded restart type |
+| `first_matches`, `second_matches` | Actual fixture counts in each half, including observed zero-event matches |
+| `first_n`, `second_n` | All recorded type events in that half |
+| `first_eligible_n`, `second_eligible_n` | Rows meeting the unchanged clustering geometry guard |
+| `first_k`, `second_k` | Independently selected KMeans k, not aligned family labels |
+| `first_to_second_ari`, `second_to_first_ari` | Label-invariant transferred-vs-independent partition agreement on opposite-half real rows; NaN if not comparable |
+| `first_to_second_comparable_n`, `second_to_first_comparable_n` | Events assigned by both relevant partitions |
+| `first_to_second_unseen_category_n`, `second_to_first_unseen_category_n` | Eligible held-out rows with a category absent from training; no invented assignment |
+| `first_to_second_unclassified_n`, `second_to_first_unclassified_n` | All transferred -1 labels, including unsuitable source geometry |
+| `first_to_second_reason`, `second_to_first_reason` | Diagnostic definition or explicit insufficient/nontrivial-partition reason |
+| `first_method_ari`, `second_method_ari` | KMeans/HDBSCAN partition comparison inside each half; not HDBSCAN held-out prediction |
+| `status` | Partition agreement only, unstable partition, or not comparable |
+| `confidence`, `confidence_reason`, `ci_reason` | Low structural diagnostic; ARI has no supplied sampling CI; not tactical validation |
+
+`press_stability.csv`:
+
+| Column / exact field family | Definition |
+|---|---|
+| `team_id`, `team`, `metric`, `unit` | Source club and declared Stage 4 metric/unit |
+| `first_estimate`, `second_estimate` | Eligible numerator/denominator sums for the actual half |
+| `first_ci_low`, `first_ci_high`, `second_ci_low`, `second_ci_high` | Conditional 90% actual-match-block bootstrap bands |
+| `first_n`, `second_n` | Original known supporting trial/event/episode counts, not resample size |
+| `first_matches`, `second_matches` | Nineteen actual catalog fixtures per half |
+| `first_unknown_n`, `second_unknown_n` | Unknown source trials excluded from the eligible denominator |
+| `first_valid_bootstrap`, `second_valid_bootstrap` | Finite denominator replicate counts |
+| `difference`, `difference_low`, `difference_high` | Last-minus-first point difference and 90% conditional band |
+| `bootstrap_p`, `bootstrap_q` | Exploratory sign-tail diagnostic and BH adjustment across 460 comparisons |
+| `supported` | Known support and actual-match guard passed in both halves |
+| `status` | FDR-guarded exploratory shift, insufficient evidence, or no shift detected (not equivalence) |
+| `confidence`, `ci_reason` | Low diagnostic and valid-band / insufficient-known-denominator reason |
+
+`manual_video_audit.csv`: `audit_number`, `family`, `team_id`, `team`, `pattern`,
+`flag_reason`, `n`, `event_ids` (JSON full actual cohort), `review_examples`
+(JSON list of actual `match_id`, `event_id`, `period`, `timestamp`, `type`),
+`video_review_status`, `review_question`, `provenance_id`. The ten flagged pattern
+selections and fifty examples use fixed-seed sampling without replacement.
+A printed source timestamp is not verified video time.
+
+`summary.json` and `run.json` expose actual counts/statuses, input hashes, clean
+code identity and audit-scope keys. `data/validation.json` in the public static
+site contains only derived group/metric diagnostics and source scope records;
+raw event UUID audit cohorts remain local.
+
+Reproduction: `data/derived/reproducibility/verification.json` includes both
+exact scientific result hash maps (`sha256`, `rows`, `columns` per table), the
+explicit excluded column `provenance_id`, source manifests, commit/platform,
+log paths and any differences. `outputs/portfolio/` contains the local two-page
+PDF draft, two rendered PNG pages, attached/separate full-scope `evidence.json`,
+manual audit CSV and handover; its hashes are in `data/derived/portfolio/manifest.json`.

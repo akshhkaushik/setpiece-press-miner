@@ -10,10 +10,11 @@
 * Zero recorded pressures may reflect annotation-era coverage, not playing style.
 * Team match counts vary. No pattern confidence is inferred from coverage alone.
 * Human-coded event timing is noisy. No sub-second tactical claims will be made.
-  The requested timing research review is scheduled for Stage 6.
+  The timing review and unresolved supplied DOI are documented in COMPLETION.md.
 * Clusters will be hypotheses. No causal claims or unsupported marking-style claims.
 * Stages 2–4 extraction, exploratory clustering and conditional rates are implemented.
-  The Stage 5 dashboard and A4 brief are implemented; Stage 6 stability/video audits remain pending.
+  Stages 5–7 include dashboards, A4 briefs, split-half validation and portfolio packaging.
+  Optional external video review has not been performed; its real-event audit queue is ready.
 * All job sources except AFC Fylde were readable during Stage 1; that link is gone.
 * Data use is subject to the source agreement; source credit alone is insufficient
   to resolve redistribution and commercial-use restrictions.
@@ -64,8 +65,9 @@ pre-burst actions are association/proxy definitions. They do not establish true
 ball-winning times, coordinated press escapes, causal turnovers or tactical
 triggers. Sparse pressure flags do not support a fabricated unpressured control.
 Rare positives need five actual contributing matches before Medium confidence.
-A selected k at the search boundary is not a global optimum. Stage 6 stability
-and video review are still needed before stronger tactical conclusions.
+A selected k at the search boundary is not a global optimum. Split-half diagnostics
+expose instability; optional external video review remains an additional source of evidence,
+not a completed claim. Stronger tactical conclusions are not inferred.
 
 Stage 5: Design does not strengthen evidence. Medium/Low labels and missing
 measurements persist. The A4 six coaching prompts are templated review candidates,
@@ -74,8 +76,8 @@ inference and reuse labelled season families rather than a newly fitted model.
 Focal-club versus paired-season interval bounds can differ slightly because
 they use different declared real-match resampling scopes. Competition selectors
 cannot invent analysis for unprocessed competitions. Local-only sharing,
-attribution/logo, source redistribution/commercial restrictions and the unconfirmed
-code licence remain in force. No full Stage 6 reproducibility/stability claim.
+attribution/logo and source redistribution/commercial restrictions remain in force. MIT now applies to original code; Stage 6 diagnostics
+and the explicit analytical reproducibility protocol are implemented.
 
 2026-11-29 public research edition: the user now authorises this specific Vercel
 publication. Derived graphics and aggregate summaries are published with source
@@ -114,3 +116,14 @@ ability adjustment; they are not contemporary squad lists.
 The public site reuses the verified original analytical SVG/PDF assets with their
 true code lineage. The season release has a separate code identity, CC0 provider
 provenance and complete asset digest; source providers are not mislabeled.
+
+
+Completed validation does not imply external validity. Chronological opponent mix,
+injuries, role changes and annotation coverage can produce first/last-half shifts.
+The bidirectional ARI check tests transferred KMeans geometry partitions, not
+prospective outcomes. HDBSCAN has no held-out prediction claim and remains Low.
+A non-significant pressing shift is not an equivalence result. Bootstrap bands
+condition on recorded matches and do not cover timing or annotation bias.
+Clean-clone comparison covers exact scientific CSV cells after excluding only
+run-specific provenance keys; rendered audit footers, UUIDs and timestamps are
+explicitly not claimed byte-identical. The tested platform is unchanged.

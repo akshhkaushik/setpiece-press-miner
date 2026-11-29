@@ -1,169 +1,131 @@
-# setpiece-press-miner
+# Opposition Desk / setpiece-press-miner
 
-A local football-analysis portfolio project for coaches and analysts: explainable
-set-piece routines, defensive weaknesses, pressing and post-regain outcomes.
+Explainable football analysis for a coach preparing an opponent and an analyst
+who needs to verify every claim. The project combines set-piece delivery-family
+hypotheses, recorded pressing patterns, one-page opposition briefs and a ten-season
+results archive. **Every football observation is real open data.**
 
-**Stage 5.** A local opposition-analysis desk and one-page A4 evidence briefs
-now use the real 380-match La Liga 2015/16 analytical snapshot. Select any of the
-20 clubs, compare delivery-family hypotheses and pressing metrics, inspect
-match/event UUIDs and source JSON, and review coverage/missingness. PDF/PNG briefs
-are generated for every club; actual match briefs can be requested on demand.
-All claims use numerical templates, sample sizes, intervals/reasons and
-confidence. Stage 6 stability/video validation and Stage 7 portfolio polish
-remain pending. No synthetic football observations enter the analysis.
+[Live dashboard](https://setpiece-press-miner.vercel.app) ·
+[Barcelona](https://setpiece-press-miner.vercel.app/?team=217) ·
+[Real Madrid / Champions League](https://setpiece-press-miner.vercel.app/?team=220&competition=ucl)
 
-## Run locally
+## Evidence and scope
 
-Python 3.11+ is required; the initial run uses Python 3.13.5 on macOS ARM64.
+- Results: **2015/16–2024/25**, ten completed seasons of La Liga and the Champions
+  League main tournament, excluding qualifiers. 5,108 actual fixtures and 117 clubs
+  across the archive; last-five-season comparisons cover 2020/21–2024/25.
+- Event models: all **380 La Liga 2015/16 fixtures**, twenty clubs, 39,641 restarts
+  and 114,081 pressure events. Later partial event catalogs are visible as
+  availability counts. Results never stand in for absent tactical events.
+- Set pieces: declared KMeans selection, HDBSCAN comparison, source delivery
+  examples, noise/rare groups, defensive destinations and conditional intervals.
+- Pressing: location, height, third shares, known-window regains, estimated
+  intensity, pre-burst associations, post-regain outcomes and progressive routes.
+- Validation: first/last-19-match split-half checks, held-out delivery-codebook
+  transfer, all pressing-metric comparisons and a traceable ten-pattern video-audit
+  queue. Instability is displayed and confidence downgraded; no High labels.
+- Outputs: interactive public results/research dashboard, local event-UUID analyst
+  desk, twenty season A4 PDFs/PNGs, actual-match briefs on demand, a two-page local
+  methods-note draft and complete source/rebuild manifests.
+
+## A coach's Monday workflow
+
+1. Choose the historical opponent, competition and season. Read coverage first.
+2. Review the three main delivery candidates, defensive destinations and pressing
+   summaries. Check support, unknown outcomes, intervals and Validation.
+3. Open the match drill-down locally to verify event UUIDs, source JSON and clocks.
+4. Use the flagged-event queue to inspect licensed video, then take the one-page
+   brief into the meeting. Record disagreements; do not promote hypotheses into facts.
+
+## Worked example: Barcelona
+
+The complete 2015/16 league sample contains 4,659 recorded Barcelona pressures.
+The five-second outcome is unknown for 693; the known-outcome denominator is 3,966.
+The known-only regain rate rounds to 14.5%, while mean recorded pressure x rounds
+to 57.9 on the 120-unit pitch. Those are historical event associations, not a
+tracking-based defensive line or proof of a coordinated press. The dashboard
+retains the actual intervals, source match IDs and validation results.
+
+Switching to 2024/25 changes the evidence layer: Barcelona's recorded league
+results are 28 wins, four draws and six losses, 102–39 goals and 88 points. The
+2024/25 pressing tab explicitly shows the event-data gap. No 2015 players or
+pressing charts are presented as 2025 evidence. The source dataset and code pins
+are available in Sources & colours and the JSON provenance records.
+
+## Screenshots
+
+Club overview, using cited 2015/16 reference colours rather than a claim to
+replicate every season's kit:
+
+![Barcelona club overview](outputs/gallery/barcelona-dashboard.jpg)
+
+Champions League results use listed-first/second splits because finals can be neutral:
+
+![Real Madrid Champions League view](outputs/gallery/madrid-champions-league.jpg)
+
+Phone selectors and readable evidence cards:
+
+![Phone dashboard](outputs/gallery/phone-dashboard.jpg)
+
+## Run and rebuild
+
+Python 3.11+ and Poppler (`pdftoppm`) are required. The tested environment is
+Python 3.13.5 / macOS ARM64; cross-platform binary identity is not asserted.
 
 ```sh
-make setup
-make test lint
-make data
-make features  # Stage 2 extraction and draft zone diagram
-make mine      # Stages 3–4; requires clean committed code and real cache
-make report    # Stage 5: 20 club A4 PDFs/PNGs + an actual one-match example
-make dash      # local Streamlit desk at http://127.0.0.1:8501
+make setup          # portable, exact version pins
+make sources-plan   # print exact pinned URLs and approximate sizes; no download
+# Read docs/DATA_SOURCES.md before the explicit source acquisition step.
+make fetch-sources  # only missing free source files; existing hashes are checked
+# Commit any intentional source edits before producing auditable outputs.
+make all            # offline complete pipeline, reports, static site and checks
+make dash           # loopback-only Streamlit, telemetry disabled
+make reproduce      # two independent clean local clones; compare result hashes
 ```
 
-`make data` is offline: it imports an already downloaded pinned archive and builds
-the coverage report. It fails with the URL and size estimate if the archive is
-absent. Review the data terms before obtaining any data. No scraping, private
-API, login, remote publishing or model service is used.
+Already prepared caches avoid downloads. The pinned StatsBomb archive is about
+1.68 GB; cached inputs and all derived outputs stay ignored. `make all` does not
+publish anything. It runs data import/coverage, extraction, both model stages,
+validation, PDF/PNG briefs, public static export, local portfolio draft, tests and
+lint in sequence. Individual commands are `make data features mine validate report
+web portfolio test lint`. `make history` refreshes the historical shell only when
+its original analytical assets are intact.
 
-For a fresh local checkout, announce these URLs/sizes to the operator first:
+`make reproduce` uses the exact cached source bytes and the locked existing Python
+environment in two clean local Git clones. It compares every scientific CSV cell,
+column and row order after removing only `provenance_id`. Audit UUIDs, timestamps,
+SQLite files and rendered audit footers intentionally remain run-specific. Exact
+per-file hashes are also recorded. See [reproduction details](docs/REPRODUCIBILITY.md).
 
-* `https://api.github.com/repos/statsbomb/open-data/commits/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb`
-  (~10 KB), saved as `data/raw/source_metadata/head.json`.
-* `https://api.github.com/repos/statsbomb/open-data/git/trees/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb?recursive=1`
-  (~2.6 MB), saved as `data/raw/source_metadata/tree.json`.
-* `https://codeload.github.com/statsbomb/open-data/tar.gz/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb`
-  (estimated 1–3 GB compressed), saved as `data/raw/source_metadata/open-data.tar.gz`.
+## Honest limits
 
-Use an ordinary HTTP downloader for these exact resources. The archive importer
-checks every retained file against the pinned Git blob hash and size, stores
-events as lossless `.json.gz`, and retains matches, lineups and source terms.
-360 frame files are counted from the Git inventory but not extracted in Stage 1.
-The archive itself contains those files; there is no claim that they were absent
-from the network transfer. Raw and derived data stay gitignored.
+No synthetic analytical observations, silently imputed outcomes, reconstructed
+player positions, current squads, causal pressing claims, xG from scores, verified
+marking styles or sub-second claims. No detected split-half shift is not proof of
+equivalence; matching partitions do not validate an off-ball routine. The optional
+video review has not been performed because no footage was supplied. Ten patterns
+and fifty real UUID/time examples are ready for it.
 
-`make mine` rebuilds Stage 3 and then Stage 4 from the existing real cache.
-It verifies source UUIDs and upstream outcomes, records clean generating commits
-and fails if analytical source changes during a run. Tables and review notes are
-under data/derived/stage3/ and stage4/; three PNG/SVG examples per stage are under
-outputs/stage3/ and stage4/. The SQLite provenance table resolves every scope.
-`make report` builds the Stage 5 presentation manifest and actual-scope briefs.
-`make dash` binds only to 127.0.0.1 and disables usage telemetry. It needs complete,
-unchanged Stage 3–5 snapshots; no sample fallback. `all` remains gated for Stage 6.
-Full clean-clone,
-byte-identical analysis reproducibility is a Stage 6 deliverable.
+The requested SportRxiv DOI could not be resolved during verification; it is not
+misrepresented as a read paper. The timing review cites the primary paper
+[Synchronization of passes in event and spatiotemporal soccer data](https://www.nature.com/articles/s41598-023-39616-2).
 
-## Outputs and verification
+Champions League scores exclude shootout goals, include extra time where recorded,
+and are not asserted to be verified 90-minute results. Recent event-data gaps,
+unknown sub-scores, annotation anomalies and uncertain digital kit references are
+visible. Full definitions are in [methods](docs/METHODS.md), the
+[data dictionary](docs/DATA_DICTIONARY.md) and [limitations](docs/LIMITATIONS.md).
 
-* `docs/DATA_SOURCES.md`: exact terms, live-layout findings and generated coverage.
-* `data/derived/coverage.csv`, `team_coverage.csv`, `match_coverage.csv`,
-  `field_coverage.csv`, `coverage.md`, `coverage_summary.json`.
-* `data/derived/unlinked_event_coverage.csv` and `annotation_anomalies.csv`: explicit
-  missing match-catalog linkage and invalid recorded durations.
-* `data/derived/provenance.sqlite`: table `provenance`, referenced by every coverage row.
-* `data/raw/manifest.json`: per-input SHA-256, Git blob, retrieval time and cache path.
-* `make test`: original labelled synthetic software fixtures plus new real-cache integration checks.
-  `SPM_REBUILD_REAL_ANALYSIS=1 make test` also runs the full real 380-match mining pipeline.
-  Real-cache tests skip explicitly if unavailable; they never generate fallback football data.
-* `make lint`: ruff lint and formatting checks, suitable for a local CI-style run.
+## Attribution and rights
 
-To load an audited match:
+Original code: **MIT**, approved by the owner. StatsBomb Open Data supplies event
+observations, under its separate Public Data User Agreement, with source credit
+and its logo in published analysis. OpenFootball supplies CC0 results. DejaVu Sans
+and other dependencies retain their upstream notices. Neither the raw StatsBomb
+cache, local UUID audit exports, source repository nor the draft methods note is
+published. See [data sources](docs/DATA_SOURCES.md) and [licence notes](LICENSE_NOTES.md).
 
-```python
-from spm.config import RAW, DERIVED
-from spm.data.loader import EventLoader
-
-# Supply IDs from match_coverage.csv, not invented IDs.
-loader = EventLoader(RAW, DERIVED / "provenance.sqlite")
-# frame = loader.load_events(match_id, competition_id, season_id)
-```
-
-Missing optional fields produce `NaN` and `__reason` columns. Raw event JSON is
-the source of truth. Sparse boolean flags and missing pass outcomes are not
-silently filled. Malformed present fields, duplicate event IDs and corrupt
-cached inputs fail loudly.
-
-## Limits and attribution
-
-Source: **StatsBomb Open Data**. See [terms and coverage](docs/DATA_SOURCES.md),
-[license notes](LICENSE_NOTES.md) and [limitations](docs/LIMITATIONS.md).
-Open-data availability is selective and is not automatically a complete league
-season. No tracking data is present. 360 coverage is partial and file presence
-does not establish usable visibility for an individual event.
-
-Published analysis requires StatsBomb source credit and logo. The data license
-has additional redistribution and commercial-use restrictions. This local code
-has no chosen open-source license until the owner confirms one. Do not assume
-the data and code have the same license. Stage 3–4 review graphics and worked observations are local generated outputs;
-the later portfolio coaching workflow remains pending.
-
-Stage 2 uses La Liga 2015/16 (11/27), Barcelona (217) as the historical focus.
-Derived tables, sensitivity counts, missingness reasons and source event UUIDs
-are in data/derived/stage2/. Default restart window is 15 seconds (10/15/20
-sensitivity); default regain window is 5 seconds (3/5/8 sensitivity). Actor-relative
-coordinates do not flip at half-time. Contact and target-player fields remain
-explicit event proxies; missing evidence is not fabricated. See METHODS.
-
-Pressing intensity is pressures outside the own third per event-estimated
-opponent live minute, always Low confidence. Routes are observed pressure-flagged
-progressive completions, not proved tactical escapes. Burst predecessors are
-associations, not causes. No 360 exists for this season; true contact wins,
-marking styles and total players at delivery remain unknown. Bootstrap weights
-reuse actual matches and do not create synthetic football observations.
-
-## Stage 5 visual desk
-
-Use the Overview, Set pieces, Pressing, Match drill-down and Data quality tabs.
-The competition/season controls enable only the analysed 11/27 scope. Every
-retained family can be inspected under either method, with real arrows, count
-tiles, frequency/outcome intervals and original event IDs. Comparison charts
-retain the paired-season bootstrap; the A4 summary uses focal-club match blocks.
-All fonts and attribution assets stay local. One-match CIs remain unavailable,
-with Low confidence, and season family labels are explicitly labelled as such.
-
-```
-.venv/bin/python scripts/stage5_present.py --team 217 --match-id 3825660
-```
-
-The example IDs above belong to the actual known-match audit. Other requests
-must use IDs from the verified catalog. On-demand files go to
-outputs/stage5_requested/ without overwriting the season dashboard snapshot.
-Full source/input/code hashes and actual match lists resolve through SQLite;
-PDF footers print them and chart source footers expose them in HTML. Review
-candidates are observational, not proof of causation or marking faults. Do not
-publish derived data/analysis without the separate rights review described above.
-
-## Club-colour web edition
-
-The 2015/16 home-kit identity is implemented directly in CSS and scientific plots.
-`src/spm/report/templates/club_palettes.json` records the actual digital reference
-codes, sources and uncertainty. Barcelona: #004D98 / #A50044. Real Madrid: white /
-silver-grey; neutral dark ink keeps charts legible. These are digital references,
-not certified fabric specifications. The Data & colours tab explains exceptions.
-
-After a clean local commit, run `make report`, then
-`.venv/bin/python scripts/club_web.py`. The generated `outputs/club_web` folder is
-the only Vercel upload target. It contains a static interactive dashboard of
-research summaries and figures, all 20 A4 PDFs, and match aggregates. Raw events,
-row exports, the source cache and the Python analyst runtime remain local.
-The original `make dash` app still provides event-level analyst drill-down.
-
-### Historical dashboard: 2015/16–2024/25
-
-The public dashboard adds audited OpenFootball CC0 result censuses for all ten
-seasons of La Liga and the Champions League main tournament (5,108 fixtures).
-Use the competition and season selectors, the five/ten-season comparison, and
-opponent/result filters. Player event contributions and fitted tactical charts
-remain explicitly scoped to La Liga 2015/16. No synthetic observations are used.
-
-With the pinned result cache and original verified public analytical assets present,
-`make history` verifies their hashes and builds the static historical release.
-It requires a clean committed source tree. Its audit files live under
-`data/derived/season_web/`; the only deployable folder is `outputs/club_web/`.
-Source pins and the 2024/25 export reconciliation are documented in
-`docs/DATA_SOURCES.md`. No credentials or raw StatsBomb event exports enter this folder.
+The Vercel publication is user-authorised independent non-commercial research.
+There is no GitHub remote push, paid data/API, tracking service or AI image generator.
+Current acceptance evidence and remaining scientific limits are indexed in
+[completion](docs/COMPLETION.md).
