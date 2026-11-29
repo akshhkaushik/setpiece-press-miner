@@ -399,9 +399,12 @@ def main() -> None:
     ]
     markdown = "\n".join(lines)
     (DERIVED / "coverage.md").write_text(markdown)
-    source_doc = ROOT / "docs/DATA_SOURCES.md"
-    existing = source_doc.read_text().split("<!-- GENERATED_COVERAGE -->")[0]
-    source_doc.write_text(existing.rstrip() + "\n\n<!-- GENERATED_COVERAGE -->\n\n" + markdown)
+    # A rebuild must not mutate committed documentation and make later clean-code
+    # stages fail. The current full report always lives in data/derived/coverage.md.
+    if "--update-docs" in sys.argv:
+        source_doc = ROOT / "docs/DATA_SOURCES.md"
+        existing = source_doc.read_text().split("<!-- GENERATED_COVERAGE -->")[0]
+        source_doc.write_text(existing.rstrip() + "\n\n<!-- GENERATED_COVERAGE -->\n\n" + markdown)
     LOGGER.info("Summary: %s", json.dumps(summary, sort_keys=True))
 
 

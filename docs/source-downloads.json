@@ -1,0 +1,179 @@
+{
+  "data_commit": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+  "files": [
+    {
+      "cache_path": "source_metadata/head.json",
+      "url": "https://api.github.com/repos/statsbomb/open-data/commits/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+      "approximate_bytes": 7384,
+      "verification": "JSON_COMMIT_PIN"
+    },
+    {
+      "cache_path": "source_metadata/tree.json",
+      "url": "https://api.github.com/repos/statsbomb/open-data/git/trees/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb?recursive=1",
+      "approximate_bytes": 2618957,
+      "verification": "JSON_COMMIT_PIN"
+    },
+    {
+      "cache_path": "source_metadata/open-data.tar.gz",
+      "url": "https://codeload.github.com/statsbomb/open-data/tar.gz/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+      "approximate_bytes": 1681123103,
+      "verification": "PINNED_GIT_MEMBER_BLOBS_AT_IMPORT"
+    },
+    {
+      "cache_path": "source_metadata/StatsBomb-logo.png",
+      "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/img/SB%20-%20Icon%20Lockup%20-%20Colour%20positive.png",
+      "approximate_bytes": 120793,
+      "sha256": "8ba5480785f0dc4be2342ec47c70509483eb79287f85f92be1dfba36fc2872a7"
+    },
+    {
+      "cache_path": "results/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2015-16/es.1.json",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2015-16/es.1.json",
+      "approximate_bytes": 113118,
+      "sha256": "a5ded1e65f1e1a3f8fed6617c3287bac91a0855386b12fb236890ab624dec98e"
+    },
+    {
+      "cache_path": "results/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2015-16/uefa.cl.json",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2015-16/uefa.cl.json",
+      "approximate_bytes": 38776,
+      "sha256": "16fc9b06c3cc4ef34b4b387616d06dfaa935bfc3679f2f1191ae957dde58935a"
+    },
+    {
+      "cache_path": "results/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2016-17/es.1.json",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2016-17/es.1.json",
+      "approximate_bytes": 112929,
+      "sha256": "e53da5e69849dc41fb5b192f882fe7bc0bc9710aa30f647e2b5b5faea24fbd75"
+    },
+    {
+      "cache_path": "results/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2016-17/uefa.cl.json",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2016-17/uefa.cl.json",
+      "approximate_bytes": 38536,
+      "sha256": "07b573059d5523b9bf11953bc8520dcf051bf3adadf682abbaf7537ee7b51293"
+    },
+    {
+      "cache_path": "results/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2017-18/es.1.json",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2017-18/es.1.json",
+      "approximate_bytes": 112607,
+      "sha256": "6814524c6867e6811f112d8c85e9f01d8ab3b9f26ee01d1c11297a98ff629473"
+    },
+    {
+      "cache_path": "results/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2017-18/uefa.cl.json",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2017-18/uefa.cl.json",
+      "approximate_bytes": 38468,
+      "sha256": "e3fe437248d84c71a4b7ff4e09d4e9d41821cc5c26df7f9c8242474970164771"
+    },
+    {
+      "cache_path": "results/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/es.1.json",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/es.1.json",
+      "approximate_bytes": 112417,
+      "sha256": "7b10a3922e9ba8a9d85d2828e07438a02d0ea5f675be6a14406921e91f605716"
+    },
+    {
+      "cache_path": "results/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/uefa.cl.json",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/uefa.cl.json",
+      "approximate_bytes": 38656,
+      "sha256": "b1d18bcd2bfe79c8d094a29b016a8aa014e163b9373c5ca6f824ec4b91a12ca6"
+    },
+    {
+      "cache_path": "results/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/es.1.json",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/es.1.json",
+      "approximate_bytes": 112137,
+      "sha256": "8ade2e46a80a646159af590cb6bcca6a3739a6eebc168a4902aabeb0d1ce6c0d"
+    },
+    {
+      "cache_path": "results/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/uefa.cl.json",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/uefa.cl.json",
+      "approximate_bytes": 36988,
+      "sha256": "a215e1f722bf32fab0d8c6470bd1e92559362418ac40572365201d61951c127a"
+    },
+    {
+      "cache_path": "results/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2020-21/es.1.json",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2020-21/es.1.json",
+      "approximate_bytes": 113635,
+      "sha256": "817a41df564a1790147e97fc417922f6e9354b142b2baf6d376d809da2bd24b6"
+    },
+    {
+      "cache_path": "results/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2021-22/es.1.json",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2021-22/es.1.json",
+      "approximate_bytes": 113895,
+      "sha256": "7beb67dd49d7132bf9f7baea540342439b97ed4a7b21ffb90d3231a402c54d02"
+    },
+    {
+      "cache_path": "results/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/es.1.json",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/es.1.json",
+      "approximate_bytes": 114885,
+      "sha256": "0204c66c919c2cd5cc3d1ba26be4f68592e4e173843162a9e6755182ccf83778"
+    },
+    {
+      "cache_path": "results/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/es.1.json",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/es.1.json",
+      "approximate_bytes": 114187,
+      "sha256": "e4c1e1a958f224ba3c815c898982ab495b9577315cc58ee7a5e7b532960f738b"
+    },
+    {
+      "cache_path": "results/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/es.1.json",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/es.1.json",
+      "approximate_bytes": 108296,
+      "sha256": "da5bfa1b3634e1039d9e71aec50bdc847f8761189e3de235a4e730e0dc64ca38"
+    },
+    {
+      "cache_path": "results/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/uefa.cl.json",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/uefa.cl.json",
+      "approximate_bytes": 58305,
+      "sha256": "12d6dc343a83ec353efbb89f84186a20d3f5c11aee1f10fdebe2219754d4a1b6"
+    },
+    {
+      "cache_path": "results/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/LICENSE.md",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/LICENSE.md",
+      "approximate_bytes": 6555,
+      "sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673"
+    },
+    {
+      "cache_path": "results/champions-league/abfaeddc2ee3d14f99ecc163c9ddb46cb4d67cef/2020-21/cl.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/champions-league/abfaeddc2ee3d14f99ecc163c9ddb46cb4d67cef/2020-21/cl.txt",
+      "approximate_bytes": 10495,
+      "sha256": "9d94e40aa2fe2e98cbe5eedcffb7b9223daaaf3acf682411f4965f92a65d666e"
+    },
+    {
+      "cache_path": "results/champions-league/abfaeddc2ee3d14f99ecc163c9ddb46cb4d67cef/2021-22/cl.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/champions-league/abfaeddc2ee3d14f99ecc163c9ddb46cb4d67cef/2021-22/cl.txt",
+      "approximate_bytes": 10428,
+      "sha256": "36241f4479aa9efda62c62318366bbf36f84cc8719f6387c5747cb5dea7ec519"
+    },
+    {
+      "cache_path": "results/champions-league/abfaeddc2ee3d14f99ecc163c9ddb46cb4d67cef/2022-23/cl.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/champions-league/abfaeddc2ee3d14f99ecc163c9ddb46cb4d67cef/2022-23/cl.txt",
+      "approximate_bytes": 10399,
+      "sha256": "bf9cd05939b055f12ee9b095bec1c20a0922277bef8940172218548de2e7b93a"
+    },
+    {
+      "cache_path": "results/champions-league/abfaeddc2ee3d14f99ecc163c9ddb46cb4d67cef/2023-24/cl.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/champions-league/abfaeddc2ee3d14f99ecc163c9ddb46cb4d67cef/2023-24/cl.txt",
+      "approximate_bytes": 10428,
+      "sha256": "5872bee720b32410f28c5272fb7fe7b07aa0f66bcb31ffe157893d75c14c47c5"
+    },
+    {
+      "cache_path": "results/champions-league/abfaeddc2ee3d14f99ecc163c9ddb46cb4d67cef/LICENSE.md",
+      "url": "https://raw.githubusercontent.com/openfootball/champions-league/abfaeddc2ee3d14f99ecc163c9ddb46cb4d67cef/LICENSE.md",
+      "approximate_bytes": 6555,
+      "sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673"
+    },
+    {
+      "cache_path": "results/champions-league/abfaeddc2ee3d14f99ecc163c9ddb46cb4d67cef/2024-25/cl.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/champions-league/abfaeddc2ee3d14f99ecc163c9ddb46cb4d67cef/2024-25/cl.txt",
+      "approximate_bytes": 15374,
+      "sha256": "c2692b22af02c5df4587b69c5f430aebf7d936845b5337aee462ce8e649eb1b5"
+    },
+    {
+      "cache_path": "results/espana/80035a93dd4920985af52aa097a54a6fb888563b/2024-25/1-liga.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/espana/80035a93dd4920985af52aa097a54a6fb888563b/2024-25/1-liga.txt",
+      "approximate_bytes": 30996,
+      "sha256": "4d882637dbcab8c99ff87dc16b7033acbaaeaa6ae91cc304cf19e0395852665f"
+    },
+    {
+      "cache_path": "results/espana/80035a93dd4920985af52aa097a54a6fb888563b/LICENSE.md",
+      "url": "https://raw.githubusercontent.com/openfootball/espana/80035a93dd4920985af52aa097a54a6fb888563b/LICENSE.md",
+      "approximate_bytes": 6555,
+      "sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673"
+    }
+  ]
+}
